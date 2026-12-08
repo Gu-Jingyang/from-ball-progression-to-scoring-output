@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "benchmark": "Yeung et al., OpenSTARLab, published 17 June 2025, Table 6, https://link.springer.com/article/10.1007/s40747-025-01965-y/tables/6",
+    "cited_model": "OpenSTARLab Table 6 reference 41, Mendes-Neves, Meireles & Mendes-Moreira, Forecasting Events in Soccer Matches Through Language, arXiv:2402.06820v2, 26 April 2024, Sections 3.2–3.4 and Table 3. https://arxiv.org/abs/2402.06820 and https://github.com/nvsclub/LargeEventsModel. Table 3 in the LEM study reports K=3 event type accuracy 62.2% and F1 0.57 on its own vocabularies and sample.",
+    "companion": "OpenSTARLab Table 6 reference 40 (LEM_1), Mendes-Neves, Meireles & Mendes-Moreira, Towards a foundation large events model for soccer, Machine Learning, published 13 September 2024. https://doi.org/10.1007/s10994-024-06606-y",
+    "benchmark_implementation": "https://github.com/open-starlab/Event/tree/0eddc88daf6b88318e5bf364e18e52051ed6ddf2/event/sports/soccer. Inspected models/LEM.py, models/LEM_action.py, trainers/LEM_train.py, utils/LEM_cost_function.py and the two training YAMLs. The benchmark implementation freezes a pretrained action MLP, appends all of its scores to the common history input and fits a second MLP for discretized time and both coordinates. It uses sigmoid/BCE."
+  },
+  "external_result": "OpenSTARLab Table 6 reports LEM_3 action accuracy/F1/Time-MAE of 0.67/0.20/2.69 s for Wyscout and 0.66/0.25/2.07 s for StatsBomb. F1 and time MAE lead both published comparisons. Wyscout accuracy ties at table precision, StatsBomb accuracy leads at table precision. The model also leads StatsBomb x-MAE. The datasets and mark vocabularies differ from ours.",
+  "unit_split": "Exactly the four-action episodes in the published project forecast. One historical development split, the first 162 matches and 4,008 episodes for fitting all models, and the next 54 matches and 1,312 episodes for assessment. The fourth event must exist in the same pre-shot chain. All 16,266 entry statuses remain in the external cohort ledger. The source season final 90 contributes zero entries. The assessment 54 have already been studied.",
+  "design": "Independent three-history common-target adaptation. The first three observed actions (each with one of four recorded passing or carrying types), adjusted metric coordinates and incoming durations are the only inputs. Represent each event as a compact vector of mark, zone, elapsed-time-class one-hots and continuous movement features of the original comparator, then concatenate the three events, oldest first. The first incoming interval is unknown by design and encoded with its own history flag. All predictors use the same three raw observations.",
+  "neural_factorization": "Action is predicted independently of the other targets. With the action MLP frozen, three separate heads model P(time_bin|action,history), P(x_band|time_bin,action,history) and P(y_band|x_band,time_bin,action,history). Time and coordinates are categorical. Concatenated conditioning one-hots follow the sequential within-event token generation of Mendes-Neves et al. Separate small MLPs with categorical softmax implement the local factorization. The benchmark code instead feeds the action score vector to a single multivariate second MLP. This experiment implements the published model family with these stated adaptations. It does not run the benchmark repository's trained weights.",
+  "inference": "Given the first three events, enumerate four action choices, five duration choices and five length bands. Sum the conditional probabilities over unobserved marks and duration to obtain the joint probabilities of the 20 x/y cells. Predict the expected duration by weighting each bin's training-set mean in seconds with its marginal probability. No fourth-event variable is supplied to any head for scoring. Training each conditional head with the observed preceding target tokens is teacher forcing.",
+  "classes": {
+    "action": [
+      "ground_pass",
+      "carry",
+      "cross",
+      "other_pass"
+    ],
+    "spatial": "Five 21m longitudinal bands times four 17m lateral bands, zero-based Z=4*X+Y, identical to the common comparator's grid. The article discretizes coordinates more finely.",
+    "time_upper_edges_s": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "left_closed": true,
+    "last_time_bin": "4 seconds or later"
+  },
+  "training": {
+    "seeds": [
+      17,
+      37,
+      73
+    ],
+    "display_seed": 17,
+    "epochs_per_head": 36,
+    "batch_size": 128,
+    "hidden_widths": [
+      64,
+      64
+    ],
+    "optimizer": "Adam, 0.001",
+    "initialization": "Xavier uniform weights and zero bias",
+    "activation": "ReLU",
+    "loss": "Equal weight categorical cross entropy in each conditional head",
+    "selection": "Fixed budget and no model selection by later outcomes. Retrospective addition uses the existing 54 assessed fixtures. No new blind holdout."
+  },
+  "metrics": "Primary local metric action macro-F1 over all four classes, each weighted equally. Co-reported action top-1 accuracy, action cross entropy in nats, wait RMSE seconds and 20-zone cross entropy in nats. For links to the published benchmark also report absolute wait error, explicitly using our conditional expectation as point forecast. Report every seed and all six previously saved common-task forecasts, including three NMSTPP seeds. Paired percentile intervals (2000 draws, seed 641733) resample the 54 whole fixtures. Differences are LEM minus comparator, in the metric's original unit. Recompute each nonlinear metric from aggregated sufficient statistics within every replicate. Score all three LEM seeds versus each of the three common non-neural controls and the corresponding NMSTPP seed. For both LEM variants show all three seeds and compare them with their matched NMSTPP seed. Also pair the primary and sequential-token LEM by seed.",
+  "primary_benchmark_adapter": "lem3_<seed> follows the released OpenSTARLab topology. A sigmoid action MLP is trained with binary cross entropy on one-hot labels, then frozen. A second MLP receives the flattened history and its raw action-score vector. Its independent sigmoid scores learn one-hot time, x and y bins in one BCE loss. For four-class and 20-zone cross entropy normalize each block; combine x/y marginals by their product because this architecture supplies no x/y joint distribution. Waiting-time predictions use the expectation. All three seeds use the same compact width and budget. The published model YAMLs, fine bins, dataset and training weights do not transfer unchanged.",
+  "secondary_paper_adapter": "lem3_tokens_<seed> implements the article’s within-event sequential token dependencies explicitly. The neural_factorization and inference fields describe this variant. The main public comparison is the benchmark-adapter implementation. Both protocols, seeds and budgets were set before producing held-out scores for either LEM variant."
+}

@@ -1,0 +1,1393 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-25",
+  "status": "ALL_THREE_METHOD_DEVELOPMENT_DECISIONS_FROZEN_NOT_TEMPORALLY_VALIDATED",
+  "input_freeze": {
+    "path_from_implementation": "outputs/paired_mining_inputs_v1/paired_input_freeze_v1.json",
+    "sha256": "d6177f3851022c0c222645bbba5fea7310f891d11f8f43429b29bf0361f49006"
+  },
+  "kmeans_component": {
+    "path_from_implementation": "outputs/kmeans_development_v1/kmeans_parameter_freeze.json",
+    "sha256": "db545f3bed2af7f048159c282a1e6865bde7a9987b305ed68c25f0c1e08406f4",
+    "decision": "Keep full36/k2/seed23 as coarse behavior baseline; k7 diagnostic only."
+  },
+  "support_fine": 0.005,
+  "support_four": 0.005,
+  "minimum_chain_count": 84,
+  "chain_denominator": 16759,
+  "all_main_local_intersections": 18137,
+  "existing_excluded": 1378,
+  "main_episodes": 16266,
+  "unassigned_kmeans": 1949,
+  "all_denominator_changes": 0,
+  "granularity": "fine6 primary, coarse4 fixed sensitivity; no winner selected",
+  "primary_constraint": {
+    "max_intervening_progression_actions": 1,
+    "max_span_ticks": 200000,
+    "tick_seconds": 0.0001
+  },
+  "sensitivity_constraints": {
+    "gap0_span10": [
+      0,
+      100000
+    ],
+    "gap2_span20": [
+      2,
+      200000
+    ]
+  },
+  "all_frozen_report_entries": [
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 1,
+      "pattern_id": "AP_fine6_66fbba8fbdf38913",
+      "items": [
+        "T382",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 2,
+      "pattern_id": "AP_fine6_1abb2a64fcf250a1",
+      "items": [
+        "T355",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 3,
+      "pattern_id": "AP_fine6_285bfde618ab86f8",
+      "items": [
+        "T300",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 4,
+      "pattern_id": "AP_fine6_cb6ab93311c57740",
+      "items": [
+        "T280",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 5,
+      "pattern_id": "AP_fine6_fe90df101195c57e",
+      "items": [
+        "T300",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 6,
+      "pattern_id": "AP_fine6_fab476b9d35ee08a",
+      "items": [
+        "T382",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 7,
+      "pattern_id": "AP_fine6_e1d2a98edda92787",
+      "items": [
+        "T300",
+        "T450"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CROSS|LATERAL|RIGHT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 8,
+      "pattern_id": "AP_fine6_560cd955a8bb0546",
+      "items": [
+        "T280",
+        "T563"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 9,
+      "pattern_id": "AP_fine6_924f7e854808bcb3",
+      "items": [
+        "T300",
+        "T382"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 10,
+      "pattern_id": "AP_fine6_290350b62eea8b9e",
+      "items": [
+        "T355",
+        "T563"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 11,
+      "pattern_id": "AP_fine6_744aacf81ba86b1f",
+      "items": [
+        "T355",
+        "T488"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|BACKWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 12,
+      "pattern_id": "AP_fine6_b9833f9c48ed61e0",
+      "items": [
+        "T382",
+        "T508"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|BACKWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 1,
+      "pattern_id": "fine6:PS:e2a415bf6e268246",
+      "items": [
+        "T300",
+        "T450"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CROSS|LATERAL|RIGHT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 2,
+      "pattern_id": "fine6:PS:32bc06a1d6aadc7e",
+      "items": [
+        "T681",
+        "T382"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 3,
+      "pattern_id": "fine6:PS:1db08b5b42daa50a",
+      "items": [
+        "T681",
+        "T300"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 4,
+      "pattern_id": "fine6:PS:8c2f1b89c595334e",
+      "items": [
+        "T382",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 5,
+      "pattern_id": "fine6:PS:60ea6e169495f1bf",
+      "items": [
+        "T644",
+        "T355"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 6,
+      "pattern_id": "fine6:PS:abd22d82ec9d1c1f",
+      "items": [
+        "T355",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 7,
+      "pattern_id": "fine6:PS:a9a248b73ea53b4a",
+      "items": [
+        "T300",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 8,
+      "pattern_id": "fine6:PS:e6c8f0d2bef73a42",
+      "items": [
+        "T280",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 9,
+      "pattern_id": "fine6:PS:b7f5e35cd4da3014",
+      "items": [
+        "T300",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 10,
+      "pattern_id": "fine6:PS:a0981f408599f5b7",
+      "items": [
+        "T280",
+        "T440"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CROSS|LATERAL|LEFT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 11,
+      "pattern_id": "fine6:PS:1b576b86476caa8a",
+      "items": [
+        "T382",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "fine_primary",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 12,
+      "pattern_id": "fine6:PS:6b003d7f29c043b8",
+      "items": [
+        "T644",
+        "T280"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 1,
+      "pattern_id": "AP_fine6_66fbba8fbdf38913",
+      "items": [
+        "T382",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 2,
+      "pattern_id": "AP_fine6_1abb2a64fcf250a1",
+      "items": [
+        "T355",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 3,
+      "pattern_id": "AP_fine6_285bfde618ab86f8",
+      "items": [
+        "T300",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 4,
+      "pattern_id": "AP_fine6_cb6ab93311c57740",
+      "items": [
+        "T280",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 5,
+      "pattern_id": "AP_fine6_fe90df101195c57e",
+      "items": [
+        "T300",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 6,
+      "pattern_id": "AP_fine6_fab476b9d35ee08a",
+      "items": [
+        "T382",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 7,
+      "pattern_id": "AP_fine6_e1d2a98edda92787",
+      "items": [
+        "T300",
+        "T450"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CROSS|LATERAL|RIGHT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 8,
+      "pattern_id": "AP_fine6_560cd955a8bb0546",
+      "items": [
+        "T280",
+        "T563"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 9,
+      "pattern_id": "AP_fine6_924f7e854808bcb3",
+      "items": [
+        "T300",
+        "T382"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 10,
+      "pattern_id": "AP_fine6_290350b62eea8b9e",
+      "items": [
+        "T355",
+        "T563"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 11,
+      "pattern_id": "AP_fine6_744aacf81ba86b1f",
+      "items": [
+        "T355",
+        "T488"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|BACKWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "apriori",
+      "display_rank": 12,
+      "pattern_id": "AP_fine6_b9833f9c48ed61e0",
+      "items": [
+        "T382",
+        "T508"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|BACKWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 1,
+      "pattern_id": "fine6:PS:e2a415bf6e268246",
+      "items": [
+        "T300",
+        "T450"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CROSS|LATERAL|RIGHT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 2,
+      "pattern_id": "fine6:PS:32bc06a1d6aadc7e",
+      "items": [
+        "T681",
+        "T382"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 3,
+      "pattern_id": "fine6:PS:1db08b5b42daa50a",
+      "items": [
+        "T681",
+        "T300"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 4,
+      "pattern_id": "fine6:PS:8c2f1b89c595334e",
+      "items": [
+        "T382",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 5,
+      "pattern_id": "fine6:PS:60ea6e169495f1bf",
+      "items": [
+        "T644",
+        "T355"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 6,
+      "pattern_id": "fine6:PS:abd22d82ec9d1c1f",
+      "items": [
+        "T355",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 7,
+      "pattern_id": "fine6:PS:a9a248b73ea53b4a",
+      "items": [
+        "T300",
+        "T681"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 8,
+      "pattern_id": "fine6:PS:e6c8f0d2bef73a42",
+      "items": [
+        "T280",
+        "T644"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 9,
+      "pattern_id": "fine6:PS:b7f5e35cd4da3014",
+      "items": [
+        "T300",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 10,
+      "pattern_id": "fine6:PS:a0981f408599f5b7",
+      "items": [
+        "T280",
+        "T440"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CROSS|LATERAL|LEFT|FINAL_THIRD|CENTRE|OPPONENT_BOX"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 11,
+      "pattern_id": "fine6:PS:1b576b86476caa8a",
+      "items": [
+        "T382",
+        "T586"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|RIGHT|FINAL_THIRD|RIGHT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "fine6",
+      "method": "prefixspan",
+      "display_rank": 12,
+      "pattern_id": "fine6:PS:6b003d7f29c043b8",
+      "items": [
+        "T644",
+        "T280"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD",
+        "CARRY|FORWARD|LEFT|FINAL_THIRD|LEFT|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 1,
+      "pattern_id": "AP_coarse4_ca59a15709079e3f",
+      "items": [
+        "C062",
+        "C120"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 2,
+      "pattern_id": "AP_coarse4_6dbea6423ca396dc",
+      "items": [
+        "C050",
+        "C106"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 3,
+      "pattern_id": "AP_coarse4_11ac567cc97f4479",
+      "items": [
+        "C050",
+        "C120"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 4,
+      "pattern_id": "AP_coarse4_a1971ef297fc4fb2",
+      "items": [
+        "C070",
+        "C129"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 5,
+      "pattern_id": "AP_coarse4_a85a81fbada16331",
+      "items": [
+        "C062",
+        "C106"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 6,
+      "pattern_id": "AP_coarse4_29fc5aba6735f2c4",
+      "items": [
+        "C050",
+        "C088"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "CROSS|LATERAL|FINAL_THIRD|OPPONENT_BOX"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 7,
+      "pattern_id": "AP_coarse4_053a5185be1d5446",
+      "items": [
+        "C050",
+        "C062"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 8,
+      "pattern_id": "AP_coarse4_5eb849cc1e1b07a5",
+      "items": [
+        "C106",
+        "C120"
+      ],
+      "token_strings": [
+        "GROUND_PASS|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 9,
+      "pattern_id": "AP_coarse4_df07e5accd179abf",
+      "items": [
+        "C055",
+        "C129"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|MIDDLE_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 10,
+      "pattern_id": "AP_coarse4_729bddcd6ce8281b",
+      "items": [
+        "C062",
+        "C093"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|BACKWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 11,
+      "pattern_id": "AP_coarse4_951bb2d8c3cade57",
+      "items": [
+        "C095",
+        "C129"
+      ],
+      "token_strings": [
+        "GROUND_PASS|BACKWARD|FINAL_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "apriori",
+      "display_rank": 12,
+      "pattern_id": "AP_coarse4_efcafa70edd57499",
+      "items": [
+        "C039",
+        "C120"
+      ],
+      "token_strings": [
+        "CARRY|BACKWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "unordered"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 1,
+      "pattern_id": "coarse4:PS:9dcc07c71a2a8088",
+      "items": [
+        "C062",
+        "C120"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 2,
+      "pattern_id": "coarse4:PS:a4c8edc6f6638700",
+      "items": [
+        "C120",
+        "C062"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 3,
+      "pattern_id": "coarse4:PS:c9af8beefa96edd4",
+      "items": [
+        "C120",
+        "C050"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 4,
+      "pattern_id": "coarse4:PS:3bd57ea693c7980e",
+      "items": [
+        "C070",
+        "C129"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 5,
+      "pattern_id": "coarse4:PS:b3e6423408480f4f",
+      "items": [
+        "C129",
+        "C070"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD",
+        "CARRY|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 6,
+      "pattern_id": "coarse4:PS:f9dbc9d31a2efec1",
+      "items": [
+        "C050",
+        "C088"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "CROSS|LATERAL|FINAL_THIRD|OPPONENT_BOX"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 7,
+      "pattern_id": "coarse4:PS:0dc839f7ee8ebe1c",
+      "items": [
+        "C050",
+        "C120"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 8,
+      "pattern_id": "coarse4:PS:e1009c22935822c6",
+      "items": [
+        "C129",
+        "C129"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 9,
+      "pattern_id": "coarse4:PS:2903ee4bf7e4e79e",
+      "items": [
+        "C120",
+        "C120"
+      ],
+      "token_strings": [
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|LATERAL|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 10,
+      "pattern_id": "coarse4:PS:f87d03f51b19ec83",
+      "items": [
+        "C062",
+        "C106"
+      ],
+      "token_strings": [
+        "CARRY|LATERAL|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 11,
+      "pattern_id": "coarse4:PS:155408f943704890",
+      "items": [
+        "C095",
+        "C129"
+      ],
+      "token_strings": [
+        "GROUND_PASS|BACKWARD|FINAL_THIRD|MIDDLE_THIRD",
+        "GROUND_PASS|LATERAL|MIDDLE_THIRD|MIDDLE_THIRD"
+      ],
+      "constraint": "primary"
+    },
+    {
+      "view": "paired_granularity",
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "display_rank": 12,
+      "pattern_id": "coarse4:PS:9b407d8026ab4e75",
+      "items": [
+        "C050",
+        "C106"
+      ],
+      "token_strings": [
+        "CARRY|FORWARD|FINAL_THIRD|FINAL_THIRD",
+        "GROUND_PASS|FORWARD|FINAL_THIRD|FINAL_THIRD"
+      ],
+      "constraint": "primary"
+    }
+  ],
+  "report_entries_including_identical_views": 72,
+  "unique_displayed_units": 48,
+  "selected_full_record": {
+    "path_from_sequence_output": "comparison/selected_patterns.json",
+    "sha256": "bb9c43f833b46a34aa2ec9c1b528ceac5dfa43dce7bee4cbe39c336fbb88d356"
+  },
+  "complete_candidate_artifacts": [
+    {
+      "path_from_sequence_output": "apriori/apriori_run_summary.json",
+      "sha256": "c6c26e30c6a7557d02ee513966b521d07f64a54110cacf9dc761eec8c3301d47"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s005/itemsets.jsonl.gz",
+      "sha256": "c54dfa69e668c8c6d09c72ff774f4072b6baf7992864ec8102b4091a804cea2c"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s005/rules.jsonl.gz",
+      "sha256": "4354e072f3466f0c476b31f11285fd0c458d7e17a65cc2de066a076be80b25a6"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s005/singletons.jsonl.gz",
+      "sha256": "fface983117dc096cf95ea763092a65aa5b7fdd14287a3fb6c641f99c5ea9e6a"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s005/summary.json",
+      "sha256": "dfe32a454ca12c891682a319b591efafb597d466706080b2fd48e984845c2ca9"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s010/itemsets.jsonl.gz",
+      "sha256": "f33fbd68989a5b99b7e63b15e4729a3ac21ce5312f5ca360fbcd9ece5467874e"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s010/rules.jsonl.gz",
+      "sha256": "c05fe3cf2e2a5f74d36a79c03a87dfe15719a4108ac3fe95597a64a386537b6d"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s010/singletons.jsonl.gz",
+      "sha256": "b5b70be306ea8240b6d31440e4cb76107f58d0b32582521faba44f7430e05b0f"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s010/summary.json",
+      "sha256": "e80e3974014eca0bebd1a8fbaaa7ff6c5be07a7c8543ff71b285da8bcb4f5128"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s020/itemsets.jsonl.gz",
+      "sha256": "8db2f2b9073812e299e3036adc74ec810291e1b0c8a3de3f39cfa48f9b4e4c81"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s020/rules.jsonl.gz",
+      "sha256": "20a098bfb2fb8897bfdb03ed74b5f8528d5ee1cfb36fd9a4dd2a4e55f4e3e0aa"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s020/singletons.jsonl.gz",
+      "sha256": "5b49d864be549421d9f7b68495fbb2171de1bd650623d3b9b35c51f0ee170663"
+    },
+    {
+      "path_from_sequence_output": "apriori/coarse4/s020/summary.json",
+      "sha256": "4c7e6bde10417d354b34490217db6972355d2290c204ae30bcaec1c5c979638c"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s005/itemsets.jsonl.gz",
+      "sha256": "071f1f85b1e1702dd6efccb52087f46178f5d6dd579d45fe121a9046ab4b8e14"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s005/rules.jsonl.gz",
+      "sha256": "8cc035d4decd10e40df962e88ac00662d2879f37a9710afe59bd5f38bf92c392"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s005/singletons.jsonl.gz",
+      "sha256": "f5dbca6d36748e3cdb2a30dc7ec7c885b92c79b4e05318b03a9481f25f12f952"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s005/summary.json",
+      "sha256": "7ccba3b8b0c6b6316409abfe28f99334d83316f2c44b1836669422ff36bb80e1"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s010/itemsets.jsonl.gz",
+      "sha256": "8af0ee09c12b599469a247e7c9f50d1840fe0c6e870d446932a22deb3b704cd5"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s010/rules.jsonl.gz",
+      "sha256": "367b96fc21dad7c0ae3e085977eb8f72000ee6c48317e6fa1507211ae128786e"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s010/singletons.jsonl.gz",
+      "sha256": "3f35cf999d74714d06cb511654479e23f2496db15c01433154a4712152bb202e"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s010/summary.json",
+      "sha256": "a082dfc0ca8703e8d2fa70025395511a5ab577ada7a2957c3d96d8af1f69bad5"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s020/itemsets.jsonl.gz",
+      "sha256": "aa41da5ca3c005e3d16c932fd9d9d22659df54887a168fb9c293ec95e194875a"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s020/rules.jsonl.gz",
+      "sha256": "aeb6f23f438b5191379e7335c0637404256c6cc51a26ec54c26cd4f197e7363e"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s020/singletons.jsonl.gz",
+      "sha256": "d289f40c5f13bf5c390877d7996f33b89366f30b2689649ccb1cc56e326fd787"
+    },
+    {
+      "path_from_sequence_output": "apriori/fine6/s020/summary.json",
+      "sha256": "55e5f659ba042f44b7649fd4d14a8e442623be38d14df5219b87a125a92a86cb"
+    },
+    {
+      "path_from_sequence_output": "apriori/self_test.json",
+      "sha256": "8e2f2ef6487dfa33183ac0ac06341af999b1e5fbc454790d0f7684c094ba4fd2"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s005/occurrences.jsonl.gz",
+      "sha256": "51bc9a6b1bb797c11c657339dc5e65eba4fa281d6604cc160a496fceeae7798e"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s005/patterns.jsonl.gz",
+      "sha256": "fb9d013ee94efe832ddd711ab787bfcccbb28a6cae60d2bf09a8062b35420075"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s005/summary.json",
+      "sha256": "7bddc8b2bf0aaf5b2790ce27512436b183170f1e8f62af8c09e3fa44afe1cfd5"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s010/occurrences.jsonl.gz",
+      "sha256": "0029388d9a2c2165d8a801d8418643d85bcec7cbce6443fec99bd4f819b403ac"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s010/patterns.jsonl.gz",
+      "sha256": "6c834f236e3fb4b79a63e41775e0e0666700f77b5a1bf72ff9164c2a4fbf19fc"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s010/summary.json",
+      "sha256": "d862d3173986d265cc8090e0a4a68af4b75647df6f8d1b8443dfe5f22fd77c26"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s020/occurrences.jsonl.gz",
+      "sha256": "31f878ff1987fc884cf8ad2412a62f568907e404b4b45b367c6c42e38e8fc719"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s020/patterns.jsonl.gz",
+      "sha256": "0bd96db0ba4ba305d69bdb8c622a516b04c0ace1702f35d91f980a584d62f8b2"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/coarse4/s020/summary.json",
+      "sha256": "3d48dc46d7d0b98a64797bde13fe24bfbef68a94057bf3f0effa6930d750bca8"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s005/occurrences.jsonl.gz",
+      "sha256": "c7409eac177ea5268d929cce5142e1c309af7b5f1b633bc0a6ef088740920a02"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s005/patterns.jsonl.gz",
+      "sha256": "e4fd4b179e529789d10a7584c40d85b128e397e6db2204d3604217d44b3cf760"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s005/summary.json",
+      "sha256": "a1647e8a7f3701d5077c4e4038c78c6a8bac270031992ad893827597de5afb08"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s010/occurrences.jsonl.gz",
+      "sha256": "980a959a304d4aedd42652e554b14f1085bc7727eaa0fab5320bf2bce3d7cb35"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s010/patterns.jsonl.gz",
+      "sha256": "dbd882429790899c9dfdf34637bd46afa8878390545c9850583d03af7ba44bc7"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s010/summary.json",
+      "sha256": "9745da6ad5fef6d1c409a815805b7e4d81ce57e6de4237d770158ecd9d079a27"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s020/occurrences.jsonl.gz",
+      "sha256": "d7e1720017c7bc60d0aee7d6ba9357f512b56f9901aba46d59cab43f13239ca4"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s020/patterns.jsonl.gz",
+      "sha256": "0b07737cb8d80b2cf0cb325a2751a203a038b5c20097aae384a09f0ca1adca40"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/fine6/s020/summary.json",
+      "sha256": "668168eddc6731964d0a0cbd0e248161c13d3a8ca68050e28ceea81930a92c91"
+    },
+    {
+      "path_from_sequence_output": "prefixspan/prefixspan_run_summary.json",
+      "sha256": "9ebb801115912c44820073bdabc6ca9cf4a5152692c836dbc74e6e263df60910"
+    }
+  ],
+  "interpretation_rules": [
+    "No tactic, decision-quality, supply superiority, or training-effect claims from support/shuffle alone.",
+    "gap1 allows an omitted original progression action; different players can complete a pattern.",
+    "Full multisets, repetitions, raw context, family residual and selective missingness remain explicit.",
+    "First qualifying completion in same local anchors future opportunity; prior/at-anchor shots are separate.",
+    "Keep supply observation coverage, opportunity quantity/shot-xG, and finishing separate."
+  ],
+  "temporal_next": "Apply all frozen transformations/centroids/dictionaries/patterns to the existing 90 matches; no refit, support reselection, vocabulary expansion or winner filtering.",
+  "temporal_validation_performed": false,
+  "chance_state_analysis_performed": false,
+  "beyond_lecture_eligibility_confirmed": false,
+  "source_limit": "Original PrefixSpan run omitted contemporaneous miner source hash; current source inventory and exhaustive independent output verification are bound by delivery."
+}

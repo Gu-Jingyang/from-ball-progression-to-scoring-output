@@ -1,0 +1,305 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-25",
+  "status": "FROZEN_READY_FOR_MINING_NOT_EXECUTED",
+  "scope": {
+    "header_variant": "primary",
+    "split": "development",
+    "matches": 216,
+    "main_episodes": 16266,
+    "all_main_local_intersections": 18137,
+    "common_transactions": 16759,
+    "not_common_transactions": 1378,
+    "common_empty": 694,
+    "common_one_action": 5281,
+    "common_two_or_more": 10784,
+    "common_action_occurrences": 70656,
+    "denominator_unit": "one original local-chain x first-FT episode-window intersection",
+    "common_policy": "The same original common IDs in all four cells, including complete empty/single chains; no resegmentation, repeated-token compression or unknown recovery.",
+    "validation_policy": "No validation observations, tokens, OOVs, outcomes or fitting in this snapshot; snapshot only the existing ordered 216 development match IDs."
+  },
+  "comparison_protocol_sha256": "55f0464a0beb77673bfcef5e9544ea6fa42744fce3355f77bdb042dbe8dab588",
+  "input_files": [
+    {
+      "representation": "fine6",
+      "method": "apriori",
+      "path_from_output": "fine6/apriori_transactions.jsonl.gz",
+      "rows": 16759,
+      "sha256": "665539abe450cc22588c2e9e7601775a4b753e0e38f4ca90b2e180e15ca5ae0f"
+    },
+    {
+      "representation": "fine6",
+      "method": "prefixspan",
+      "path_from_output": "fine6/prefixspan_sequences.jsonl.gz",
+      "rows": 16759,
+      "sha256": "588d016b6a28510c854da3d32338b6b82dd682533841b0e8a0c63c9a2304b2f0"
+    },
+    {
+      "representation": "coarse4",
+      "method": "apriori",
+      "path_from_output": "coarse4/apriori_transactions.jsonl.gz",
+      "rows": 16759,
+      "sha256": "c8692409d8d4f3a320e792232176511c49b8bdb465bfdc809e55933bbc7d4c78"
+    },
+    {
+      "representation": "coarse4",
+      "method": "prefixspan",
+      "path_from_output": "coarse4/prefixspan_sequences.jsonl.gz",
+      "rows": 16759,
+      "sha256": "edb71e64a8a5cb0f10e9b01e395d93a4ef0563e47cded01260a154991979f26a"
+    }
+  ],
+  "common_ids_sha256_sorted_compact_json": "9cc6b25f691d997e7819a9f89bd6a61594c805e020f33f3ed7e40e9525cf3580",
+  "source_sha256": {
+    "configs/paired_mining_comparison_v1.json": "55f0464a0beb77673bfcef5e9544ea6fa42744fce3355f77bdb042dbe8dab588",
+    "configs/development_experiments_v1.json": "8ffe34eae4baac591bfdce837c860401d7d79ab52819e4fa73ca22a3ef0427a8",
+    "configs/baseline_comparison_plan.json": "ff0b21b89956554c1ed8083b31a11d00df744fc473d112469751936311fe9a2b",
+    "configs/token_dictionary_v1.json": "584dcdd4c7b8695b8d3429a9e5059594f71dd0fd731b275f50f9e27a685b0d06",
+    "configs/match_split_v1.json": "e2da4221713891f6b6a5fa3a3e8f168e40644fdc4ac3718bd60c1f5280706dfc",
+    "configs/segmentation_v0_1.json": "b1d475563e8b989523678a4bf7b96a673c07e022054b83ba12f7d29737705c49",
+    "configs/sample_policy_v1.json": "59a4faa4ba50cddfcf9e95decd24aaef280d5597df1f3ed478e09dd5b300a370",
+    "outputs/preprocessing_v1/token_transactions.jsonl.gz": "3a164fb66d807fd23f489c0961346a30446a9c46b509b52ccd9be7d2de835f59",
+    "outputs/preprocessing_v1/token_ledger.jsonl.gz": "87299d26ea8c7463df5390d03f7e45a091f73ec1f9d942bd9ab585bf1015b589",
+    "outputs/preprocessing_v1/token_common_sample.json": "1a61ce9b162aae0809207106003e61a8d61145c27b6d25fd0b1cb24c3d46c96a",
+    "outputs/preprocessing_v1/episode_first_ft.jsonl.gz": "637a2479636b5d4fa59dbbd0f390b3e62f91323998212be33317fe55eeceb127",
+    "outputs/preprocessing_v1/preprocessing_freeze_v1.json": "67944525f2e70fa4f53d464ab2de36e09df5dc9a6134471782e9b3b0e6ab0e64",
+    "粒度敏感性补充协议_v1.md": "a811101d6ac92133a25f611731af152aa514fceffcebc09c8e5f562ae4c6e7af",
+    "outputs/boundary_cause_audit_v1/boundary_revision_assessment.json": "22bf6a87eb799457b649120e59f07d276ba04768fd8102e259538ff85696a517"
+  },
+  "production_inputs_modified": 0,
+  "segmentation_revision_triggered": false,
+  "previous_models_invalidated": 0,
+  "denominator_comparison": [
+    {
+      "metric": "主观察episode",
+      "old": 16266,
+      "new": 16266,
+      "delta": 0
+    },
+    {
+      "metric": "全部local×窗口交集",
+      "old": 18137,
+      "new": 18137,
+      "delta": 0
+    },
+    {
+      "metric": "共同链",
+      "old": 16759,
+      "new": 16759,
+      "delta": 0
+    },
+    {
+      "metric": "原已排除链",
+      "old": 1378,
+      "new": 1378,
+      "delta": 0
+    },
+    {
+      "metric": "共同空链",
+      "old": 694,
+      "new": 694,
+      "delta": 0
+    },
+    {
+      "metric": "共同单动作链",
+      "old": 5281,
+      "new": 5281,
+      "delta": 0
+    },
+    {
+      "metric": "共同≥2动作链",
+      "old": 10784,
+      "new": 10784,
+      "delta": 0
+    },
+    {
+      "metric": "共同原动作数",
+      "old": 70656,
+      "new": 70656,
+      "delta": 0
+    }
+  ],
+  "selected_parameters": {
+    "fine_support": null,
+    "four_cell_support": null,
+    "main_pattern_ids": [],
+    "granularity_winner": null
+  },
+  "execution_status": {
+    "pattern_mining_performed": false,
+    "shuffle_performed": false,
+    "opportunity_analysis_performed": false,
+    "validation_analysis_performed": false
+  },
+  "acceptance": {
+    "independent_checks": 1867090,
+    "independent_errors": 0,
+    "protocol_checks": 20,
+    "blocking_findings": 0
+  },
+  "previous_manifest_sha256": "a8eccfa9981a7b8596480d7df87f67d65e2401259e4c4a781b9196c42ca0b83e",
+  "previous_document_relocations": {
+    "IMPECT_Project_研究总纲.md": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/IMPECT_Project_研究总纲.md",
+    "当前进度.md": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/当前进度.md",
+    "项目文档/研究日志.md": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/项目文档/研究日志.md"
+  },
+  "history_checks": {
+    "boundary_artifacts": 24,
+    "granularity_artifacts": 9,
+    "kmeans_artifacts": 67,
+    "raw_matches": 216
+  },
+  "next_step": "Run finite fine/coarse x Apriori/PrefixSpan candidate mining, retaining completion/budget states before choosing S_fine and S_four.",
+  "artifacts": [
+    {
+      "path_from_group": "IMPECT_Project_实施/configs/paired_mining_comparison_v1.json",
+      "bytes": 17156,
+      "sha256": "55f0464a0beb77673bfcef5e9544ea6fa42744fce3355f77bdb042dbe8dab588"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/coarse4/apriori_transactions.jsonl.gz",
+      "bytes": 166002,
+      "sha256": "c8692409d8d4f3a320e792232176511c49b8bdb465bfdc809e55933bbc7d4c78"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/coarse4/prefixspan_sequences.jsonl.gz",
+      "bytes": 181563,
+      "sha256": "edb71e64a8a5cb0f10e9b01e395d93a4ef0563e47cded01260a154991979f26a"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/common_action_slots.jsonl.gz",
+      "bytes": 2081441,
+      "sha256": "0f4ddffee2f69484d6a1cfc17551d1b65e6b68d29434857ed0feb4c54d08cf5a"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/common_context.jsonl.gz",
+      "bytes": 545713,
+      "sha256": "e70b96473b3ce9087d11df9e29a0422e29f599bcc3a6cdc2814302d534d8ef04"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/development_blocks.json",
+      "bytes": 7419,
+      "sha256": "ebe69ba1684125bac438293ab1d3d4d60d70310e655aedead05fb8e5fa6330bd"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/fine6/apriori_transactions.jsonl.gz",
+      "bytes": 209102,
+      "sha256": "665539abe450cc22588c2e9e7601775a4b753e0e38f4ca90b2e180e15ca5ae0f"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/fine6/prefixspan_sequences.jsonl.gz",
+      "bytes": 212748,
+      "sha256": "588d016b6a28510c854da3d32338b6b82dd682533841b0e8a0c63c9a2304b2f0"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/fine_to_coarse_map.json",
+      "bytes": 185314,
+      "sha256": "1f61eeb3649eabbed71f7589d8c1fa4a86f8ee85c856a89eccee8cca93448c3e"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/independent/independent_paired_input_audit.json",
+      "bytes": 25718,
+      "sha256": "6ce4c303d3c8a9d2ca93d62c1e9e41ddeee6ae1c5429128f99ed3c4357493528"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/independent/independent_verification.md",
+      "bytes": 950,
+      "sha256": "eff51f52bdde5d6890d14a27c62963f7eb04f0c327f1d1cfe2dc4ebe517030be"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/independent/verify_paired_mining_inputs.py",
+      "bytes": 25336,
+      "sha256": "c4cadb5b57fbe4ba4a9f429a56bd38721ba94c262254cd5cda598a5c014df706"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/input_snapshot_summary.json",
+      "bytes": 4308,
+      "sha256": "b5de2cfdea3d858083cb6960e24dc75fb62b221e2fd6319d9bd51af6cf0477fb"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/input_unit_manifest.json",
+      "bytes": 1213969,
+      "sha256": "ae62581facdd3a35fc8edf1f2ba510a34fb0a040fd3ffcbebf1625a85d78f1e3"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/main_local_coverage_ledger.jsonl.gz",
+      "bytes": 1103842,
+      "sha256": "5e552629271a5f02f58990973654bcb74a405374ebaa2d0845ad0d06b43d37ad"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/projection_trace_examples.json",
+      "bytes": 15094,
+      "sha256": "9dd4e14636ce0fd12f7d52572a94ffc4c3fb15afe284fc3a6ce5b768898de290"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/protocol_review.json",
+      "bytes": 6270,
+      "sha256": "ff14455e90cf76c267fa00111aeb28465327c8dc96892f788f89269d7c4892c9"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/protocol_review.md",
+      "bytes": 5546,
+      "sha256": "2cb0a8e96c100c99ea0433659a2f01c3715dd09c228fadfaa12b126fe7243280"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_delivery_verification.json",
+      "bytes": 747,
+      "sha256": "29adb7186b82b7ea065eae7bdc792973ffdd92d68a55b9f2d40ddde54059bc9a"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/IMPECT_Project_研究总纲.md",
+      "bytes": 46967,
+      "sha256": "7830f88a728a8cd4e42d06c5a27cb01d898fe5259b181392e83dcec9c1f5b03e"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/当前进度.md",
+      "bytes": 13838,
+      "sha256": "1ea7253aa0e668afac290730fff769439ab37a73f7f0d7eb582dbbc1acc1d229"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/provenance/previous_documents/项目文档/研究日志.md",
+      "bytes": 27537,
+      "sha256": "35f289de2790715bbdbaa5b0116b05864596e4b16afbeffce2dbb38f44af921f"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/runtime_snapshot.json",
+      "bytes": 340,
+      "sha256": "91ca99d303896923d18b706e78ab357197e5136373068ab4130df03b45d9c4f7"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/vocabulary_snapshot.json",
+      "bytes": 140374,
+      "sha256": "1ca9bd082681f14e917df5b68c2ba3390859234cdd1a89cf56f479b5ae7bae87"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/src/build_paired_mining_inputs.py",
+      "bytes": 21168,
+      "sha256": "136fea53b5f4dbd811a67635ad639bdaec2e0c3bcd1d52dda0dda6592a3c6ea8"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/src/freeze_paired_mining_inputs.py",
+      "bytes": 27280,
+      "sha256": "9d996a201929f827e4d48208e8cbd8ab8099b3880391e751dd6c8ffeeb47487e"
+    },
+    {
+      "path_from_group": "IMPECT_Project_实施/粗细输入与比较冻结_v1.md",
+      "bytes": 11347,
+      "sha256": "a83871288f1a9133e602b8d9783c956e1812b3cdd977d3cb75c31f1146022553"
+    },
+    {
+      "path_from_group": "IMPECT_Project_研究总纲.md",
+      "bytes": 47664,
+      "sha256": "81d0aea3a156e0cd789736243b64ba174cbea0979ae8f25a98d16fefb86cd6f1"
+    },
+    {
+      "path_from_group": "当前进度.md",
+      "bytes": 14319,
+      "sha256": "88f5f07afc1e413598fe6aa15568a4620c907603a96605af971f1eea7651752b"
+    },
+    {
+      "path_from_group": "项目文档/研究日志.md",
+      "bytes": 31219,
+      "sha256": "9a1e97003ef20ced5ca534c5b5669553384e4e04a4ce7bbd254bf72039219e37"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "audit-outcomes": {
+    "script": "output/outcome_causal_audit_2026-11-26/audit_outcome.py",
+    "scripts": [
+      "output/outcome_causal_audit_2026-11-26/audit_outcome.py",
+      "output/outcome_causal_audit_2026-11-26/post_audit.py"
+    ],
+    "scope": "raw shot-goal audit followed by independent final-score checks and completed team-season table; run both scripts in order",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "style-fit": {
+    "script": "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+    "scope": "exploratory pre-shot style fitting; rewrites saved style results",
+    "expensive": true,
+    "workflow_group": "mainline",
+    "depends_on": [],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "style-outcomes": {
+    "script": "output/outcome_causal_audit_2026-11-26/style_preshot_outcomes.py",
+    "scope": "first-shot outcomes linked to stored labels",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "audit-outcomes",
+      "style-fit"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "style-benchmark": {
+    "script": "output/football_value_redesign_2026-11-26/team_style_benchmark_v3/run_team_style_benchmark.py",
+    "scope": "same-style context reference and fixed-label uncertainty",
+    "expensive": true,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "action-windows": {
+    "script": "output/football_value_redesign_2026-11-26/decision_pilot/fixed_all_initial_anchors/run_fixed_all_initial_anchors.py",
+    "scope": "all initial anchors and 15/20s observability; raw baseline",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "audit-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "action-fit": {
+    "script": "output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py",
+    "scope": "match-group cross-fitting and adjusted estimates",
+    "expensive": true,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "action-windows"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "mechanisms": {
+    "script": "output/football_value_redesign_2026-11-26/football_mechanisms_v3/build_mechanisms.py",
+    "scope": "all48 pre-first-shot linkage and cross-form mechanisms; explicit production execution may recreate historical ancillary displays, never the course report or slides; historical registered-match table; current three-state outcome comparison comes from league-diagnostics.",
+    "expensive": false,
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "style-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "cluster-controls": {
+    "script": "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py",
+    "scope": "fixed-population K2/K3 and representation controls; exploratory, does not replace frozen K3",
+    "expensive": true,
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "style-fit"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "style-axes": {
+    "base": "package",
+    "script": "code/final_upgrade/style_axes.py",
+    "scope": "Pitch coordinates with raw event reconstruction, season and temporal club atlas, cluster readout and equal-length pitch boards.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-fit"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "league-diagnostics": {
+    "base": "package",
+    "script": "code/final_upgrade/league_diagnostics.py",
+    "scope": "18 clubs, 54 style comparisons, frozen patterns observed before the first shot with three observation states, simultaneous intervals and original event reviews.",
+    "expensive": true,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-benchmark",
+      "coverage-context",
+      "style-axes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "sequence-landmark": {
+    "base": "package",
+    "script": "code/final_upgrade/sequence_landmark.py",
+    "scope": "Identical second-action forecast population for ordered and order-free indicators.",
+    "expensive": false,
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "style-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "spatial-transport": {
+    "base": "package",
+    "script": "code/final_upgrade/spatial_transport.py",
+    "scope": "Club retrieval from pre-shot action locations using Sinkhorn transport, L1 and Euclidean distances.",
+    "expensive": false,
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "style-axes",
+      "audit-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "modern-benchmark": {
+    "base": "package",
+    "script": "code/final_upgrade/modern_benchmark.py",
+    "scope": "20-second net NPxG: development mean and median, Ridge, HGB and TabM. MSE uses a mean reference and MAE uses a median reference.",
+    "expensive": true,
+    "optional_dependencies": "code/final_upgrade/modern_requirements.txt",
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "action-windows"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "tactical-media": {
+    "base": "package",
+    "script": "code/final_upgrade/tactical_media.py",
+    "scope": "Verified clips, an animated delivery comparison and an all-club season goal-difference reconciliation.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-outcomes",
+      "league-diagnostics"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "coverage-context": {
+    "base": "package",
+    "script": "code/final_upgrade/coverage_context.py",
+    "scope": "All 18 clubs and league, complete non-penalty arrivals including unassigned and unsupported groups, and the same-target Darmstadt pressure sensitivity.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "requires_saved_inputs": [
+      "code/runtime/output/outcome_causal_audit_2026-11-26/style_preshot_v2_outcomes/style_outcome_episode_ledger.jsonl.gz",
+      "code/runtime/output/football_value_redesign_2026-11-26/team_style_benchmark_v3/primary_support_ledger.jsonl.gz",
+      "code/runtime/output/football_value_redesign_2026-11-26/team_style_benchmark_v3/context_outcome_ledger.jsonl.gz",
+      "code/runtime/output/football_value_redesign_2026-11-26/team_style_benchmark_v3/all18_style_context_benchmarks.json",
+      "code/runtime/output/football_value_redesign_2026-11-26/team_style_benchmark_v3/protocol_before_outcome_join.json",
+      "code/runtime/Group/IMPECT_Project_实施/outputs/analysis_join_v0_1/shot_outcome.jsonl.gz",
+      "code/runtime/Group/IMPECT/IMPECT_DM_Candidate_2026-11-24/raw/data/squads/squads_743.json"
+    ],
+    "depends_on": [
+      "style-benchmark"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "style-feasibility": {
+    "base": "package",
+    "script": "code/final_upgrade/style_feature_feasibility.py",
+    "scope": "Development fixtures only: observed passing connections, rhythm and event-location features at possession and team-window scales.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-fit"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "team-windows": {
+    "base": "package",
+    "script": "code/final_upgrade/team_window_styles.py",
+    "scope": "Continuous team passing axes and all 18 clubs in 15-minute regulation windows, equal-volume comparisons, game state and stability. Original development fixtures only.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "style-feasibility"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "sequence-process": {
+    "base": "package",
+    "script": "code/final_upgrade/sequence_process.py",
+    "scope": "Four pre-shot on-ball actions, marked space-time process mixture, three common-target baselines and 162/54 fixture assessment within original development.",
+    "expensive": true,
+    "workflow_group": "mainline",
+    "requires_saved_inputs": [
+      "code/runtime/Group/IMPECT_Project_实施/configs/match_split_v1.json",
+      "code/runtime/output/football_value_redesign_2026-11-26/style_preshot_v2/episode_assignments.jsonl.gz",
+      "code/runtime/Group/IMPECT_Project_实施/outputs/preprocessing_v1/behavior_action_ledger.jsonl.gz",
+      "code/runtime/Group/IMPECT_Project_实施/outputs/preprocessing_v1/episode_first_ft.jsonl.gz"
+    ],
+    "depends_on": [
+      "style-fit"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "window-dec": {
+    "base": "package",
+    "script": "code/final_upgrade/window_dec.py",
+    "scope": "Eligible 15-minute team windows with five measured features. Fit raw K-means, autoencoder + K-means and DEC to 162 development fixtures and compare on the next 54. Requires team-windows.",
+    "expensive": true,
+    "optional_dependencies": "code/final_upgrade/modern_requirements.txt",
+    "workflow_group": "comparisons",
+    "depends_on": [
+      "team-windows"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "neural-event-comparison": {
+    "base": "package",
+    "script": "code/final_upgrade/neural_event_comparator.py",
+    "scope": "Forecast the fourth observed action using the first three. Compare a conditional Transformer adapted from Yeung et al. with the frozen marked processes on common type, pitch-zone and waiting-time targets. Requires sequence-process.",
+    "expensive": true,
+    "optional_dependencies": "code/final_upgrade/modern_requirements.txt",
+    "workflow_group": "mainline",
+    "depends_on": [
+      "sequence-process"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "window-sequence-outcomes": {
+    "base": "package",
+    "script": "code/final_upgrade/window_sequence_bridge.py",
+    "scope": "Join frozen team window and prefix labels to the actual first shot for every development entry, including unassigned entries and added time. Requires team-windows and sequence-process.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "team-windows",
+      "sequence-process"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "club-review-table": {
+    "base": "package",
+    "script": "code/final_upgrade/club_review_table.py",
+    "scope": "Reconcile the 18 team summaries to the entry ledger and window-by-component cells. Requires window-sequence-outcomes.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "window-sequence-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "lem3-forecast": {
+    "base": "package",
+    "script": "code/final_upgrade/lem3_comparator.py",
+    "scope": "Fit OpenSTARLab and within-event token versions of the three-event LEM. Compare all three seeds to the same fourth-event forecasts. Requires neural-event-comparison.",
+    "expensive": true,
+    "optional_dependencies": "code/final_upgrade/modern_requirements.txt",
+    "workflow_group": "mainline",
+    "depends_on": [
+      "neural-event-comparison"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  },
+  "switch-review-figure": {
+    "base": "package",
+    "script": "code/final_upgrade/draw_switch_review.py",
+    "scope": "Render the verified Augsburg switch, actual shot and three-event zone forecast from saved data.",
+    "expensive": false,
+    "workflow_group": "mainline",
+    "depends_on": [
+      "lem3-forecast",
+      "window-sequence-outcomes"
+    ],
+    "input_contract": "Saved preprocessing and fitted prerequisite assets are supplied. Dependency order rebuilds registered analyses, not raw preprocessing from empty outputs."
+  }
+}

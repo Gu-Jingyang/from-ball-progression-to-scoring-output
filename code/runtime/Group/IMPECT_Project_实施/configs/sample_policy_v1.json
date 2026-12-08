@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "frozen_on": "2026-11-24",
+  "status": "frozen_before_feature_token_tuning",
+  "dataset_commit": "d412b35943340d50867a48deddf64fb7b65c6191",
+  "split_config": "match_split_v1.json",
+  "population": "Keep every parent under both frozen header representations; create one observed episode per parent with first strict observed FT contact.",
+  "main_observation": {
+    "require_first_observed_ft": true,
+    "exclude_parent_left_censored": true,
+    "allowed_anchor_phases": ["IN_POSSESSION", "ATTACKING_TRANSITION", "SECOND_BALL"],
+    "set_piece_id_policy": "Record independently; non-null ID alone never excludes an allowed-phase observation.",
+    "restart_origin_policy": "Keep when anchor phase is allowed; preserve source and supply an excluding-restart-origin sensitivity flag.",
+    "shot_anchor_policy": "Keep observational population including SHOT anchors; do not select on shot outcome, xG or future actions.",
+    "right_censor_policy": "Keep observed facts and preserve unknown continuation; never replace incomplete totals with zero."
+  },
+  "behavior_window": {
+    "start": "Inclusive strict first FT event index; a PASS/DRIBBLE starting at that index is legitimate behavior.",
+    "events": "Same parent, same squad, index >= first FT index and index < exclusive stop; retain context/state events and all raw IDs separately.",
+    "stop": "First strictly subsequent same-squad phase SET_PIECE, or any actual explicit restart within the parent, exclusive; otherwise recorded parent end.",
+    "explicit_restart_types": ["KICK_OFF", "THROW_IN", "FREE_KICK", "GOAL_KICK", "CORNER"],
+    "explicit_shot_restart_actions": ["PENALTY_KICK", "DIRECT_FREE_KICK"],
+    "entry_metadata": "Arrival marker and pre-anchor supplying PASS/crossing DRIBBLE are entry context, not additional behavioral tokens.",
+    "no_bridge": "Saved local-chain boundaries remain barriers; an episode may contain several chains, never concatenate them for sequence support."
+  },
+  "model_base_eligibility": {
+    "kmeans": "Main observational population plus at least one observed PASS/DRIBBLE; final feature geometry/completeness applicability is audited by the feature layer.",
+    "apriori_prefixspan": "Main observational population. Keep empty/single-action original-chain intersections; token layer records common-eligible chains and unknown/observed-lower-bound status without counting segments as separate support units.",
+    "chain_unknown_end_reasons": ["NO_VIDEO_RIGHT_CENSOR", "FILE_END_RIGHT_CENSOR", "FOUL_UNRESOLVED_END", "REFEREE_INTERRUPTION_UNRESOLVED"],
+    "chain_scope": "An earlier SHOT-closed chain may be complete within a right-censored parent; chain completeness is not copied indiscriminately from parent."
+  },
+  "outcome_policy": "Window SHOT IDs and supplied pre-shot xG are recomputed within this window in a separate one-to-one episode_result table. At-anchor and strictly-post-anchor shots are separated; no parent-wide xG is substituted.",
+  "development_semantic_coverage_review": {
+    "variant": "primary",
+    "matches": 216,
+    "observed_ft_parents": 23448,
+    "main_observation_parents": 16266,
+    "main_restart_origin_continuation": 2979,
+    "main_shot_at_anchor": 244,
+    "main_without_pass_or_dribble": 475,
+    "main_parent_internal_later_phase_or_restart_stops": 0,
+    "note": "Semantic coverage only; no xG, shot outcome, clusters or patterns used. Rules apply unchanged to chronological validation."
+  },
+  "prohibited_selection": ["xG", "shot or goal outcome", "cluster separation", "favorite teams", "validation model performance"],
+  "revision_policy": "New contradictory semantic evidence requires a versioned rule change and rebuilt dependent tables; no tuning this policy to validation outcomes."
+}

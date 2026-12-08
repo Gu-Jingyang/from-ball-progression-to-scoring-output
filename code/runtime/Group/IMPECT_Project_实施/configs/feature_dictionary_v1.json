@@ -1,0 +1,166 @@
+{
+  "version": "1.1.0",
+  "date": "2026-11-25",
+  "status": "longitudinal_revision_before_mining",
+  "scope": "Retrospective visible front-field continuation; no claim of full-team tactics or causal effects",
+  "unit": "one first-FT episode under the frozen sample policy, with all rows retained",
+  "actions": [
+    "PASS",
+    "DRIBBLE"
+  ],
+  "start_inclusive": true,
+  "pass_reception": "one raw PASS is one behavior; RECEPTION/LBR only contact metadata, never another progression",
+  "coordinates": "actor-aligned adjCoordinates; differences are observed endpoint displacements, not trajectory or intention",
+  "direction": "STATIONARY if dx=dy=0; FORWARD if dx>abs(dy); BACKWARD if -dx>abs(dy); otherwise LATERAL. Exact 45-degree sectors, no learned metre threshold.",
+  "lanes": [
+    "LEFT_WING",
+    "LEFT_HALF_SPACE",
+    "CENTER",
+    "RIGHT_HALF_SPACE",
+    "RIGHT_WING"
+  ],
+  "pass_forms": {
+    "ground": [
+      "LOW_PASS",
+      "DIAGONAL_PASS"
+    ],
+    "aerial": [
+      "CHIPPED_PASS",
+      "SHORT_AERIAL_PASS"
+    ],
+    "cross": [
+      "LOW_CROSS",
+      "HIGH_CROSS"
+    ],
+    "header": [
+      "HEADER"
+    ]
+  },
+  "feature_groups": {
+    "space": {
+      "weight": 0.15,
+      "columns": [
+        "start_left_wing_share",
+        "start_left_half_space_share",
+        "start_center_share",
+        "start_right_half_space_share",
+        "start_right_wing_share"
+      ],
+      "denominator": "progression actions with a known start lane"
+    },
+    "direction": {
+      "weight": 0.15,
+      "columns": [
+        "forward_share",
+        "backward_share",
+        "lateral_share",
+        "stationary_share",
+        "log1p_mean_displacement",
+        "log1p_mean_lateral_displacement"
+      ],
+      "denominator": "direction/displacement: valid adjusted endpoint pairs; no outcome or receiver inference"
+    },
+    "depth": {
+      "weight": 0.2,
+      "columns": [
+        "start_own_box_share",
+        "start_first_third_share",
+        "start_middle_third_share",
+        "start_final_third_share",
+        "start_opponent_box_share",
+        "end_own_box_share",
+        "end_first_third_share",
+        "end_middle_third_share",
+        "end_final_third_share",
+        "end_opponent_box_share",
+        "depth_advance_share",
+        "depth_retreat_share",
+        "depth_same_share",
+        "mean_depth_delta_steps",
+        "mean_abs_depth_delta_steps"
+      ],
+      "denominator": "start/end shares: known start/end recorded depth; transition shares and mean ordinal tier span: both depth labels known; record all 25 start>end transition counts outside model vector"
+    },
+    "supply": {
+      "weight": 0.15,
+      "columns": [
+        "ground_pass_share",
+        "aerial_pass_share",
+        "cross_share",
+        "header_pass_share"
+      ],
+      "denominator": "PASS with a recognized raw action; zero PASS is structural NA"
+    },
+    "carry": {
+      "weight": 0.1,
+      "columns": [
+        "carry_share"
+      ],
+      "denominator": "all PASS/DRIBBLE behaviors; DRIBBLE not assumed to be one-on-one"
+    },
+    "continuation": {
+      "weight": 0.15,
+      "columns": [
+        "back_then_forward_share",
+        "lateral_then_forward_share",
+        "opposite_flank_pass_share"
+      ],
+      "denominator": "pairs: consecutive progression actions in the same local chain with known geometry and no unknown progression skipped; opposite flank: PASS with known start/end lane, LEFT* to RIGHT* or reverse"
+    },
+    "scale": {
+      "weight": 0.1,
+      "columns": [
+        "log1p_action_count",
+        "log1p_observed_span_s"
+      ],
+      "denominator": "counts/time are a separate scale group; observed within-period span from FT contact to last own handling, not continuous live-ball or decision time"
+    }
+  },
+  "cluster_eligibility": "main observation eligible + at least one PASS/DRIBBLE from the frozen own-handling progression set + complete window ending + every progression has known adjusted endpoint pair/start lane/start depth/end depth and local membership + all PASS forms and end lanes recognized. All excluded/partial rows retained with explicit reasons, not fake zero vectors.",
+  "short_chain_policy": "one-action rows remain eligible when otherwise known; pair features are structural NA if no pairs, not observed zero",
+  "transform": {
+    "fit_population": "primary variant, development matches, cluster-eligible only; never stack two header variants as independent fitting observations",
+    "structural_na": "impute each column's primary-development observed mean; preserve applicability mask separately; genuine unknown geometry is not imputed into main clustering",
+    "standardization": "population mean/std on observed applicable development values; std<=1e-12 becomes inactive; then clip z to [-4,4]",
+    "group_scaling": "multiply each active z by sqrt(group_weight / active_columns_in_group)",
+    "sensitivity": "same fitted transform for both header variants and validation; no refitting",
+    "scale_only_and_without_scale": "export explicit column index lists for later K-means diagnostic; do not fit any K-means during preprocessing"
+  },
+  "forbidden_input_columns": [
+    "xG",
+    "SHOT",
+    "goals",
+    "result",
+    "score",
+    "minute",
+    "pressure",
+    "team_id",
+    "player_id",
+    "manpower",
+    "opponents",
+    "shot_body_part"
+  ],
+  "traceability": "every behavior row retains original event ID, local chain, index, raw/adjusted coordinates, form, direction, endpoint region and contact-link status; episode context/results stay outside model input",
+  "preprocessing_limit": "No cluster labels, k selection, frequent itemsets, patterns, xG comparison or tactical ranking are generated here",
+  "depth_regions": {
+    "ordered_regions": [
+      "OWN_BOX",
+      "FIRST_THIRD",
+      "MIDDLE_THIRD",
+      "FINAL_THIRD",
+      "OPPONENT_BOX"
+    ],
+    "rank_by_region": {
+      "OWN_BOX": 0,
+      "FIRST_THIRD": 1,
+      "MIDDLE_THIRD": 2,
+      "FINAL_THIRD": 3,
+      "OPPONENT_BOX": 4
+    },
+    "source": "start/end.pitchPosition in actor-aligned region labels; never impute unknown region from endpoint or result",
+    "span": "end_rank - start_rank; ordinal tier difference, not metres or equal-width pitch bands",
+    "endpoint_limit": "recorded endpoint only; not intended target or confirmed own-team arrival"
+  },
+  "reception_unknown_policy": "Raw strict contact status retained. Unknown/unmatched reception is never filled or treated as failure. Recorded endpoint and supply-form features are descriptive and may be known when receiver is unknown; no confirmed-arrival inference. Per-action observation coverage audited separately.",
+  "assignment_ledger": "Every descriptive episode has an explicit eligibility status; model label remains null before fitting. Noneligible rows never enter matrix. Main denominator includes nonassignable episodes; short length alone is not an exclusion."
+}

@@ -1,0 +1,147 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-25",
+  "status": "input_and_comparison_contract_before_pattern_mining",
+  "parent_protocol": "development_experiments_v1.json",
+  "parent_protocol_version": "1.1.1",
+  "amendment_type": "Operational clarification and fixed coarse projection; existing numeric grids, fine primary experiment, eligibility, segmentation and K-means remain unchanged.",
+  "scope": {
+    "header_variant": "primary",
+    "split": "development",
+    "matches": 216,
+    "main_episodes": 16266,
+    "all_main_local_intersections": 18137,
+    "common_transactions": 16759,
+    "not_common_transactions": 1378,
+    "common_empty": 694,
+    "common_one_action": 5281,
+    "common_two_or_more": 10784,
+    "common_action_occurrences": 70656,
+    "denominator_unit": "one original local-chain x first-FT episode-window intersection",
+    "common_policy": "The same original common IDs in all four cells, including complete empty/single chains; no resegmentation, repeated-token compression or unknown recovery.",
+    "validation_policy": "No validation observations, tokens, OOVs, outcomes or fitting in this snapshot; snapshot only the existing ordered 216 development match IDs."
+  },
+  "representations": {
+    "fine6": {
+      "role": "original primary representation",
+      "components": ["form", "direction", "start_side", "start_depth", "end_side", "end_depth"],
+      "token_ids": "Preserve all original 841 fine IDs; 826 occur in the common subset; do not refit or prune."
+    },
+    "coarse4": {
+      "role": "fixed supplementary projection",
+      "components": ["form", "direction", "start_depth", "end_depth"],
+      "projection_indices_zero_based": [0, 1, 3, 5],
+      "dictionary": "Deterministic lexicographic unique projections of all 841 frozen fine words, assigned C001..; separately identify the 164 words observed in common inputs. No new fitting or frequency pruning."
+    },
+    "invariants": ["same transaction IDs and order", "same original event IDs and token-record IDs", "same action count and order", "same original progression ordinals", "same local and period", "same exact time slots", "same eligibility and UNK boundaries"],
+    "apriori_projection": "Map each original action, then deduplicate into a token-ID set sorted by ID; empty set remains a row.",
+    "prefixspan_projection": "One token per original action; retain all repeated tokens and every empty/single row.",
+    "forbidden": ["drop low-support words", "compress consecutive duplicate tokens", "split one action into field steps", "infer endpoints from next actions or restarts", "recover excluded chains by coarsening"]
+  },
+  "time_and_order": {
+    "time_unit_seconds": "0.0001",
+    "ticks_per_second": 10000,
+    "source": "Decimal of published raw_clock.gameTimeInSec, minus 10000*(period_id-1); preserve raw display clock and published seconds verbatim in the action sidecar.",
+    "crosscheck": "Independently parse displayed clock including added-time parentheses, subtract 2700*(period_id-1), and require exact equality with the numeric published clock.",
+    "prior_float_values": "Preserve old artifacts; small binary floating residuals in old period_elapsed_s do not change segmentation or IDs. New matching uses exact integer ticks, never truncates rounded floats.",
+    "event_order": "Use original raw index / progression ordinal for events at identical timestamps; never reorder by token ID.",
+    "unit_order": ["development_match_rank", "first_ft_raw_index", "intersection_first_raw_index", "transaction_id"],
+    "gap": "Between adjacent matched actions: next original_chain_action_ordinal - previous ordinal - 1; bounded by declared gap, including equality. RECEPTION/context events do not count as extra progression actions.",
+    "span": "last matched action onset tick minus first onset tick <= seconds*10000, including equality; one period/local intersection only. This is onset-to-onset span, not pass completion duration.",
+    "first_completion": "For a pattern and parent, earliest qualifying final original action in event order; tie-break by earliest start ordinal then full matched-ordinal tuple. Save all feasible occurrence tuples or a lossless index separately. This does not infer actual ball reception at the last endpoint."
+  },
+  "four_cells": [
+    {"representation": "fine6", "method": "apriori", "file": "fine6/apriori_transactions.jsonl.gz"},
+    {"representation": "fine6", "method": "prefixspan", "file": "fine6/prefixspan_sequences.jsonl.gz"},
+    {"representation": "coarse4", "method": "apriori", "file": "coarse4/apriori_transactions.jsonl.gz"},
+    {"representation": "coarse4", "method": "prefixspan", "file": "coarse4/prefixspan_sequences.jsonl.gz"}
+  ],
+  "candidate_grid": {
+    "support": [0.005, 0.01, 0.02],
+    "minimum_chain_counts": [84, 168, 336],
+    "rounding": "ceil(exact decimal support * 16759)",
+    "emitted_pattern_lengths": [2, 3, 4],
+    "singleton_handling": "Compute singleton supports for algorithm construction and rule confidence only; singletons do not count toward emitted length-2..4 candidate budget.",
+    "apriori": {"max_itemset_size": 4, "minimum_rule_confidence": 0.5, "lift": "descriptive only, not temporal or causal"},
+    "prefixspan": {
+      "generation": "Enumerate unconstrained frequent subsequences of length 2..4, preserving repetitions. Independently recompute bounded support for every emitted candidate; no max-gap anti-monotonicity shortcut.",
+      "primary": {"max_intervening_progression_actions": 1, "max_span_seconds": 20},
+      "sensitivities": [{"max_intervening_progression_actions": 0, "max_span_seconds": 10}, {"max_intervening_progression_actions": 2, "max_span_seconds": 20}],
+      "frequent_bounded": "A bounded route must reach the same chain-count cutoff under its declared constraint; retain unconstrained frequent candidates that fail bounded support in full results with a downgraded label."
+    },
+    "budget": {
+      "maximum_emitted_frequent_patterns_per_cell": 250000,
+      "counted_object": "Unique emitted length-2..4 frequent itemsets or unconstrained subsequences per representation/method, before bounded matching; not internal search nodes, rules or matched occurrences.",
+      "overflow": "On discovery of candidate 250001, mark cell incomplete/over_budget. Partial files are diagnostic only, not exact enumeration or ranked findings. Move all compared cells to the next predefined support. Log other failures separately; do not call runtime failure a completed empty result.",
+      "fine_primary_threshold": "S_fine = lowest predefined support at which BOTH fine6 methods complete within budget. Preserve this original fine primary experiment independently of coarse overflow.",
+      "four_cell_threshold": "S_four = lowest predefined support at which ALL FOUR cells complete within budget. All coarse/fine main comparisons use S_four and the same candidate/matching rules.",
+      "exhaustion": "If all predefined levels fail, report grid failure for that comparison. S_four failure does not invalidate a completed S_fine result; never invent a new threshold or truncate promising candidates.",
+      "selected_fine_support": null,
+      "selected_four_cell_support": null
+    }
+  },
+  "support_and_pairing": {
+    "chain_support": "Matched original transaction IDs / all 16759 common IDs; each chain at most once regardless of occurrences or number of family branches.",
+    "parent_match_coverage": "Distinct matched parent/match IDs; fractional coverage uses all distinct common-subset parents/matches, while arrival-level usage later uses all 16266 main arrivals. Always publish denominator and subset label.",
+    "unordered_ordered_baseline": "Apriori measures same-chain set co-occurrence without gap/span limits. For an ordered route, directly recompute mapped-set support even if the mapped singleton or itemset was not emitted; show set support, unconstrained ordered support and bounded ordered support separately.",
+    "retention_interpretation": "Bounded ordered support / mapped-set support combines order, multiplicity when present, and tightness. Do not describe it as a pure causal or net order effect. Zero denominator -> null.",
+    "within_representation_main_pairs": "Distinct-token sequences only; repeated-token candidates remain complete outputs and a separate multiplicity analysis.",
+    "cross_representation_same_order_pairs": "Require the fine sequence distinct AND its coarse projection still distinct for clean same-order set/order pairing. Projection-induced repeats/cardinality collapse are labelled collisions and analysed separately, not dropped from full results.",
+    "ordered_family": "Stepwise fine-to-coarse projection preserving pattern length and repeated positions; compute coarse support directly from raw coarse matches under the same constraint, or the union of ALL exact fine refinements.",
+    "unordered_family": "Project each item to coarse then set-deduplicate. Same-cardinality main comparisons exclude collapsed fine itemsets; label collapsed families separately. A mapped singleton may need direct support lookup.",
+    "family_completeness": "Never sum branch supports or union only frequent/displayed fine branches and call it the full coarse family. Report directly measured coarse-family support, union of available fine branches, overlap and residual support. Describe rare refinements from actual coarse matching event tuples without claiming they were independently frequent candidates.",
+    "longer_fine_patterns": "Do not map longer collapsing fine itemsets into a shorter coarse candidate and claim exhaustive fine coverage; they are outside the fixed same-length candidate search.",
+    "zero_match_and_unknown": "Exact no-match can only be assigned within the complete common population. Excluded known-prefix absence stays unknown."
+  },
+  "comparison_metrics": {
+    "complete_results": ["all frequent itemsets/unconstrained routes and bounded status", "chain support with 16759 denominator", "unique parent/match coverage", "four chronological block supports with block denominators", "observed action gap/span distributions", "matched-chain overlap and redundancy", "fine-to-coarse family support/branch residual", "intrinsic and projection-induced repetition effects"],
+    "coverage_levels": "Report full qualifying-pattern union coverage separately from equal-display-budget coverage; neither pattern count nor increased coarse support alone proves superiority.",
+    "pre_mining_descriptives": "Vocabulary counts, length distribution and duplication/collision counts may be computed here; no length>=2 pattern enumeration, support selection, shuffles, opportunity results or model refitting in this step."
+  },
+  "development_blocks": {
+    "count": 4,
+    "matches_each": 54,
+    "source_order": "Existing configs/match_split_v1.json development.match_ids, not numeric match ID order; snapshot exact lists.",
+    "fraction_denominator": "All common transaction IDs in that block including empty/single; also report unique parent/match denominators.",
+    "display_gate": {"minimum_distinct_matches": 10, "minimum_blocks_with_matches": 3}
+  },
+  "display": {
+    "maximum_per_method_per_representation": 12,
+    "fine_primary_report": "Use S_fine; Apriori/PrefixSpan each at most 12; keep original report even if S_four differs or fails.",
+    "paired_granularity_report": "Use S_four; each of four cells has the same maximum 12, and show all full qualifying-result coverage alongside equal-budget display coverage. Do not add separate itemset and rule budgets.",
+    "apriori_unit": "Frequent itemset is one display unit; any rules from it annotate that unit. Save all confidence-qualified rules separately without using extra display units.",
+    "ranking": ["distinct matches descending", "matched chains descending", "pattern length descending", "lexicographic raw token tuple ascending"],
+    "lexicographic_note": "Use raw strings/tuples and Unicode code-point order, not arbitrary C/T numeric IDs; items sorted by raw string. Length-descending is clarified here before any mining.",
+    "redundancy": "Identical matched-chain ID sets within a cell/constraint form a redundant group: prefer longest then the fixed ranking. Keep all patterns in full results; disclose different orders/multiplicity rather than treating one representative as the only observed route.",
+    "tactical_naming": "Purposively audit raw examples, alternative actual orders, omitted actions, clock and spatial continuity before football naming. High support and shuffle excess are necessary project screening, not proof of tactical intent, effectiveness or coaching advice."
+  },
+  "shuffle_reference": {
+    "replicates": 199,
+    "base_seed": 20261125,
+    "coupling": "Within replicate/transaction use the SAME original action-position permutation for fine and coarse; shuffled fine projected to coarse equals shuffled coarse. Statistics/null distributions are separately recomputed for each representation.",
+    "determinism": "For replicate r=1..199 and transaction t, take first 16 bytes of SHA256 of compact UTF-8 JSON [20261125,r,t] as unsigned big-endian seed; numpy.random.Generator(PCG64(seed)).permutation(n). Pin numpy version before execution and store original index permutations or their deterministic reconstruction specification.",
+    "preserve": ["original chain length and token multiset", "all common units including empty/single", "original sorted time slots", "match/team/state context"],
+    "primary_statistics": "Same frozen candidate, same primary gap/span, observed chain support, null interval, observed-minus-null and Monte Carlo upper tail (1+count(null>=observed))/200; minimum p=0.005. No pattern re-mining inside permutations.",
+    "multiplicity": "Fine-only primary conclusions retain clearly labelled fine-family BH over all frozen displayed fine primary-constraint ordered patterns. Any joint coarse/fine tactical screening uses one combined BH family over every frozen displayed primary-constraint ordered pattern in both representations (and both report views if selections differ), deduplicated by representation+pattern+constraint. Optional within-representation BH is supplemental; never cherry-pick significance between families.",
+    "sensitivity": "Report separately; no pooling of primary and sensitivity p-values for selecting a stronger claim.",
+    "post_selection_limit": "Development shuffle/BH is exploratory after pattern discovery and does not remove selection bias or make implausible shuffled movements feasible. Frozen temporal replication and raw context remain required."
+  },
+  "selectivity_contract": {
+    "existing_excluded": 1378,
+    "mutually_exclusive": {"complete_with_barrier": 1259, "incomplete_without_barrier": 54, "incomplete_with_barrier": 65},
+    "confirmed_foul_end": 721,
+    "offside_end": 203,
+    "reason": "All confirmed-foul/offside-ending locals are complete but have a terminal unknown endpoint. Coarsening cannot restore geometry/depth and must not change common eligibility.",
+    "known_prefix": {"two_or_more": 643, "one": 238, "empty": 497, "known_actions": 5573},
+    "use": "Sidecar only, excluded from all four mining inputs. Later evaluate frozen patterns only within visible known runs as observed positive lower bounds under original transaction IDs; never count unknown absence as negative, create new denominator units or report an exact all-population rate.",
+    "football_limit": "Common patterns describe complete encodable on-ball local intersections, not all attacks or winning-foul/offside quality. Preserve reception unknowns; confirmed reception rate cannot rank supply forms."
+  },
+  "outcome_firewall": {
+    "mining_inputs": "Token IDs only with transaction IDs; identity/order/time/context are separate sidecars. No shot/xG/goal/finishing/receiver-success features or team-state tokens.",
+    "context_use": "Match/team/first-FT state/source/phase and raw end reason support coverage or later stratification; they are not pattern tokens or selectors for representation/support.",
+    "chance_analysis": "Only after development candidates are frozen; first qualifying completion and event order define the anchor. Conditional downstream opportunity quantity, shot-xG and finishing remain distinct; token endpoints are not confirmed teammate arrival."
+  },
+  "acceptance": ["all four exact same ordered original common IDs", "70656 aligned original action positions", "fine input matches frozen fine vocabulary and records", "coarse projection drops only sides", "raw and exact integer times agree", "no unknowns restored or short units dropped", "four 54-match lists preserve original split order", "selection sidecar reconciles 18137/16759/1378", "source hash verification and independent audit pass before status becomes frozen"],
+  "selected_parameters": {"fine_support": null, "four_cell_support": null, "main_pattern_ids": [], "granularity_winner": null},
+  "execution_status": {"pattern_mining_performed": false, "shuffle_performed": false, "opportunity_analysis_performed": false, "validation_analysis_performed": false}
+}

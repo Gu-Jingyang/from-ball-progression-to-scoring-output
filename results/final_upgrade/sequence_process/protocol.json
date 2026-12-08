@@ -1,0 +1,25 @@
+{
+  "method": "Fixed four-action prefix adaptation of Amezouwui et al. arXiv:2511.14297v1, equations (1)-(4).",
+  "unit": "One primary first-final-third arrival. Its first four recorded pre-shot progression actions must be in the same known local chain. Condition on existence of all four. Includes entries independently of the old K3 label, action outcome or quality.",
+  "split": "First 162 fixtures in the frozen development match ordering fit parameters. Next 54 chronologically apply them. No access to official final 90 for this analysis. Both inner periods are retrospectively reused research data.",
+  "model": "Fit component-specific first-order action transitions, Gamma waits by destination mark and pitch-truncated Gaussian spatial increments with variance diffusion squared times elapsed seconds. Condition on the first mark and observed starting location/time. Fit a shared latent component across three transitions with EM. Fixed K=3 and multiple prespecified starts. Disclose first-prefix selection, no terminal hazard and no claim of full paper replication.",
+  "baselines": [
+    "one-component ordered process",
+    "three-component marginal-mark process with the same time and spatial models",
+    "course K-Means on four-action feature summaries, then estimate comparable component densities on its training partition"
+  ],
+  "independent_targets": [
+    "primary: conditional joint log density of action 4 given the first three, on fixed four-action prefixes",
+    "secondary: fourth-mark predictive log loss and accuracy, prefix likelihood and assignment uncertainty"
+  ],
+  "bootstrap": "2,000 resamples of whole assessment matches, paired scores per prefix. Interval conditions on fitted parameters and selection into the four-action population.",
+  "output": "episode_assignments.csv.gz has all first-final-third arrivals in the original development fixtures. Columns episode_id,match_id,squad_id,split,period_id,anchor_seconds_in_half,status,observed_preshot_actions,modelled_actions,component,posterior_max and action_ids. An excluded entry has blank component.",
+  "tactical_join": "match_id, squad_id, period_id and anchor_seconds_in_half identify the predescribed fixed-clock team window. A window may contain several entries.",
+  "evaluation_direction": "Higher joint log density (natural log, physical units seconds and metres) is better. Lower fourth-mark log loss is better. The uncertainty interval is a paired match-resample percentile interval.",
+  "sources": {
+    "article": "https://arxiv.org/abs/2511.14297",
+    "versioned_methods": "https://arxiv.org/html/2511.14297v1",
+    "implementation": "Locally implemented from published equations, using NumPy/SciPy and scikit-learn. No author package was used."
+  },
+  "assignment_fields": "A full-window MAP classification uses four observed actions. The next-event evaluation exclusively uses the first three to compute the predictive mixture weights."
+}

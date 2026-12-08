@@ -1,0 +1,4 @@
+# Optional CPU training dependencies. TabM uses all three libraries. The time-window DEC and fourth-event Transformer and LEM use torch. Install the project's core lock first.
+tabm==0.0.3
+rtdl-num-embeddings==0.0.12
+torch==2.9.1

@@ -1,0 +1,102 @@
+{
+  "question": "Does preserving action order add stable, interpretable information beyond unordered co-occurrence for the same tactical chains?",
+  "common_sample": "One frozen eligible local_chain_id list; unknown chains are reported separately and are not silently treated as unmatched.",
+  "baselines": [
+    {
+      "name": "global_no_cluster_reference",
+      "task": "clustering",
+      "type": "reference",
+      "role": "Compare each K-means portrait with the all-episode distribution; this is not a predictive baseline."
+    },
+    {
+      "name": "kmeans_course_baseline",
+      "task": "clustering",
+      "type": "course_method",
+      "role": "Course clustering of behaviour vectors; no xG, goals, or game-state variables in the clustering input."
+    },
+    {
+      "name": "apriori_course_baseline",
+      "task": "association",
+      "type": "course_method",
+      "role": "Unordered token-set co-occurrence and rules; A=>B is not interpreted as temporal order."
+    },
+    {
+      "name": "prefixspan_ordered_extension",
+      "task": "sequential_pattern_mining",
+      "type": "advanced_candidate",
+      "role": "Ordered subsequences on the same local chains; qualification as beyond-lecture must be confirmed from complete teaching materials."
+    },
+    {
+      "name": "within_chain_shuffle",
+      "task": "sequential_pattern_mining",
+      "type": "null_reference",
+      "role": "Repeated permutations preserving length, token multiset, team and game-state attributes; not a feasible tactical alternative."
+    },
+    {
+      "name": "length_duration_only_reference",
+      "task": "clustering",
+      "type": "scale_only_diagnostic",
+      "role": "Compare grouping with action count/duration only; not an additional football problem or claim of style."
+    }
+  ],
+  "metrics": {
+    "clustering": [
+      "silhouette",
+      "match-bootstrap ARI",
+      "co-assignment stability",
+      "cluster size",
+      "representative/boundary case audit",
+      "sensitivity after removing length-duration group",
+      "structure among comparable-length episodes",
+      "feature-group contributions and scale dominance audit",
+      "same-ID 36 vs 34 vs scale-only 2 dimensional comparisons",
+      "residual length-proxy and behavior-composition decomposition",
+      "all selected clusters with all-arrival and assigned-only shares",
+      "unassigned proportion and selective coverage distributions"
+    ],
+    "association_and_sequence": [
+      "chain support",
+      "parent coverage",
+      "match coverage",
+      "held-out support retention",
+      "pattern redundancy",
+      "match interval distribution",
+      "ordered support minus shuffle reference",
+      "matched token-multiset route split",
+      "intervening action count",
+      "elapsed match span within period",
+      "adjacent/tight-match fraction under predeclared constraints",
+      "structural-order case audit"
+    ],
+    "football_outcomes": [
+      "usage per 100 observed front-third arrivals",
+      "box-entry rate",
+      "shot count",
+      "non-penalty xG",
+      "shot-xG distribution",
+      "unshot/unknown composition",
+      "per-supply-type confirmed teammate/opponent/unresolved reception and later-outcome completeness"
+    ],
+    "uncertainty": [
+      "match-level bootstrap intervals",
+      "overlap and multiple-testing disclosure",
+      "state-stratum sample size and coverage"
+    ]
+  },
+  "fairness_rules": [
+    "Apriori and PrefixSpan use the same eligible local-chain denominator and count each chain at most once.",
+    "Fix token vocabulary, length/span limits, redundancy rule, and display budget on development matches.",
+    "Map an ordered pattern to its token set before comparing; ordered support is naturally no larger.",
+    "Do not select or re-tune patterns after viewing xG or shot outcomes.",
+    "Path-completion outcomes use first qualifying completion as the anchor and only post-anchor shots; full-arrival portraits use a separate denominator.",
+    "Do not rank crossing versus ground or other supply types using confirmed-reception rates alone; show systematic coverage differences, unknown reception and later chance quantity/quality together.",
+    "Show every selected main cluster and selectively unassigned arrivals; two illustrative clusters do not represent the complete map."
+  ],
+  "pre_model_notes_status": "Finite design established 2026-11-24 and amended 2026-11-25 (protocol 1.1.1); preprocessing representation 1.1.0 independently passed; no models fitted or patterns selected.",
+  "pre_model_acceptance": {
+    "clustering": "Require interpretable spatial and continuation structure beyond action-volume separation, including same-ID 36/34/2 references, residual length-proxy/group-composition decomposition, comparable-length audit, match stability and real representatives/counterexamples. Otherwise label scale strata, not playing styles. Report every selected cluster and selective unassigned coverage with dual denominators.",
+    "sequence": "High frequency plus significant shuffle excess is only a necessary project-specific screening condition for tactical interpretation, never sufficient proof. Add raw path/context checks, strictly post-first-completion opportunity tracking and cross-match/temporal replication. Audit annotation/physical necessities and real intervals; shuffle may violate physical continuity. Report insufficient real controls and retain negative candidates; do not claim causality or coaching intent.",
+    "numeric_thresholds": "Feature formulas/group weights and development-only representation fixed; k/support/matching candidate grid, resource budget, bootstrap/shuffle, selection and naming/stop rules declared in development_experiments_v1.json. Optimal parameters not selected."
+  },
+  "numeric_protocol": "development_experiments_v1.json"
+}

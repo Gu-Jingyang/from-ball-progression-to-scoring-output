@@ -1,0 +1,8 @@
+TabM transfer check for the observed pass and the next 20 seconds
+
+Method reference. Gorishniy, Kotelnikov and Babenko, ICLR 2025. TabM: Advancing Tabular Deep Learning with Parameter-Efficient Ensembling. The paper benchmarks tabular architectures; the group adapted the official Apache-2.0 implementation to a football outcome.
+Paper: https://arxiv.org/abs/2410.24210
+Implementation: https://github.com/yandex-research/tabm
+Package: https://pypi.org/project/tabm/0.0.3/
+
+The model makes 16 parallel predictions with shared dense weights and learned member-specific factors. We train on the mean squared error of each member, then average predictions for inference. We use a fixed CPU budget with no external model weights. The same recorded initial context and actual pass direction are available to all fitted predictors. Each comparator keeps its stated architecture. The original primary metric is MSE against the development mean. The 2026-11-27 amendment adds MAE against the development median, zero in these data. The later decisions score .005608 MSE for the mean and .026651 MAE for the median. TabM scores .005792 MSE and .040472 MAE. Whole-match paired intervals condition on the fitted predictions. The numeric outputs and the revised constant_baseline_comparison figure are under results/final_upgrade/modern.

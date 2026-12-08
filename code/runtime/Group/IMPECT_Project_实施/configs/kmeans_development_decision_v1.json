@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-25",
+  "scope": "primary development only; K-means component freeze, not the three-method final freeze or temporal validation",
+  "selected_representation": "full36",
+  "selected_k": 2,
+  "selected_reference_seed": 23,
+  "selection_basis": "The prespecified full36 grid retains k2/k7. Both satisfy median bootstrap ARI>=0.6; k2 median silhouette=0.18033 vs k7=0.13928, outside the 0.02 preference band. Keep k2 as the coarse behavior baseline; do not substitute k7 for more appealing tactical stories.",
+  "interpretation_level": "descriptive_on_ball_behavior_and_process_scale_strata",
+  "distinct_tactical_styles_established": false,
+  "cluster_names": {
+    "0": "持球参与较多的混合接续过程",
+    "1": "少动作、传球主导的供给过程"
+  },
+  "naming_limits": "Names describe distributions, not every member, continuous paths, tactic intent, supply success or full-team playing styles. DRIBBLE is not uniformly a 1v1 dribble. Cases show parent windows can include several local chains.",
+  "length_proxy_conclusion": "Not pure length: full2 vs scale-only ARI=0.0441 and same-length carry differences remain. But scale contributes 31.6% of between-cluster SS, carry 58.5%, full-vs-no-scale ARI=0.4482, and long episodes concentrate in one cluster; fine tactical interpretation is unsupported.",
+  "stability_tail": "Full2 median bootstrap ARI=0.9965, but 3/50 below 0.6 and minimum=0.0166. Rep21 changes to a 66.1% scale-driven split. This combines match resampling and finite optimizer restarts; it is not purely match uncertainty.",
+  "secondary_diagnostic": {
+    "representation": "full36",
+    "k": 7,
+    "seed": 11,
+    "role": "complete finalist diagnostic, not a second selected main scheme or seven proven tactics",
+    "cluster_names": {
+      "0": "头球传球主导的短片段",
+      "1": "含中场回撤再组织的混合过程",
+      "2": "前场地面传持混合过程",
+      "3": "传中成分较高的短供给过程",
+      "4": "空中传球成分较高的短过程",
+      "5": "极短地面传球过程",
+      "6": "持球单位主导的短片段"
+    }
+  },
+  "unchanged": ["216/90 split", "eligibility including eligible one-action observations", "36 feature formulas and group weights", "development-fitted transform and z clipping at +/-4", "all main arrivals and unassigned denominators"],
+  "historical_21_23_branch": "recorded only, not executed",
+  "outcomes_and_validation": "No opportunity outcomes used for model or case selection; no validation fitting, model application or outcome comparison in this stage.",
+  "next": "Apriori and PrefixSpan on identical 16759 primary-development local-chain transactions, following the existing finite support/gap/span/shuffle/replication protocol. Use clusters as descriptive context, never as evidence of tactic efficacy."
+}

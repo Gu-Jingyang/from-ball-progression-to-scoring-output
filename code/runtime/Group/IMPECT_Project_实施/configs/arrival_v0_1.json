@@ -1,0 +1,22 @@
+{
+  "version": "0.1.0",
+  "date": "2026-11-24",
+  "status": "reviewed_for_anchor_trial",
+  "dataset_commit": "d412b35943340d50867a48deddf64fb7b65c6191",
+  "evidence": ["cases/arrival_review_cases.md", "cases/arrival_review_cases.json"],
+  "scope": "Observed target-region handling/contact anchors; no feature vectors, tokens, mining or final analytic denominator.",
+  "targets": {"FT": ["FINAL_THIRD", "OPPONENT_BOX"], "BOX": ["OPPONENT_BOX"]},
+  "handling_start_types": ["PASS", "RECEPTION", "DRIBBLE", "SHOT", "GK_CATCH"],
+  "confirmed_regain_types": ["INTERCEPTION", "LOOSE_BALL_REGAIN", "GROUND_DUEL"],
+  "regain_policy": "A same-team touch already backdated by representation can be evidence only if candidate_start_confirmed_by is an own handling ID in this parent. Keep confirmation ID, intervening events and local-chain membership. A touch outside a local chain cannot become a path token.",
+  "strict_evidence": "Actual eligible contact start only, regardless of result; no PASS/SHOT endpoint and no restart-location substitution.",
+  "restart_policy": "Explicit restart location is not an eligible handling arrival. Later actual handling may support observed arrival, while restart origin and phase/id remain separate descriptors. Main open-play eligibility still needs a declared denominator rule.",
+  "carry_policy": "DRIBBLE start outside/end inside plus immediate same-team eligible contact, same parent and period, exact raw end/start coordinates, exact Decimal next-time minus current-time equals duration, next contact start in target. No result filter or forward search.",
+  "carry_time": "Only [carry start, corroborating contact] interval, never interpolated crossing time. Strict anchor remains the corroborating contact. Direct FT and BOX observations can share one instant/interval.",
+  "reentry_policy": "Observed inside/outside/inside in a parent establishes reentry. Consecutive inside contacts do not duplicate arrival. Unknown start-region breaks observation continuity; restored observations are not verified reentries.",
+  "source_semantics": "arrival_source is the first observed target-contact origin within this parent, fixed for all anchors of the same parent and target. entry_type and observation_relation separately describe each current observation/reentry.",
+  "censoring_policy": "Post-gap left truncation and right-censored endings stay explicit; do not infer the true first arrival or invent a failed outcome.",
+  "variants": ["primary", "isolated_opponent_header_sensitivity"],
+  "forbidden_selectors": ["xG", "shot outcome", "action success", "desired team style"],
+  "next_gate": "Independent saved-table accounting and 16 real-window regressions; then score/manpower join, shot attribution and coverage review before features/tokens."
+}

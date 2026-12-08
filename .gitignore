@@ -1,0 +1,16 @@
+# Keep local data and reproducibility work outside the published snapshot.
+**/raw/
+**/outputs/state_v0_1/external/football_data_2324_D1.csv
+**/metadata/download_status.json
+**/__pycache__/
+*.pyc
+*.jsonl
+*.jsonl.gz
+*.csv.gz
+*.log
+.DS_Store
+/.venv/
+/local_work/
+/school_submission/
+/contributors.json
+/report.pdf

@@ -1,0 +1,17 @@
+{
+  "provider": "Football-Data.co.uk",
+  "landing_page": "https://football-data.co.uk/germanym.php",
+  "documentation": "https://football-data.co.uk/notes.txt",
+  "requested_url": "https://www.football-data.co.uk/mmz4281/2324/D1.csv",
+  "resolved_url": "https://football-data.co.uk/mmz4281/2324/D1.csv",
+  "retrieved_at_utc": "2026-11-24T15:07:37.217604+00:00",
+  "bytes": 135825,
+  "sha256": "1de8bc12a133dbbf71bc6ffda62082642f087f61b1b7c15ae9f2d320876fb07e",
+  "http_status": 200,
+  "response_headers": {
+    "Content-Type": "text/csv",
+    "Last-Modified": "Sun, 19 May 2024 22:21:44 GMT",
+    "ETag": "\"21291-618d602825ed6\""
+  },
+  "purpose": "private academic IMPECT full-time and half-time score cross-check only; no odds or model training features used"
+}

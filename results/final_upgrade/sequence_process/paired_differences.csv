@@ -1,0 +1,10 @@
+advanced,baseline,metric,delta,low,high
+ordered_mixture,single_process,fourth_joint_log_density,0.16620377416257665,0.11049829656484036,0.2180811836543378
+ordered_mixture,single_process,fourth_mark_log_loss,0.03687852533604851,0.017321053605694504,0.05824195809975433
+ordered_mixture,single_process,fourth_mark_accuracy,-0.0007621951219512195,-0.002407753002378696,0.0
+ordered_mixture,iid_mark_mixture,fourth_joint_log_density,0.4269698620338748,0.37609125377369607,0.4714896825746166
+ordered_mixture,iid_mark_mixture,fourth_mark_log_loss,-0.3545706282873138,-0.39054999059322554,-0.31366279780755973
+ordered_mixture,iid_mark_mixture,fourth_mark_accuracy,0.2682926829268293,0.23089046493301812,0.3032708394036519
+ordered_mixture,kmeans_density,fourth_joint_log_density,0.15914669050950503,0.10952688438541171,0.20241440015240975
+ordered_mixture,kmeans_density,fourth_mark_log_loss,-0.03724022234126086,-0.06424375904236308,-0.01018154525169636
+ordered_mixture,kmeans_density,fourth_mark_accuracy,0.011432926829268292,0.004611571797060308,0.01859807697220519

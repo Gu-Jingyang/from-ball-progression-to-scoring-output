@@ -1,0 +1,59 @@
+{
+  "version": "0.1.0",
+  "date": "2026-11-24",
+  "dataset_commit": "d412b35943340d50867a48deddf64fb7b65c6191",
+  "status": "reviewed_v0.1_for_representation",
+  "meaning": "Observed handling parent context, not absolute possession ground truth",
+  "evidence": [
+    "cases/boundary_review_real_sequences.md",
+    "cases/boundary_review_real_sequences.json",
+    "audits/pass_link_report.md",
+    "字段覆盖与语义复审_2026-11-24.md"
+  ],
+  "handling": [
+    "PASS",
+    "RECEPTION",
+    "DRIBBLE",
+    "SHOT",
+    "GK_CATCH"
+  ],
+  "backdate_adjacent_same_team_touch_context": [
+    "INTERCEPTION",
+    "LOOSE_BALL_REGAIN",
+    "GROUND_DUEL",
+    "BLOCK",
+    "CLEARANCE",
+    "GK_SAVE"
+  ],
+  "defensive_intervention_local_null": [
+    "BLOCK",
+    "CLEARANCE",
+    "GK_SAVE"
+  ],
+  "explicit_restarts": [
+    "KICK_OFF",
+    "THROW_IN",
+    "FREE_KICK",
+    "GOAL_KICK",
+    "CORNER"
+  ],
+  "shot_restart_actions": [
+    "PENALTY_KICK",
+    "DIRECT_FREE_KICK"
+  ],
+  "foul_policy": "Stop local. Next explicit restart after intervening RED_CARD or period whistle confirms stop; otherwise parent end is uncertain/censored.",
+  "referee_interception_policy": "Conservative interruption, local and parent stop; unknown right censor, no invented physical-control claim.",
+  "no_video_policy": "Never bridge. Previous unresolved completion remains unobserved; known GOAL/OUT facts persist. New observed fragment is left truncated until explicit restart.",
+  "header_sensitivity": "Only a primary parent starting with OBSERVED_TEAM_CHANGE whose only own handling is one PASS/HEADER is a candidate. Explicit-restart parents and post-gap observations are excluded. Ignore result/receiver. Alternative keeps the header as disputed context with a local break and merges surrounding same-team context only without hard boundaries.",
+  "backpass_policy": "Do not split on backward movement, zone exit, provider sequence or attacking-team label alone.",
+  "pass_contact_policy": "Use only the audited immediate contact rule, preserving RECEPTION versus the 26 LOOSE_BALL_REGAIN contacts. Contact-state rows do not count as another progression.",
+  "forbidden_boundary_selectors": [
+    "xG",
+    "shot outcome",
+    "pass success",
+    "pressure threshold",
+    "preferred team or desired tactical conclusion"
+  ],
+  "current_scope": "Full-season standard-action skeleton, parent/local segmentation, ambiguity sensitivity and conservation checks. Arrival/state tables, behavioral vectors, tokens and mining require subsequent audits.",
+  "revision_policy": "A new contradictory real case reopens the versioned rule and reruns regression and coverage; freezing does not mean ignoring future evidence."
+}

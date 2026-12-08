@@ -1,0 +1,296 @@
+{
+  "version": "1.1.1",
+  "representation_version": "1.1.0",
+  "date": "2026-11-25",
+  "amendment_scope": "Pre-model interpretation and reporting constraints only; feature/token definitions, eligibility, transforms and numeric candidate grids unchanged.",
+  "status": "finite_protocol_before_development_models_no_parameters_selected",
+  "research_question": "Visible on-ball continuation after first observed final-third arrival, chance generation and game-state context",
+  "data_contracts": [
+    "sample_policy_v1.json",
+    "feature_dictionary_v1.json",
+    "token_dictionary_v1.json",
+    "match_split_v1.json"
+  ],
+  "selection_scope": "primary development only; use behavior, coverage, stability and real cases, never xG/goals or validation performance",
+  "validation_scope": "Apply frozen development decisions once to 90 chronological matches. Prior season-wide exploration is disclosed; this is temporal replication under the new protocol, not pristine external validation.",
+  "course_qualification": {
+    "kmeans": "course clustering",
+    "apriori": "course association",
+    "prefixspan": "advanced candidate; complete beyond-lecture eligibility remains unconfirmed; confirm before submission, independent of preprocessing"
+  },
+  "kmeans": {
+    "input": "feature_matrix, primary:development; only 36 whitelisted model_input columns, including explicit longitudinal tier shares and spans",
+    "k_candidates": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "init": "k-means++",
+    "n_init": 10,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "silhouette": {
+      "maximum_sample": 4000,
+      "sample_seed": 101,
+      "fixed_same_ids_across_candidates": true,
+      "resource_policy": "cache the fixed sample, run candidate evaluations sequentially; do not recompute silhouette for each bootstrap"
+    },
+    "minimum_cluster_size": {
+      "count": 100,
+      "fraction": 0.01,
+      "combine": "max; interpretability screen, not a significance cutoff"
+    },
+    "candidate_ranking": "Discard nonconverged or undersized solutions from main portraits but report them. Rank remaining candidates by median silhouette over seeds; retain at most top two distinct k for match-bootstrap review. If none qualify, report this and stop broad search.",
+    "stability": {
+      "bootstrap_unit": "whole match with both teams and all episodes",
+      "replicates_per_finalist": 50,
+      "seed": 20261124,
+      "n_init_per_replicate": 5,
+      "reference": "assign all original development reference episodes to bootstrap-fitted centroids; report ARI and co-assignment intervals",
+      "minimum_median_ari_for_stable_label": 0.6
+    },
+    "final_selection": "Among stable finalists within 0.02 median silhouette of the better stable finalist, prefer smaller k subject to raw-case and scale diagnostics. If only one stable finalist exists, evaluate that one. Never optimize outcome separation. A failed style interpretation remains a valid reported clustering result.",
+    "comparisons": {
+      "global": "all eligible episodes without clusters",
+      "scale_only": "same k, same seeds, indices scale_only_indices; compare assignments by ARI and report scale distributions",
+      "without_scale": "same k, same seeds, indices without_scale_indices; no new feature fitting; report alignment and behavior portraits",
+      "comparable_length_bins": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          11,
+          null
+        ]
+      ],
+      "minimum_episodes_per_length_bin": 100,
+      "scale_dominance_flag": "ARI with scale-only >=0.8 flags potential scale strata, not automatic proof; evaluate no-scale portraits and within-length cases",
+      "case_review": "per final cluster: 2 nearest-centroid representatives, 1 boundary episode and 1 counterexample from different matches where possible; no outcome-based selection",
+      "depth_coverage": "Report ordered start/end region distributions and ordinal spans. Tier steps are not equal metre distances; endpoint BOX does not prove own-team arrival.",
+      "length_proxy_audit": {
+        "required_dimensions": {"with_scale": 36, "without_scale": 34, "scale_only": 2},
+        "common_ids": "Use the same 14317 eligible primary-development episodes and the same k/seeds for representation comparisons; retain all 16266 main arrivals in coverage accounting.",
+        "warning": "Removing explicit count/duration does not remove length information: ratio granularity, composition diversity, adjacent-pair applicability and spatial distributions can retain proxies.",
+        "required_outputs": [
+          "feature-group contributions to centroid distance and separation in each representation",
+          "cluster action-count/duration distributions",
+          "ratio denominators and structural-NA distributions by cluster and length",
+          "non-scale structure within the predeclared comparable-length bins",
+          "same-length raw representatives and counterexamples across clusters"
+        ],
+        "interpretation": "Do not compare raw silhouette across feature spaces as tactical superiority. If remaining structure mainly reflects length proxies, label process-scale or descriptive behavior strata."
+      }
+    },
+    "complete_cluster_reporting": {
+      "main_portrait": "Show every cluster of the selected main solution and the unassigned coverage. Two detailed examples cannot stand for all front-field attacks.",
+      "per_cluster": ["count", "share of all main arrivals", "share of assigned arrivals", "behavior-group composition", "action-count and duration distributions", "team/match/game-state coverage", "representatives/boundary/counterexample"],
+      "complete_candidate_table": "Retain failed, undersized and unstable candidate solutions; do not hide clusters to obtain a clean-looking map.",
+      "unassigned_selectivity": "Disclose unassigned share and compare team, state, phase, source, action composition, length and completeness with assignable episodes. Preserve unknown strata. Eligibility and observability select this subset; do not assume random missingness or generalize assigned-only portraits to all main arrivals."
+    },
+    "recorded_optimization_suggestions": {
+      "status": "recorded_for_later_assessment_not_newly_adopted_or_executed",
+      "historical_21_vs_23": "Old 23 columns minus 2 scale columns yields 21. Optional separately versioned historical representation comparison only; not executed and not a replacement for the current depth-preserving 36/34 comparison.",
+      "development_confirmation": "Confirm coverage/selectivity and finite model diagnostics on all 216 development matches before choosing the main representation and k. Current eligibility is retained. Any proposed new threshold must disclose lost observations and selective coverage, be justified/versioned on development only, and cannot remove short chains just to improve clusters. No validation tuning.",
+      "clipping": {
+        "retain_z_clip_abs": 4,
+        "user_supplied_assessment": "Removing clipping did not improve results.",
+        "evidence_status": "User-provided assessment; no corresponding model output is available in this pipeline. Do not present it as a locally measured result.",
+        "report": "Preserve raw values, clipping counts and source mapping; retain the existing transform, with no new clipping search."
+      },
+      "learned_kmeans_freeze": "Save selected feature branch, column indices/weights, development IDs/exclusions, transform/clipping, k/centroids, stability and interpretation evidence before applying the solution to validation."
+    },
+    "naming_stop_rule": "Call clusters on-ball continuation types only when non-scale spatial/form/continuation structure is supported by no-scale, comparable-length, stability and raw cases. Otherwise call them process-scale or descriptive behavior strata; do not claim full-team tactical styles. No new algorithm search in response to an uninteresting result."
+  },
+  "association_and_sequence": {
+    "common_population": "token_common_sample primary:development transaction IDs; Apriori and PrefixSpan identical ID list and denominator including complete empty and single-action chains",
+    "support_candidates": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "primary_development_n": 16759,
+    "corresponding_minimum_chain_counts": [
+      84,
+      168,
+      336
+    ],
+    "support_rounding": "ceil(fraction * common transaction count); count each chain once",
+    "pattern_lengths": [
+      2,
+      3,
+      4
+    ],
+    "apriori": {
+      "max_itemset_size": 4,
+      "rule_min_confidence": 0.5,
+      "lift": "report, do not describe as temporal or causal",
+      "repeated_token_note": "sets remove multiplicity; report repeated-token sequence comparisons separately"
+    },
+    "prefixspan": {
+      "candidate_generation": "enumerate unconstrained frequent subsequences up to length 4; then independently recompute bounded support for each candidate. Do not assume arbitrary-subsequence anti-monotonicity under max-gap constraints.",
+      "primary_matching": {
+        "max_intervening_progression_actions_per_step": 1,
+        "max_total_span_seconds": 20
+      },
+      "sensitivity_matching": [
+        {
+          "max_intervening_progression_actions_per_step": 0,
+          "max_total_span_seconds": 10
+        },
+        {
+          "max_intervening_progression_actions_per_step": 2,
+          "max_total_span_seconds": 20
+        }
+      ],
+      "matching_scope": "same original local-chain intersection and period; use original progression ordinals and exact published clock; no bridge across missing/OOV/context barriers",
+      "unknown_chains": "retain ledger and known-positive lower bounds; exclude from exact common-support denominator; never count each known segment as a new transaction",
+      "all_occurrences": "save all feasible matching intervals or a lossless interval index; first qualifying completion is used only for the separate post-completion outcome view"
+    },
+    "resource_limit": {
+      "maximum_candidates_per_method": 250000,
+      "counted_object": "unique emitted frequent itemsets or unconstrained frequent subsequences of length 2-4 before bounded matching, not internal search nodes; resource limit is not an algorithm quality metric",
+      "selection": "choose the lowest support candidate for which BOTH complete enumerations finish within candidate budget. On overflow, mark that setting not evaluated and move to next predefined higher support for both methods; do not silently truncate output or only keep promising patterns. If all overflow, report bounded-grid failure without opening new tuning."
+    },
+    "development_time_blocks": {
+      "blocks": 4,
+      "matches_each": 54,
+      "ordering": "chronological development match order; both teams stay together"
+    },
+    "display_eligibility": {
+      "minimum_distinct_matches": 10,
+      "minimum_development_time_blocks_with_matches": 3,
+      "outcome_selection": false
+    },
+    "display_budget": {
+      "maximum_unordered_items_or_rules": 12,
+      "maximum_ordered_patterns": 12,
+      "save_complete_results": true,
+      "ranking": "match coverage descending, then chain support, then length, then lexicographic token order; allocate paired views by mapped token set when available",
+      "main_paired_routes": "distinct-token sequences only, so paired set/order differences do not include repetition-count effects; repeated-token patterns retained in complete output and a separately labelled multiplicity analysis",
+      "redundancy": "for identical matched-chain ID sets within a method, display a longest pattern; retain all in full results and distinguish differing orders or multiplicity",
+      "annotation_audit": "review each displayed route for annotation order, physical continuity, real alternate orders, intervening actions and raw examples before tactical naming"
+    },
+    "paired_reporting": [
+      "same-chain support",
+      "mapped token-set support",
+      "conditional ordered support within mapped set",
+      "repeated-token effects",
+      "parent and match coverage",
+      "support by 4 development blocks",
+      "actual action gaps/time spans",
+      "raw representative and counterexample",
+      "validation support retention"
+    ],
+    "replication_label": "Report every frozen displayed candidate on validation, including failures; recurring across validation requires >=5 unique matches, but no universal retention threshold is a proof of tactical intent. Low coverage remains descriptive or unreplicated.",
+    "stop_and_downgrade": "No stable frequent itemsets is an Apriori finding, not permission to skip its analysis. Unconstrained-only patterns are ordered co-occurrences; bounded repeated routes remain candidate on-ball paths. Use tactical-routine wording only with evidence beyond physical/annotation necessity; lack of real alternative-order controls is disclosed, not filled with an intent claim.",
+    "token_representation": "form|direction|start_side|start_depth|end_side|end_depth; 841 primary-development words, no longitudinal coarsening selected from validation/outcomes",
+    "tactical_interpretation_gate": {
+      "necessary_not_sufficient": "High frequency and significant excess over the within-chain order-shuffle reference are a necessary screening condition for upgrading this project's high-frequency candidates to tactical interpretation, never sufficient proof of an effective tactical routine.",
+      "scope": "This is a project-specific interpretation rule, not a universal requirement for all real football tactics; retain candidates that do not pass in complete results.",
+      "alternative_explanations": ["action logic or annotation", "physical spatial connectivity", "natural rhythm", "context-specific habitual repetition"],
+      "additional_evidence": ["raw path and match-context audit", "opportunity tracking strictly after first qualifying completion", "cross-match stability", "chronological replication of frozen patterns"],
+      "claim_limit": "These observations support conditional associations and repeatable on-ball paths, not causal benefits, off-ball mechanisms or established coaching intent."
+    }
+  },
+  "order_references": {
+    "frozen_pattern_shuffle": {
+      "replicates": 199,
+      "seed": 20261125,
+      "preserve": [
+        "transaction length",
+        "token multiset",
+        "match/team/state attributes",
+        "empty/short chains and common denominator"
+      ],
+      "shuffle": "token order within each complete common transaction; remap to that chain's original ordered time slots and re-evaluate the same constraints",
+      "interpretation": "order structure relative to this null; permutations can violate physical connectivity and cannot establish tactics or opportunity gains",
+      "report": "observed support, null interval, difference, Monte Carlo tail with minimum attainable p=0.005 and BH-adjusted exploratory values across all frozen displayed ordered patterns for the primary constraint; sensitivities shown separately"
+    },
+    "real_same_multiset": "where at least 20 chains from >=5 matches share a full token multiset and length, show actual distinct orders and coverage. If unavailable, explicitly state insufficient comparable real chains; do not fabricate a tactical alternative.",
+    "constrained_shuffle": "optional future extension only if a defensible physically connected permutation mechanism can be specified; not required to claim preprocessing complete and not an automatically valid null"
+  },
+  "football_and_state": {
+    "style_input_exclusions": [
+      "team/player identity",
+      "score",
+      "minute",
+      "manpower",
+      "pressure",
+      "shots",
+      "xG",
+      "goals"
+    ],
+    "primary_state": "score difference sign at first FT: trailing / level / leading, all margins; primary comparison 11v11 registered state",
+    "time_bands_regulation_minutes": [
+      [
+        0,
+        30
+      ],
+      [
+        30,
+        60
+      ],
+      [
+        60,
+        null
+      ]
+    ],
+    "other_context": "home/away, opponent and phase/source recorded; unequal or uncertain manpower retained in separate descriptive strata; no exhaustive all-team x all-state claim",
+    "minimum_team_state_for_interpretation": {
+      "main_arrivals": 100,
+      "unique_matches": 5,
+      "otherwise": "show count/coverage only; do not rank or write training prescription"
+    },
+    "denominators": "all eligible arrival observations for team usage; cluster-labelled coverage displayed separately; route-completion cohort for post-completion outcomes; never substitute chain denominator for per-arrival chance rates",
+    "outcomes": "box arrival, shot quantity, supplied shot-xG distribution and non-penalty xG are separate from goals/finishing. At-anchor shot and strictly post-anchor shot are separate; post-route outcomes start at first qualifying completion using event order and then-current state. No future anchor is backfilled to a prior shot.",
+    "post_completion_scope": "For each parent/pattern use first qualifying completion; primary follow-up stays in the same local chain. Same-parent later chains/second-ball outcomes are a separate extension. First-BOX analysis includes only completions preceding the first BOX while still at risk; a BOX already encoded in the route cannot prove later entry gain.",
+    "censoring": "observed shot/xG facts retained as lower bounds; full-window totals null if incomplete. Report complete-case denominator and unknown proportion; do not impute zero or rank incomplete/complete mixtures.",
+    "uncertainty": {
+      "bootstrap_replicates": 1000,
+      "seed": 20261126,
+      "unit": "whole match, both teams and every descendant",
+      "interval": "percentile 95%; include numerator, denominator, unique matches and sparse/overlap disclosure",
+      "paired": "resample the same matches for compared rates; not independent-chain inference"
+    },
+    "training_translation": "observed recurring process -> mechanism hypothesis needing video or other evidence -> trial training objective and repeatable process metric. Do not prescribe a route from average xG alone.",
+    "unassigned_policy": "All main arrival observations retain eligibility/assignment status. Before model fit all labels null; later eligible rows get genuine labels only. Nonassignable rows remain in denominator/coverage, never zero-vector fitted or rebranded as a style. Report their selective distribution rather than assuming random missingness, with all-arrival and assigned-only shares for every selected cluster.",
+    "pass_contact_coverage": "Prohibit ranking supply types by confirmed-reception rates alone: the rates reflect actual contact outcomes plus systematically different field/strict-link observability. For each type/split report all-action denominator, confirmed teammate/opponent contact and unresolved reception alongside independently timed later BOX/shot/chance outcomes and outcome completeness. Unknown is not failure; low confirmation alone cannot establish greater difficulty or worse supply quality."
+  },
+  "completion_boundary": "This file freezes the finite development design only. It does not select k/support, fit models, mine patterns, test outcome differences or claim a discovered tactical style. Before validation, save selected parameters, centroids, displayed pattern IDs, matching rules and interpretation decisions in a separate learned-parameter freeze."
+}

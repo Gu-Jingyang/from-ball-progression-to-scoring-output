@@ -1,0 +1,657 @@
+{
+  "version": "club_window_sequence_outcomes",
+  "date": "2026-11-27",
+  "purpose": "implemented analyses, independent adaptations and comparison of published tasks",
+  "mapping": [
+    {
+      "id": "D01",
+      "method": "数据来源与事件字段",
+      "citation_keys": [
+        "impect_open_data",
+        "impect_docs"
+      ],
+      "source_role": "data_and_semantics",
+      "borrowed_idea": "供应商事件、动作、阶段、压力、坐标与接收字段定义。",
+      "independent_adaptation": "固定commit；按动作覆盖审计；保留未知接收；核验半场时间、边界、对手触球及SHOT唯一性。",
+      "not_implemented": "未把供应商currentAttackingSquadId或压力阈值视为无误的真实控球标签；未引入额外跟踪或视频。",
+      "source_code_paths_at_audit": [
+        "Group/IMPECT_Project_实施/configs/segmentation_v0_1.json",
+        "Group/IMPECT_Project_实施/configs/feature_dictionary_v1.json",
+        "Group/IMPECT_Project_实施/configs/sample_policy_v1.json"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/Group/IMPECT_Project_实施/configs/segmentation_v0_1.json",
+        "code/runtime/Group/IMPECT_Project_实施/configs/feature_dictionary_v1.json",
+        "code/runtime/Group/IMPECT_Project_实施/configs/sample_policy_v1.json"
+      ],
+      "suggested_citation_location": "数据与预处理：首次介绍数据、字段定义、分段规则时。",
+      "claim_limit": "公开数据不自动等于自行采集bonus；供应商文档不是同行评审方法论文。"
+    },
+    {
+      "id": "D02",
+      "method": "首次射门前过程及阶段化分析",
+      "citation_keys": [
+        "deb2024augmented",
+        "impect_docs"
+      ],
+      "source_role": "conceptual_related_work",
+      "borrowed_idea": "把事件过程与阶段组织为便于技术分析的单位；阶段与情境影响解释。",
+      "independent_adaptation": "本项目独立定义前场入口、局部链和首脚前截断；无首脚时保留原窗口；分母、未赋类与不完整观察单列。",
+      "not_implemented": "未复制Deb等完整augmented-possession框架，未复现其国际赛实验。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "Group/IMPECT_Project_实施/configs/arrival_v0_1.json",
+        "Group/IMPECT_Project_实施/configs/sample_policy_v1.json"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "code/runtime/Group/IMPECT_Project_实施/configs/arrival_v0_1.json",
+        "code/runtime/Group/IMPECT_Project_实施/configs/sample_policy_v1.json"
+      ],
+      "suggested_citation_location": "研究单位与阶段划分理由；Related Work与本项目区别。",
+      "claim_limit": "首脚前完整过程属于回顾性创造方式，不能当作最初决策时已经可知的因果处理。"
+    },
+    {
+      "id": "M01",
+      "method": "K-means与Lloyd迭代",
+      "citation_keys": [
+        "lloyd1982least",
+        "sklearn_kmeans",
+        "pedregosa2011scikit"
+      ],
+      "source_role": "implemented_method",
+      "borrowed_idea": "最小化簇内平方距离的分区与Lloyd迭代；实际scikit-learn KMeans实现。",
+      "independent_adaptation": "33维六组等权；开发侧转换与截尾；固定比赛划分；不按xG选簇。受控补充在同首脚前样本重算旧36/34维、新33维和三语义组消融，分别拟合K2/K3；既有K3作为冻结细分诊断保留。",
+      "not_implemented": "本条对应原欧氏聚类。新增概率模型和深度聚类分别见A07和A09。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "Group/IMPECT_Project_实施/src/run_kmeans_development.py",
+        "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "code/runtime/Group/IMPECT_Project_实施/src/run_kmeans_development.py",
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "suggested_citation_location": "聚类方法：第一次介绍目标函数、算法与特征权重时。",
+      "claim_limit": "新三类是有球创造原型；同33维K2轮廓和稳定性更强，不能称K3在完整K2至7网格最优或完整战术真值/SOTA。"
+    },
+    {
+      "id": "M02",
+      "method": "Silhouette分离度",
+      "citation_keys": [
+        "rousseeuw1987silhouettes"
+      ],
+      "source_role": "implemented_evaluation",
+      "borrowed_idea": "簇内紧密性与簇间距离的内部评价。",
+      "independent_adaptation": "固定抽样和seed；与簇规模、整场重抽稳定性、同长度解释并列。受控同样本比较K2/K3和六种表示，保留全部结果，不按结果改写既有冻结簇。",
+      "not_implemented": "未把轮廓系数当足球战术正确率。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "Group/IMPECT_Project_实施/src/run_kmeans_development.py",
+        "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "code/runtime/Group/IMPECT_Project_实施/src/run_kmeans_development.py",
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "suggested_citation_location": "实验评价指标定义及K选择依据。",
+      "claim_limit": "历史原K2标签在新空间评分与本次真正重拟合的新33维K2分开；full33 K2 silhouette=0.18973，K3=0.11014，不支持K3全面优胜。"
+    },
+    {
+      "id": "M03",
+      "method": "Adjusted Rand Index稳定性",
+      "citation_keys": [
+        "hubert1985comparing"
+      ],
+      "source_role": "implemented_evaluation",
+      "borrowed_idea": "机会校正后的分区一致性比较。",
+      "independent_adaptation": "按整场比赛重抽并重拟合聚类；受控比较共享12次比赛重抽和轮廓样本，分别复算K2/K3稳定性、同长度画像、长度关联和语义组消融。",
+      "not_implemented": "未把高ARI解释为符合真实教练分类；bootstrap稳定性不是置信区间。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "output/football_value_redesign_2026-11-26/extend_style_preshot_v2_diagnostics.py",
+        "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/extend_style_preshot_v2_diagnostics.py",
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "suggested_citation_location": "稳定性协议、消融指标及结果解释。",
+      "claim_limit": "稳定不等于分离清晰，且固定表示下的稳定性不覆盖表示设计不确定性。"
+    },
+    {
+      "id": "M04",
+      "method": "Apriori无序关联基线",
+      "citation_keys": [
+        "agrawal1994fast"
+      ],
+      "source_role": "implemented_method",
+      "borrowed_idea": "频繁项集与基于支持度的候选扩展/剪枝。",
+      "independent_adaptation": "在同16,759条开发局部链上构造无序事务；与有序模式共用覆盖分母；细粗表示分别审计。",
+      "not_implemented": "无序共现不能被解释成动作发生顺序；没有用结果挑选高xG组合。",
+      "source_code_paths_at_audit": [
+        "Group/IMPECT_Project_实施/src/run_apriori_development.py",
+        "Group/IMPECT_Project_实施/configs/paired_mining_comparison_v1.json"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/Group/IMPECT_Project_实施/src/run_apriori_development.py",
+        "code/runtime/Group/IMPECT_Project_实施/configs/paired_mining_comparison_v1.json"
+      ],
+      "suggested_citation_location": "课程association baseline与有序方法比较。",
+      "claim_limit": "无序与有序目标不同，不能按支持度大小宣布算法优胜。"
+    },
+    {
+      "id": "M05",
+      "method": "PrefixSpan有序序列挖掘",
+      "citation_keys": [
+        "pei2001prefixspan"
+      ],
+      "source_role": "implemented_method",
+      "borrowed_idea": "前缀投影的频繁序列发现。",
+      "independent_adaptation": "独立实现；序列级支持；动作间隔/时间窗约束；重复token位置处理；199次表示内打乱、粗细同分母比较与90场固定应用。",
+      "not_implemented": "未复现论文全部性能基准；未把经典方法自动标为SOTA；48项中只有24项是有序候选。",
+      "source_code_paths_at_audit": [
+        "Group/IMPECT_Project_实施/src/run_prefixspan_development.py",
+        "Group/IMPECT_Project_实施/configs/paired_mining_comparison_v1.json"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/Group/IMPECT_Project_实施/src/run_prefixspan_development.py",
+        "code/runtime/Group/IMPECT_Project_实施/configs/paired_mining_comparison_v1.json"
+      ],
+      "suggested_citation_location": "Apriori之后的有序扩展、时间约束及无序—有序对照。",
+      "claim_limit": "超过打乱参照是必要非充分证据；仍需真实路径、机会时序与跨比赛核验。"
+    },
+    {
+      "id": "R01",
+      "method": "足球时空战术模式发现",
+      "citation_keys": [
+        "decroos2018tactics"
+      ],
+      "source_role": "direct_related_work",
+      "borrowed_idea": "足球事件的时空结构与重复模式可以联合用于可解释的技术分析。",
+      "independent_adaptation": "使用IMPECT；前场入口与首脚前对象；纵深/通道/供给语义；冻结模式接上实际首脚并给训练反证。",
+      "not_implemented": "没有复现论文完整管线、原数据实验或全部模式算法。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "output/football_value_redesign_2026-11-26/football_mechanisms_v3/build_mechanisms.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/football_mechanisms_v3/build_mechanisms.py"
+      ],
+      "suggested_citation_location": "Related Work：与最接近研究的相同点、区别及独立贡献。",
+      "claim_limit": "聚类加模式发现并非本项目首创；novel定位课程项目的具体设计及证据连接。"
+    },
+    {
+      "id": "R02",
+      "method": "情境化动作价值与攻防风险",
+      "citation_keys": [
+        "decroos2019vaep"
+      ],
+      "source_role": "conceptual_background_not_implemented",
+      "borrowed_idea": "动作价值应结合情境及后续攻防结果，进攻收益与失去球权风险共同考虑。",
+      "independent_adaptation": "固定15/20秒追踪本方减对方NPxG；具体初始动作共同支持比较。",
+      "not_implemented": "VAEP、SPADL完整转换及其进失球概率模型均未实现；本分析不是VAEP分数。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/decision_pilot/fixed_all_initial_anchors/run_fixed_all_initial_anchors.py",
+        "output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/decision_pilot/fixed_all_initial_anchors/run_fixed_all_initial_anchors.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py"
+      ],
+      "suggested_citation_location": "足球动作价值背景与净机会结果选择。",
+      "claim_limit": "固定窗口NPxG与VAEP定义、估计目标不同，不可互换。"
+    },
+    {
+      "id": "M06",
+      "method": "AIPW/双重稳健估计",
+      "citation_keys": [
+        "bang2005doubly"
+      ],
+      "source_role": "implemented_method",
+      "borrowed_idea": "结合处理倾向与结果回归构造双重稳健估计。",
+      "independent_adaptation": "最初前场地面传球向前/横向；OOF倾向和处理特定结果回归；共同支持；同人群IPW参照。",
+      "not_implemented": "没有随机实验或恢复缺失的实际可选线路；没有把事后打法簇作为因果处理。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py",
+        "output/football_value_redesign_2026-11-26/team_context_v3/audit_and_brief.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/team_context_v3/audit_and_brief.py"
+      ],
+      "suggested_citation_location": "动作比较：估计量公式、识别假设、目标人群。",
+      "claim_limit": "双重稳健不消除未观测混杂；ATE与旧overlap ATO目标不同，不能当模型胜负。"
+    },
+    {
+      "id": "M07",
+      "method": "按比赛交叉拟合",
+      "citation_keys": [
+        "chernozhukov2018double"
+      ],
+      "source_role": "implemented_method",
+      "borrowed_idea": "使用样本外nuisance预测及正交得分减少直接过拟合影响。",
+      "independent_adaptation": "5折GroupKFold按完整比赛分组，所有预处理只在训练折拟合；输出逐例OOF台账。",
+      "not_implemented": "没有声称复现DML论文全部渐近推断或保证全部条件满足。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py",
+        "output/football_value_redesign_2026-11-26/verify_football_value_v3.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/verify_football_value_v3.py"
+      ],
+      "suggested_citation_location": "动作比较实验设计、泄漏控制与不确定性。",
+      "claim_limit": "当前1,000次为固定OOF分数的整场重抽，不包含完整nuisance重训和方案选择不确定性。"
+    },
+    {
+      "id": "M08",
+      "method": "Histogram Gradient Boosting结果回归",
+      "citation_keys": [
+        "friedman2001greedy",
+        "sklearn_hgb",
+        "pedregosa2011scikit"
+      ],
+      "source_role": "implemented_software_and_method",
+      "borrowed_idea": "梯度提升的一般思想；实际使用scikit-learn HistGradientBoostingRegressor。",
+      "independent_adaptation": "固定预算处理特定回归；同样比赛OOF评价训练均值/Ridge/HGB；不根据正向效应调参。",
+      "not_implemented": "未使用LightGBM、XGBoost；不能用Friedman2001声称复现某个直方图专用实现。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/team_context_v3/run_team_context.py"
+      ],
+      "suggested_citation_location": "补充advanced模型与简单基线、软件实现与参数。",
+      "claim_limit": "HGB的20秒净NPxG预测MSE未优于Ridge；模型复杂不等于SOTA或性能改善。"
+    },
+    {
+      "id": "D03",
+      "method": "供应商首脚前xG及真实进球",
+      "citation_keys": [
+        "impect_kpis",
+        "impect_docs"
+      ],
+      "source_role": "provider_metric_not_trained_model",
+      "borrowed_idea": "KPI82 SHOT_XG为供应商射门前预期进球；与POSTSHOT_XG及传球归因指标区分。",
+      "independent_adaptation": "按shotId审计一对一关联；独立核对SHOT与GOAL；剔除点球后的NPxG；分首脚数量、单脚质量与终结残差。",
+      "not_implemented": "没有训练、重新校准或独立验证IMPECT的xG模型；终结残差不自动归因球员能力。",
+      "source_code_paths_at_audit": [
+        "output/outcome_causal_audit_2026-11-26/audit_outcome.py",
+        "output/outcome_causal_audit_2026-11-26/style_preshot_outcomes.py",
+        "output/outcome_causal_audit_2026-11-26/season_decomposition.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/outcome_causal_audit_2026-11-26/audit_outcome.py",
+        "code/runtime/output/outcome_causal_audit_2026-11-26/style_preshot_outcomes.py",
+        "code/runtime/output/outcome_causal_audit_2026-11-26/season_decomposition.py"
+      ],
+      "suggested_citation_location": "结果变量定义、xG来源及赛季分解。",
+      "claim_limit": "过程首脚与赛季全部射门分母不同；重叠固定窗口不能求和成赛季xG。"
+    },
+    {
+      "id": "M09",
+      "method": "同分母表示消融与K对照",
+      "citation_keys": [
+        "lloyd1982least",
+        "rousseeuw1987silhouettes",
+        "hubert1985comparing"
+      ],
+      "source_role": "independent_controlled_experimental_design",
+      "borrowed_idea": "沿用K-means、轮廓与ARI等既有方法，用控制变量对照隔离表示和K的贡献。",
+      "independent_adaptation": "同14,112个首脚前合格样本、同216开发/90应用分割、共享轮廓样本与12次比赛重抽；重算legacy36/legacy34/full33及去纵深/通道/供给六表示，K2/K3共156次拟合。",
+      "not_implemented": "没有按xG选择模型；没有将原90场重新称为未见验证；没有把自定义消融声称新算法。",
+      "source_code_paths_at_audit": [
+        "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py",
+        "output/controlled_cluster_closure_2026-11-26/verify_controlled_cluster_closure.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py",
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/verify_controlled_cluster_closure.py"
+      ],
+      "suggested_citation_location": "预处理—聚类的受控实验；独立贡献/bonus证据及反证。",
+      "claim_limit": "full33 K2 silhouette约.18973、ARI中位.97190，K3约.11014/.96939；K3保留细分诊断。legacy34部分指标优于full33，不证明新特征全面胜出；去纵深ARI约.35088显示构造依赖。"
+    },
+    {
+      "id": "I01",
+      "method": "本项目独立诊断连接",
+      "citation_keys": [
+        "impect_open_data",
+        "impect_docs"
+      ],
+      "source_role": "independent_course_contribution",
+      "borrowed_idea": "以上算法、数据及概念来源分别引用。",
+      "independent_adaptation": "首脚前语义表示、同样本同K受控消融、全48时序连接、同类情境leave-team-out参照、数量/质量对账、原始路径反证和训练计分卡构成本项目实现。",
+      "not_implemented": "不声称这些构件分别是学术首创，也不将球队回顾性差异兑现为干预收益。",
+      "source_code_paths_at_audit": [
+        "output/football_value_redesign_2026-11-26/team_style_benchmark_v3/run_team_style_benchmark.py",
+        "output/football_value_redesign_2026-11-26/football_mechanisms_v3/build_mechanisms.py",
+        "output/football_value_redesign_2026-11-26/verify_football_value_v3.py",
+        "output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/runtime/output/football_value_redesign_2026-11-26/team_style_benchmark_v3/run_team_style_benchmark.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/football_mechanisms_v3/build_mechanisms.py",
+        "code/runtime/output/football_value_redesign_2026-11-26/verify_football_value_v3.py",
+        "code/runtime/output/controlled_cluster_closure_2026-11-26/run_controlled_cluster_closure.py"
+      ],
+      "suggested_citation_location": "研究贡献与Bonus novel idea证据表；结论中的实际诊断链。",
+      "claim_limit": "新扩展用过原90场，应标事后探索；不得称全新未见测试或保证课程加分。"
+    },
+    {
+      "id": "A01",
+      "method": "两轴与同长度动作核验",
+      "citation_keys": [
+        "fernandez2016styles"
+      ],
+      "source_role": "implemented_and_evaluated_extension",
+      "borrowed_idea": "以特征维度表达打法。",
+      "independent_adaptation": "从实际传带坐标重算带单位的净纵深与边转内，两轴结合退出再入及传中事件解释既有标签。",
+      "not_implemented": "论文采用因子分析。本研究轴由足球量定义，未复用其因子载荷。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/style_axes.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/style_axes.py"
+      ],
+      "suggested_citation_location": "战术坐标、实验设计、全联盟应用及bonus对照。",
+      "claim_limit": "论文采用因子分析。本研究轴由足球量定义，未复用其因子载荷。"
+    },
+    {
+      "id": "A02",
+      "method": "空间使用的时间复核",
+      "citation_keys": [
+        "spelta2026geometry",
+        "feydy2019sinkhorn"
+      ],
+      "source_role": "implemented_and_evaluated_extension",
+      "borrowed_idea": "按场地距离比较球的位置分布和去偏Sinkhorn。",
+      "independent_adaptation": "使用等进攻权重的首脚前动作起点，冻结18队参考，与相同直方图上的L1与欧式距离比较。",
+      "not_implemented": "采用论文的平衡OT部分。赛果分层、网络社群及非平衡OT没有作为本项目实现。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/spatial_transport.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/spatial_transport.py"
+      ],
+      "suggested_citation_location": "战术坐标、实验设计、全联盟应用及bonus对照。",
+      "claim_limit": "采用论文的平衡OT部分。赛果分层、网络社群及非平衡OT没有作为本项目实现。"
+    },
+    {
+      "id": "A03",
+      "method": "开局两动作之后的判断",
+      "citation_keys": [
+        "agrawal1994fast",
+        "pei2001prefixspan"
+      ],
+      "source_role": "implemented_and_evaluated_extension",
+      "borrowed_idea": "无序集与有序串的区别。",
+      "independent_adaptation": "冻结同一批24条标记后，检验是否比只知道动作出现更能预测后续首射。",
+      "not_implemented": "仅评价能够观察到的开局两动作，预测比较不替代动作因果研究。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/sequence_landmark.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/sequence_landmark.py"
+      ],
+      "suggested_citation_location": "战术坐标、实验设计、全联盟应用及bonus对照。",
+      "claim_limit": "仅评价能够观察到的开局两动作，预测比较不替代动作因果研究。"
+    },
+    {
+      "id": "A04",
+      "method": "时序监督学习对照",
+      "citation_keys": [
+        "gorishniy2025tabm"
+      ],
+      "source_role": "implemented_and_evaluated_extension",
+      "borrowed_idea": "TabM参数共享集成。",
+      "independent_adaptation": "官方模型与开发均值、中位数、Ridge、HGB在同一批20秒传球决策上比较MSE与MAE。",
+      "not_implemented": "论文的外部基准性能单列，本项目用本赛季预测值评分。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/modern_benchmark.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/modern_benchmark.py"
+      ],
+      "suggested_citation_location": "战术坐标、实验设计、全联盟应用及bonus对照。",
+      "claim_limit": "论文的外部基准性能单列，本项目用本赛季预测值评分。"
+    },
+    {
+      "id": "A05",
+      "method": "18队动作复核及多重比较",
+      "citation_keys": [
+        "decroos2018tactics",
+        "fernandez2019effectiveness",
+        "impect_docs"
+      ],
+      "source_role": "implemented_and_evaluated_extension",
+      "borrowed_idea": "有球路径重现与原始球路复核。",
+      "independent_adaptation": "全54个球队打法组合、全部48项、共同情境及同时区间、每队同路成功/无首射对照。",
+      "not_implemented": "同一赛季回顾性诊断，无额外视频、前瞻干预或新测试赛季。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/league_diagnostics.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/league_diagnostics.py"
+      ],
+      "suggested_citation_location": "战术坐标、实验设计、全联盟应用及bonus对照。",
+      "claim_limit": "同一赛季回顾性诊断，无额外视频、前瞻干预或新测试赛季。"
+    },
+    {
+      "id": "A06",
+      "method": "传接网络和时间尺度",
+      "citation_keys": [
+        "buldu2019barcelona",
+        "fagiolo2007directed"
+      ],
+      "source_role": "development_feasibility",
+      "borrowed_idea": "按球员和有向传球表示实际连接，网络结构随聚合窗口变化。",
+      "independent_adaptation": "在开发场次检查确认接收者和短序列所支持的关系特征，并用较长球队窗口检查网络可测性。",
+      "not_implemented": "可见有球连接不能还原未接触球的队友站位。文献的50次传球滑窗和全部有向聚类系数不是本项目默认算法。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/style_feature_feasibility.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/style_feature_feasibility.py"
+      ],
+      "suggested_citation_location": "开发侧球队传接和空间特征的可行性与改动规模。",
+      "claim_limit": "可见有球连接不能还原未接触球的队友站位。文献的50次传球滑窗和全部有向聚类系数不是本项目默认算法。"
+    },
+    {
+      "id": "A07",
+      "method": "四动作时空过程混合模型",
+      "citation_keys": [
+        "amezouwui2025sequences"
+      ],
+      "source_role": "implemented_conditional_adaptation",
+      "borrowed_idea": "按2025年11月18日公开的arXiv v1公式估计动作转移、间隔与场内位置变化，以EM估计成分。",
+      "independent_adaptation": "前场入口的前四次同链射门前传带，固定三个成分。用前三步给第四步评分。同分母比较单过程、边际类型混合和K-means密度基线。",
+      "not_implemented": "作者报告2026年9月向JRSS Series C提交修订，9月29日的复现材料含补充分析，固定提交为304c414604ea8c3e1b459fd7fd020d164b39ada3。截至11月27日，正式期刊版待核实。本项目实现v1的条件过程，整回合终止模型与BIC选类属于原论文的工作。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/sequence_process.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/sequence_process.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "作者报告2026年9月向JRSS Series C提交修订，9月29日的复现材料含补充分析，固定提交为304c414604ea8c3e1b459fd7fd020d164b39ada3。截至11月27日，正式期刊版待核实。本项目实现v1的条件过程，整回合终止模型与BIC选类属于原论文的工作。"
+    },
+    {
+      "id": "A08",
+      "method": "球队15分钟传球画像",
+      "citation_keys": [
+        "buldu2019barcelona",
+        "fagiolo2007directed",
+        "demir2026dec"
+      ],
+      "source_role": "implemented_team_profiles",
+      "borrowed_idea": "分时段观察传球，并按固定传球数衡量有向网络。",
+      "independent_adaptation": "用每窗口首、中、尾最多三组20次已确认传球，量三角连接及每传横向米数，检查比分、人数、换人和传球量。",
+      "not_implemented": "三角可跨回合闭合，横向距离表示球的位移。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/team_window_styles.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/team_window_styles.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "三角可跨回合闭合，横向距离表示球的位移。"
+    },
+    {
+      "id": "A09",
+      "method": "球队时段深度聚类",
+      "citation_keys": [
+        "xie2016dec",
+        "demir2025conference",
+        "demir2026dec"
+      ],
+      "source_role": "implemented_deep_clustering_adaptation",
+      "borrowed_idea": "自编码器预训练，Student-t软归属与目标分布的KL更新。期刊扩展加入15分钟观察。",
+      "independent_adaptation": "五维球队窗口上比较原空间K-means、编码后K-means和DEC。固定K=4、五个种子，在原空间及独立于训练的球队检索任务上评价。",
+      "not_implemented": "替换原文四相位表示及相位专用K。此处只覆盖球队的有球传球窗口。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/window_dec.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/window_dec.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "替换原文四相位表示及相位专用K。此处只覆盖球队的有球传球窗口。"
+    },
+    {
+      "id": "A10",
+      "method": "球队时段、前场接续与实际射门",
+      "citation_keys": [
+        "amezouwui2025sequences",
+        "fernandez2019effectiveness",
+        "impect_kpis",
+        "yeung2024tactics"
+      ],
+      "source_role": "independent_project_design",
+      "borrowed_idea": "以足球过程单元联系打法、连续动作和结果。",
+      "independent_adaptation": "按半场入口归入球队时段，训练后回连四次传带与第一脚非点球射门，保留短链、补时和观察不完整状况，分别汇总射门频率和每脚质量。",
+      "not_implemented": "整段窗口含入口后的行动，且与接续共享传球。作用是回顾性诊断。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/window_sequence_bridge.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/window_sequence_bridge.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "整段窗口含入口后的行动，且与接续共享传球。作用是回顾性诊断。"
+    },
+    {
+      "id": "A11",
+      "method": "第四动作的神经预测基准",
+      "citation_keys": [
+        "yeung2025neural",
+        "yeung2025openstarlab"
+      ],
+      "source_role": "implemented_neural_forecast_adaptation",
+      "borrowed_idea": "用Transformer编码先前事件，依次预测间隔、区域和动作。",
+      "independent_adaptation": "限定前三次同链传带和共同第四步，在同组比赛上比较区域、间隔和动作类别。",
+      "not_implemented": "原文使用40个历史事件和不同的20区划分。此处三步、四种类型及等距20区，比较相同观测目标。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/neural_event_comparator.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/neural_event_comparator.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "原文使用40个历史事件和不同的20区划分。此处三步、四种类型及等距20区，比较相同观测目标。"
+    },
+    {
+      "id": "A12",
+      "method": "三步历史LEM的第四动作预测",
+      "citation_keys": [
+        "mendesneves2024language",
+        "mendesneves2024lemcode",
+        "yeung2025openstarlab",
+        "openstarlab2025lemcode"
+      ],
+      "source_role": "implemented_three_history_adaptations",
+      "borrowed_idea": "OpenSTARLab表6的LEM₃明确对应文献41，即Mendes-Neves等2024年2月公开、4月修订的三步语言模型。主要实现依据OpenSTARLab公开代码，先冻结动作网络，再将各动作得分和历史输入另一网络预测时间及两个坐标。附加实验依据作者论文，在同一事件内逐项预测。",
+      "independent_adaptation": "同一IMPECT前场入口前三次传带给第四个实际发生的动作评分。使用四类动作、五个间隔箱和20个场区，在相同的162场开发、54场评估划分上比较动作macro-F1、准确率、交叉熵、时间误差和区域交叉熵。两种适配各自重新训练三个种子。",
+      "not_implemented": "表6的Wyscout动作准确率0.67为多个模型在两位小数精度的并列值，LEM₃的动作F1为0.20，时间MAE为2.69秒。StatsBomb对应值为0.66、0.25、2.07秒。原表的比赛和动作定义与本地不同，本地重训结果属于历史评估。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/lem3_comparator.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/lem3_comparator.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "表6的Wyscout动作准确率0.67为多个模型在两位小数精度的并列值，LEM₃的动作F1为0.20，时间MAE为2.69秒。StatsBomb对应值为0.66、0.25、2.07秒。原表的比赛和动作定义与本地不同，本地重训结果属于历史评估。"
+    },
+    {
+      "id": "R05",
+      "method": "LEM家族与身份信息扩展",
+      "citation_keys": [
+        "mendesneves2024foundation",
+        "mendesneves2024language",
+        "mendesneves2025unified",
+        "romero2026next",
+        "yeung2025openstarlab"
+      ],
+      "source_role": "published_event_only_comparisons",
+      "borrowed_idea": "OpenSTARLab表6把2024年9月的Machine Learning论文列为单步LEM₁的文献40，三步LEM₃列为文献41。2025年10月2日上线的统一LEM论文考察训练数据规模与整场模拟。Romero等在2025年MLSA报告、2026年1月28日正式出版的工作中直接利用Wyscout公开比赛预测下一动作，比较较长历史及球队、球员和比赛嵌入。",
+      "independent_adaptation": "三步版本有同类事件输入和公开多模型评测，故用于A12。Romero等的表1中，历史从1步增至9步给出小幅改善，论文未观察到加入身份表示的实质性稳定增益。",
+      "not_implemented": "Romero等只评价下一动作类型。公开数据、动作字典、历史长度、指标及拆分均需同时匹配才可作项目数值排名。团队和球员表示仍是可比较的未来实验。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/lem3_comparator.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/lem3_comparator.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "Romero等只评价下一动作类型。公开数据、动作字典、历史长度、指标及拆分均需同时匹配才可作项目数值排名。团队和球员表示仍是可比较的未来实验。"
+    },
+    {
+      "id": "R06",
+      "method": "2026年生成事件模型与轨迹模型的可比范围",
+      "citation_keys": [
+        "hong2026eventgpt",
+        "hong2026scoutgpt",
+        "chen2026dualstream"
+      ],
+      "source_role": "published_later_event_and_tracking_comparisons",
+      "borrowed_idea": "Hong、Lee等的EventGPT（2025年12月19日v1，2026年3月16日v3）使用英超多赛季SPADL事件、球员身份和场上22人名单，历史最长100个事件。其下一事件类型准确率为82.91%，文中LEM Transformer为80.42%、LEM为74.07%。ScoutGPT于2026年10月17日正式上线，使用韩国K联赛的球员身份、角色和比赛情境，动作预测与球员替换估值相结合。Chen等的双流模型发表于2026年6月8日至12日的JSAI会议，7月17日上线，联合多球员轨迹与事件预测，在连续轨迹及事件类型兼备的资料上评价。",
+      "independent_adaptation": "记录两项直接含下一动作的生成式工作和一项输入条件不同的跟踪研究。短局部链的共同对照围绕相同的前三动作输入、动作四分类、间隔与20区预测。",
+      "not_implemented": "所列研究是截至2026年11月27日核对的代表性工作。不同赛季、动作编解码、球员阵容、比分、上下文长度或跟踪输入下的原文指标不直接作为IMPECT模型的性能，未建立全球SOTA排名。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/lem3_comparator.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/lem3_comparator.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "所列研究是截至2026年11月27日核对的代表性工作。不同赛季、动作编解码、球员阵容、比分、上下文长度或跟踪输入下的原文指标不直接作为IMPECT模型的性能，未建立全球SOTA排名。"
+    },
+    {
+      "id": "R04",
+      "method": "相邻前沿工作的任务比较",
+      "citation_keys": [
+        "misuric2026topics",
+        "lecoz2026semimarkov",
+        "li2026phase",
+        "chen2026dualstream",
+        "yeung2025openstarlab"
+      ],
+      "source_role": "published_alternatives",
+      "borrowed_idea": "主题模型表达风格共存，半马尔可夫模型估计特定时长内进球威胁，时序图从跟踪与标注识别阶段。OpenSTARLab比较多种事件模型，2026双流研究同时预测轨迹和事件。",
+      "independent_adaptation": "按输入、分析单位、预测目标和文献版本选择四动作时空模型。",
+      "not_implemented": "这些文献用于界定前沿范围。未进行同场基准对决，跟踪阶段模型还需这里缺少的数据。",
+      "source_code_paths_at_audit": [
+        "../final_upgrade/sequence_process.py"
+      ],
+      "packaged_source_code_paths": [
+        "code/final_upgrade/sequence_process.py"
+      ],
+      "suggested_citation_location": "球队风格、时空过程、机会连接及先进性证据。",
+      "claim_limit": "这些文献用于界定前沿范围。未进行同场基准对决，跟踪阶段模型还需这里缺少的数据。"
+    }
+  ]
+}

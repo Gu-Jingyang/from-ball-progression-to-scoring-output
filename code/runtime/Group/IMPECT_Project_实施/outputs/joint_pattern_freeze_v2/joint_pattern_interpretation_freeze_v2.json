@@ -1,0 +1,138 @@
+{
+  "version": "2.0.0",
+  "date": "2026-11-25",
+  "status": "INTERPRETATION_AND_RULES_FROZEN_TEMPORAL_NOT_RUN",
+  "scope": "Post-evidence interpretation, granularity, matching/display and opportunity protocol; no re-mining/resegmentation/reselection.",
+  "post_evidence_interpretation_freeze_not_preregistration": true,
+  "builder_sources": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/provenance/joint_builder_sources.json",
+    "sha256": "6136d05e10de04ffc958226e79debff85eb1f0af7c5f0f6b8920dd6af8dc0e2e"
+  },
+  "order_baselines": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/order_baseline_scope.json",
+    "sha256": "fda68e3abeb144e1fb13ad945946d8f32a30538d6b3f2079ebca692e68e9dac8"
+  },
+  "previous_development_freeze": {
+    "path_from_group": "IMPECT_Project_实施/outputs/sequence_development_v1/sequence_parameter_freeze.json",
+    "sha256": "823de14b05319f55bdf2fd0c48852850116ccc63ea9a0e85606b58cc938cade5"
+  },
+  "input_freeze": {
+    "path_from_group": "IMPECT_Project_实施/outputs/paired_mining_inputs_v1/paired_input_freeze_v1.json",
+    "sha256": "d6177f3851022c0c222645bbba5fea7310f891d11f8f43429b29bf0361f49006"
+  },
+  "registry": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/display_pattern_registry.json",
+    "sha256": "a0ea66508cd07e8c3d1598fd0ee4e17e49ab38d58592fece7191002d0174b884"
+  },
+  "matching_sets": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/display_matched_chain_sets.jsonl.gz",
+    "sha256": "b034378a71563a7031fffec30998c246581927bb83f586c8e0d9acb98625865d"
+  },
+  "development_first_anchors": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/development_first_completion_anchors.jsonl.gz",
+    "sha256": "51047e0619bc6e64e82718ff3c5904b2bff4e37dfec4cf84f06e516e7b219d11"
+  },
+  "coarse_refinements": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/exhaustive_display_coarse_fine_refinements.jsonl.gz",
+    "sha256": "c62f663f65eb2caa9ea6157b1a0de08365d21a64344e55c3426b9c8ad32cde47"
+  },
+  "full_candidates": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/full_candidate_archive_index.json",
+    "sha256": "e534056f45cbf6a45f30829b9b56c3dc45ed117f694135624fdbcd817504383f"
+  },
+  "candidate_status": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/all_candidate_status.jsonl.gz",
+    "sha256": "8344a2f0ae23e93d3c9827f08c5cd9c1e375afee8fe0eb213f23e3eecdffb1cb"
+  },
+  "negative_and_non_display": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/evidence/non_display_and_failed_candidates.jsonl.gz",
+    "sha256": "8d602a9688c975beadc0dccb3b69ebe99714408c6c04c4941b88cd6e740e0b02"
+  },
+  "raw_semantics": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/raw_review/pattern_semantic_cards.json",
+    "sha256": "3f9ab506b226ceb14c49a6b73036b04fac7ab466155fef96decce88dbe9f79cf"
+  },
+  "repetition_decomposition": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/repetition/repetition_summary.json",
+    "sha256": "b197788caab84c1486b8d1bd5de541706e33364cf5f252cfa70f0a3c418c3172"
+  },
+  "temporal_and_opportunity_protocol": {
+    "path_from_group": "IMPECT_Project_实施/outputs/joint_pattern_freeze_v2/protocol_review/proposed_postfreeze_protocol_v2.json",
+    "sha256": "b3dc6d507338fe7c8d877ffa489af985912785bdf1882adafbdb639f67bd743e"
+  },
+  "denominators": {
+    "development_matches": 216,
+    "main_episodes": 16266,
+    "all_local_intersections": 18137,
+    "common_chains": 16759,
+    "common_parents": 15036,
+    "common_actions": 70656,
+    "previously_ineligible_local_intersections": 1378,
+    "changes": 0
+  },
+  "versions_unchanged": {
+    "segmentation": "0.1.0",
+    "sample_policy": "1.0.0",
+    "token_preprocessing": "1.1.0"
+  },
+  "matching": {
+    "unit": "original local-chain x frozen first-FT episode-window intersection",
+    "same_period_required": true,
+    "primary": {
+      "max_intervening_original_progression_actions": 1,
+      "max_first_to_last_onset_ticks": 200000,
+      "tick_seconds": 0.0001
+    },
+    "sensitivities": {
+      "gap0_span10": {
+        "gap": 0,
+        "span_ticks": 100000
+      },
+      "gap2_span20": {
+        "gap": 2,
+        "span_ticks": 200000
+      }
+    },
+    "time": "Use exact published integer clock normalization from paired input protocol; onset time, not reception or physical action completion. Equal timestamps still use original raw index order.",
+    "repeated_token": "Repeated pattern positions require distinct original action slots; no compression.",
+    "existence": "Search all feasible matched position tuples/frontier states; a greedy earliest-only matcher is not valid under max-gap.",
+    "apriori": "Distinct itemset presence in original common chain; no order/gap/span inferred. Apriori itself remains an action combination.",
+    "anchor_choice": "For each parent x pattern choose the primary-qualified occurrence with smallest last raw event index; deterministic ties: lexicographically smallest complete raw-index tuple. Anchor at its final PASS/DRIBBLE action onset. Retain all occurrence tuples for audit, but primary outcome row is one per parent x pattern.",
+    "unordered_anchor_if_compared": "For Apriori outcomes, completion means first original raw index within a local where all frozen distinct items have been observed; choose earliest across parent. This is set completion, not an ordered route; use a separate baseline label.",
+    "no_future_substitution": "Never choose occurrence by nearest later shot/xG, later BOX, actual receiver, longer span, or more favorable outcome.",
+    "earliest_outcome_rule": "A later repeated occurrence never resets the primary anchor after seeing a result."
+  },
+  "display": {
+    "all_original_units_retained": 48,
+    "all_original_views_retained": 72,
+    "apriori": "All24 unordered combinations only.",
+    "fine_prefixspan": "All12 exact fine spatial branches, within corresponding coarse families where available.",
+    "coarse_prefixspan": "All12 coarse families with exhaustive actual fine refinement catalog; no homogeneous-tactic claim.",
+    "coarse_AA": "Two repeated-action families; no distinct-token order claim or tight consecutive-route claim.",
+    "not_on_main_list": "Keep all original candidates and diagnostics. Descriptive rare refinements cannot be silently promoted to additional main units.",
+    "branch_support": "Use matched-chain set unions/intersections; never sum overlapping branch supports.",
+    "new_validation_refinement": "Record as descriptive other/new-to-development fine tuple under the fixed family; do not add it to main branch list."
+  },
+  "interpretation": {
+    "permitted": [
+      "24无序动作组合",
+      "21在主/紧约束均超打乱的重复有球接续",
+      "1仅按主约束解释的间隔敏感接续",
+      "2同类动作重复家族"
+    ],
+    "forbidden": [
+      "有效战术套路",
+      "供球方式优劣",
+      "球员决策优劣",
+      "教练意图或无球配合",
+      "训练因果收益"
+    ],
+    "reason": "Frequency, shuffled order, temporal block coverage and illustrative raw context together support observed recurrence only."
+  },
+  "temporal_validation_performed": false,
+  "chance_state_analysis_performed": false,
+  "goals_finishing_extension": "NOT_AUDITED_NULL_UNTIL_SHOT_GOAL_ASSOCIATION_VERIFIED",
+  "course_complete": false,
+  "next_execution": "Apply frozen rules/models to all existing 90 temporal matches; report all48 units and unchanged k2 baseline without refit/reselection.",
+  "historical_holdout_limit": "This season was explored historically; call this fixed-protocol temporal replication, not pristine external validation."
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "new posthoc exploratory model; Group frozen baseline remains unchanged",
+  "object": "primary first-FT episode, only PASS/DRIBBLE strictly before first window SHOT; no-SHOT uses original window; arrival-at-SHOT separate",
+  "outcomes_read_for_features_or_k": false,
+  "source_fields": [
+    "feature_table eligibility and legacy features",
+    "behavior_action_ledger geometry, form, lane, depth, index, raw_time, chain",
+    "original cluster labels only for comparison"
+  ],
+  "eligibility": "original main retained; new qualification independently checks prefix completeness and every included action geometry/form/5-lane/depth/local membership; >=2 actions and >=1 same-local consecutive pair; original qualification is audit metadata only",
+  "single_action": "separate simple-action regime; not fake zero cluster input",
+  "fit_matches": "original 216 development",
+  "application_matches": "original 90; reused and exploratory, not new untouched holdout",
+  "groups": {
+    "direction_geometry": [
+      "forward_distance_share",
+      "backward_distance_share",
+      "lateral_distance_share",
+      "mean_action_distance_m",
+      "mean_abs_lateral_m"
+    ],
+    "depth_transition": [
+      "ft_to_deeper_share",
+      "ft_to_behind_share",
+      "behind_to_ft_share",
+      "box_to_outside_share",
+      "box_endpoint_share",
+      "depth_advance_share",
+      "depth_retreat_share"
+    ],
+    "channel_transition": [
+      "wide_to_inside_share",
+      "inside_to_wide_share",
+      "opposite_flank_share",
+      "same_lane_share",
+      "wing_start_share",
+      "halfspace_start_share",
+      "central_start_share"
+    ],
+    "supply_form": [
+      "carry_share",
+      "ground_share",
+      "aerial_share",
+      "low_cross_share",
+      "high_cross_share",
+      "header_share"
+    ],
+    "continuation": [
+      "back_then_forward_share",
+      "lateral_then_forward_share",
+      "pass_then_carry_share",
+      "carry_then_pass_share",
+      "direction_change_share",
+      "retreat_return_flag"
+    ],
+    "observed_tempo": [
+      "log_median_progression_start_gap_s",
+      "log_p75_progression_start_gap_s"
+    ]
+  },
+  "feature_group_weight": "equal 1/6; z population standardize on development then clip [-4,4], group multiply sqrt(1/(6*n_active_columns)); no action count or duration input",
+  "candidate_k": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "kmeans": {
+    "seed": 23,
+    "n_init": 20,
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001
+  },
+  "bootstrap": {
+    "whole_match_draws": 12,
+    "seed": 2026112601,
+    "refit_same_frozen_transform": true,
+    "sample_weight": "match multiplicity",
+    "not_confidence_intervals": true
+  },
+  "selection_rule": "Candidates with all clusters >=5% and median whole-match bootstrap ARI >=.75 and min ARI >=.5; choose smallest k within .02 silhouette of best qualified. If none qualifies, only exploratory numeric groups, no accepted football taxonomy.",
+  "silhouette_sample": {
+    "max_n": 2000,
+    "seed": 2026112602
+  },
+  "descriptive_limit": "First-SHOT prehistory includes future supply endpoint geometry and observed tempo within the initial process; no post-first-SHOT actions. Not a pre-action treatment or causal/forecast feature. Supply endpoints do not confirm reception.",
+  "tempo_definition": "Within same frozen local chain, differences between successive PASS/DRIBBLE recorded STARTs; not ball speed or player decision time",
+  "no_bridge": "No consecutive relation or gap created across local chains",
+  "source_file_hashes": {
+    "Group/IMPECT_Project_实施/outputs/preprocessing_v1/feature_table.jsonl.gz": "4ad6f54acf7c79bec34de37c80b295c2eb5f5b06d1cdcf4ae589261ff289aa47",
+    "Group/IMPECT_Project_实施/outputs/preprocessing_v1/behavior_action_ledger.jsonl.gz": "ec2bf2c1dff1af2fc89016bee817e400d3a8638bc9a30a4df4420dcbd9c55cdc",
+    "Group/IMPECT_Project_实施/outputs/preprocessing_v1/episode_first_ft.jsonl.gz": "637a2479636b5d4fa59dbbd0f390b3e62f91323998212be33317fe55eeceb127",
+    "Group/IMPECT_Project_实施/outputs/analysis_join_v0_1/shot_outcome.jsonl.gz": "46adb1395d26f2341922f952daeb86ad0f9dc4c6b2cdaccda8bb30e4d6b1367a"
+  }
+}

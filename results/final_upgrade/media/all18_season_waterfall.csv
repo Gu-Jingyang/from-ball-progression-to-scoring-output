@@ -1,0 +1,91 @@
+squad_id,team,stage,component,contribution,start_total,end_total,actual_GD
+41,Bayer 04 Leverkusen,1,Non-penalty chance balance,41.77455,0.0,41.77455,65
+41,Bayer 04 Leverkusen,2,Attack residual,7.671900000000008,41.77455,49.446450000000006,65
+41,Bayer 04 Leverkusen,3,Defence residual contribution,5.553549999999994,49.446450000000006,55.0,65
+41,Bayer 04 Leverkusen,4,Penalty balance,8.0,55.0,63.0,65
+41,Bayer 04 Leverkusen,5,Own-goal balance,2.0,63.0,65.0,65
+46,VfB Stuttgart,1,Non-penalty chance balance,28.313899999999997,0.0,28.313899999999997,39
+46,VfB Stuttgart,2,Attack residual,7.551310000000001,28.313899999999997,35.86521,39
+46,VfB Stuttgart,3,Defence residual contribution,4.134790000000002,35.86521,40.0,39
+46,VfB Stuttgart,4,Penalty balance,2.0,40.0,42.0,39
+46,VfB Stuttgart,5,Own-goal balance,-3.0,42.0,39.0,39
+33,FC Bayern München,1,Non-penalty chance balance,44.08852999999999,0.0,44.08852999999999,49
+33,FC Bayern München,2,Attack residual,10.940670000000011,44.08852999999999,55.0292,49
+33,FC Bayern München,3,Defence residual contribution,-9.029200000000003,55.0292,46.0,49
+33,FC Bayern München,4,Penalty balance,2.0,46.0,48.0,49
+33,FC Bayern München,5,Own-goal balance,1.0,48.0,49.0,49
+37,RasenBallsport Leipzig,1,Non-penalty chance balance,19.59226000000003,0.0,19.59226000000003,38
+37,RasenBallsport Leipzig,2,Attack residual,11.660279999999972,19.59226000000003,31.252540000000003,38
+37,RasenBallsport Leipzig,3,Defence residual contribution,4.747459999999997,31.252540000000003,36.0,38
+37,RasenBallsport Leipzig,4,Penalty balance,0.0,36.0,36.0,38
+37,RasenBallsport Leipzig,5,Own-goal balance,2.0,36.0,38.0,38
+29,Borussia Dortmund,1,Non-penalty chance balance,9.91286999999997,0.0,9.91286999999997,25
+29,Borussia Dortmund,2,Attack residual,4.611050000000027,9.91286999999997,14.523919999999997,25
+29,Borussia Dortmund,3,Defence residual contribution,11.476080000000003,14.523919999999997,26.0,25
+29,Borussia Dortmund,4,Penalty balance,1.0,26.0,27.0,25
+29,Borussia Dortmund,5,Own-goal balance,-2.0,27.0,25.0,25
+35,Eintracht Frankfurt,1,Non-penalty chance balance,2.8283300000000295,0.0,2.8283300000000295,1
+35,Eintracht Frankfurt,2,Attack residual,0.9905999999999793,2.8283300000000295,3.818930000000009,1
+35,Eintracht Frankfurt,3,Defence residual contribution,1.1810699999999912,3.818930000000009,5.0,1
+35,Eintracht Frankfurt,4,Penalty balance,-7.0,5.0,-2.0,1
+35,Eintracht Frankfurt,5,Own-goal balance,3.0,-2.0,1.0,1
+31,TSG 1899 Hoffenheim,1,Non-penalty chance balance,-11.238620000000004,0.0,-11.238620000000004,0
+31,TSG 1899 Hoffenheim,2,Attack residual,10.130869999999994,-11.238620000000004,-1.10775000000001,0
+31,TSG 1899 Hoffenheim,3,Defence residual contribution,-2.89224999999999,-1.10775000000001,-4.0,0
+31,TSG 1899 Hoffenheim,4,Penalty balance,4.0,-4.0,0.0,0
+31,TSG 1899 Hoffenheim,5,Own-goal balance,0.0,0.0,0.0,0
+432,1. FC Heidenheim 1846,1,Non-penalty chance balance,-19.41366999999999,0.0,-19.41366999999999,-5
+432,1. FC Heidenheim 1846,2,Attack residual,6.134519999999995,-19.41366999999999,-13.279149999999994,-5
+432,1. FC Heidenheim 1846,3,Defence residual contribution,12.279149999999994,-13.279149999999994,-1.0,-5
+432,1. FC Heidenheim 1846,4,Penalty balance,-5.0,-1.0,-6.0,-5
+432,1. FC Heidenheim 1846,5,Own-goal balance,1.0,-6.0,-5.0,-5
+38,SV Werder Bremen,1,Non-penalty chance balance,-10.861470000000018,0.0,-10.861470000000018,-6
+38,SV Werder Bremen,2,Attack residual,-3.593619999999966,-10.861470000000018,-14.455089999999984,-6
+38,SV Werder Bremen,3,Defence residual contribution,7.455089999999984,-14.455089999999984,-7.0,-6
+38,SV Werder Bremen,4,Penalty balance,-1.0,-7.0,-8.0,-6
+38,SV Werder Bremen,5,Own-goal balance,2.0,-8.0,-6.0,-6
+34,SC Freiburg,1,Non-penalty chance balance,-9.049180000000014,0.0,-9.049180000000014,-13
+34,SC Freiburg,2,Attack residual,-6.234819999999985,-9.049180000000014,-15.283999999999999,-13
+34,SC Freiburg,3,Defence residual contribution,-2.716000000000001,-15.283999999999999,-18.0,-13
+34,SC Freiburg,4,Penalty balance,4.0,-18.0,-14.0,-13
+34,SC Freiburg,5,Own-goal balance,1.0,-14.0,-13.0,-13
+39,FC Augsburg,1,Non-penalty chance balance,-9.921110000000056,0.0,-9.921110000000056,-10
+39,FC Augsburg,2,Attack residual,0.5392900000000438,-9.921110000000056,-9.381820000000012,-10
+39,FC Augsburg,3,Defence residual contribution,2.381820000000012,-9.381820000000012,-7.0,-10
+39,FC Augsburg,4,Penalty balance,-2.0,-7.0,-9.0,-10
+39,FC Augsburg,5,Own-goal balance,-1.0,-9.0,-10.0,-10
+30,VfL Wolfsburg,1,Non-penalty chance balance,-2.8755499999999756,0.0,-2.8755499999999756,-15
+30,VfL Wolfsburg,2,Attack residual,-2.508240000000015,-2.8755499999999756,-5.3837899999999905,-15
+30,VfL Wolfsburg,3,Defence residual contribution,-6.6162100000000095,-5.3837899999999905,-12.0,-15
+30,VfL Wolfsburg,4,Penalty balance,0.0,-12.0,-12.0,-15
+30,VfL Wolfsburg,5,Own-goal balance,-3.0,-12.0,-15.0,-15
+42,1. FSV Mainz 05,1,Non-penalty chance balance,3.7070100000000323,0.0,3.7070100000000323,-12
+42,1. FSV Mainz 05,2,Attack residual,-9.877860000000034,3.7070100000000323,-6.1708500000000015,-12
+42,1. FSV Mainz 05,3,Defence residual contribution,-3.8291499999999985,-6.1708500000000015,-10.0,-12
+42,1. FSV Mainz 05,4,Penalty balance,-2.0,-10.0,-12.0,-12
+42,1. FSV Mainz 05,5,Own-goal balance,0.0,-12.0,-12.0,-12
+32,Borussia Mönchengladbach,1,Non-penalty chance balance,-7.92884999999994,0.0,-7.92884999999994,-11
+32,Borussia Mönchengladbach,2,Attack residual,5.380329999999937,-7.92884999999994,-2.5485200000000034,-11
+32,Borussia Mönchengladbach,3,Defence residual contribution,-8.451479999999997,-2.5485200000000034,-11.0,-11
+32,Borussia Mönchengladbach,4,Penalty balance,-1.0,-11.0,-12.0,-11
+32,Borussia Mönchengladbach,5,Own-goal balance,1.0,-12.0,-11.0,-11
+446,1. FC Union Berlin,1,Non-penalty chance balance,-10.736349999999995,0.0,-10.736349999999995,-25
+446,1. FC Union Berlin,2,Attack residual,-7.5930600000000155,-10.736349999999995,-18.32941000000001,-25
+446,1. FC Union Berlin,3,Defence residual contribution,-3.67058999999999,-18.32941000000001,-22.0,-25
+446,1. FC Union Berlin,4,Penalty balance,-2.0,-22.0,-24.0,-25
+446,1. FC Union Berlin,5,Own-goal balance,-1.0,-24.0,-25.0,-25
+416,VfL Bochum,1,Non-penalty chance balance,-12.629489999999969,0.0,-12.629489999999969,-32
+416,VfL Bochum,2,Attack residual,-8.022580000000033,-12.629489999999969,-20.652070000000002,-32
+416,VfL Bochum,3,Defence residual contribution,-3.347929999999998,-20.652070000000002,-24.0,-32
+416,VfL Bochum,4,Penalty balance,-5.0,-24.0,-29.0,-32
+416,VfL Bochum,5,Own-goal balance,-3.0,-29.0,-32.0,-32
+27,1. FC Köln,1,Non-penalty chance balance,-18.687010000000015,0.0,-18.687010000000015,-32
+27,1. FC Köln,2,Attack residual,-16.551740000000002,-18.687010000000015,-35.23875000000002,-32
+27,1. FC Köln,3,Defence residual contribution,1.2387500000000173,-35.23875000000002,-34.0,-32
+27,1. FC Köln,4,Penalty balance,2.0,-34.0,-32.0,-32
+27,1. FC Köln,5,Own-goal balance,0.0,-32.0,-32.0,-32
+36,SV Darmstadt 98,1,Non-penalty chance balance,-36.87614999999998,0.0,-36.87614999999998,-56
+36,SV Darmstadt 98,2,Attack residual,-8.073060000000012,-36.87614999999998,-44.949209999999994,-56
+36,SV Darmstadt 98,3,Defence residual contribution,-13.050790000000006,-44.949209999999994,-58.0,-56
+36,SV Darmstadt 98,4,Penalty balance,2.0,-58.0,-56.0,-56
+36,SV Darmstadt 98,5,Own-goal balance,0.0,-56.0,-56.0,-56

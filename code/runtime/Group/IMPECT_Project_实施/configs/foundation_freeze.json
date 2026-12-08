@@ -1,0 +1,163 @@
+{
+  "dataset_commit": "d412b35943340d50867a48deddf64fb7b65c6191",
+  "stage": "preprocessing_complete_ready_for_development_modelling",
+  "rule": "Sample policy, behavior features, tokens, traceability and coverage independently passed on saved tables. Whole-match 216/90 split, primary-development-only transforms and finite development experiment protocol are frozen. Execute development models next; freeze selected parameters before temporal validation. No additional human signoff is imposed.",
+  "gates": [
+    {
+      "id": "G0_DATA_VERSION",
+      "status": "passed",
+      "checks": [
+        "fixed source commit matches 4 metadata records",
+        "1235 provider files match original SHA256/bytes manifest",
+        "2 local DS_Store files disclosed outside provider manifest"
+      ]
+    },
+    {
+      "id": "G1_EVENT_ORDER_AND_CLOCK",
+      "status": "passed",
+      "checks": [
+        "0 duplicate event IDs within match",
+        "0 duplicate IDs across matches",
+        "0 index order issues",
+        "0 within-period normalised-clock issues"
+      ]
+    },
+    {
+      "id": "G2_SHOT_KPI_ACCOUNTING",
+      "status": "passed",
+      "checks": [
+        "8069 SHOT events",
+        "8069 unique SHOT_XG KPI82 joins",
+        "0 duplicate KPI82 per shot",
+        "0 shot without KPI82",
+        "0 KPI82 on non-shot"
+      ]
+    },
+    {
+      "id": "G3_PASS_RECEPTION_SEMANTICS",
+      "status": "passed",
+      "checks": [
+        "297723 PASS audited",
+        "225099 teammate RECEPTION;26 teammate LBR preserve raw type",
+        "45679 opponent contacts;26919 receiver-missing retain unknown",
+        "raw coordinates and decimal time exact; no forward search or result gate"
+      ]
+    },
+    {
+      "id": "G4_BOUNDARY_CASES",
+      "status": "passed",
+      "checks": [
+        "12 real windows /171 rows reviewed in full match context",
+        "raw and adjusted coordinates; raw/period clocks; own-team versus parent context",
+        "failed pass and failed dribble counterexamples included",
+        "segmentation v0.1 with isolated-header sensitivity; ambiguity preserved",
+        "penalty and restart-header regression fixtures added"
+      ]
+    },
+    {
+      "id": "G5_FEATURE_AND_TOKEN_BUILD",
+      "status": "passed",
+      "checks": [
+        "939200 source events preserved; primary/header-context representations independently audited",
+        "64696 first-FT episode feature rows retained across two representations",
+        "36 behavior columns with explicit start/end depth and tier spans with raw-ID numerators, denominators, applicability and missingness",
+        "14317 primary-development fit rows; 5985 validation rows use unchanged transform",
+        "841 longitudinal tokens fitted only on primary-development main known in-chain actions",
+        "71398 original-chain window transactions; 46591 common rows across both representations/sides",
+        "Exact common Apriori/PrefixSpan IDs retain empty and single-action chains; no segment denominator inflation",
+        "12 end-to-end raw/feature/token/result cases; 1348 grouped coverage rows",
+        "36812201 independent preprocessing checks; zero errors; no production builder imported",
+        "297723 raw PASS independently replayed for per-action contact coverage; unknown is not failure",
+        "All64696 descriptive episodes have explicit pre-model assignment status; primary23102=20302 ready+2800 nonassignable; no fabricated vectors or labels"
+      ]
+    },
+    {
+      "id": "G5B_ARRIVAL_STATE_COVERAGE",
+      "status": "passed",
+      "checks": [
+        "16 real arrival windows /121 raw rows;9 independent regression tests passed",
+        "306 matches saved arrival audit:0 errors;22 case assertions;18 teams each34 matches",
+        "33318 primary FT parents;31378 header alternative;not yet open-play analytic denominators",
+        "939200 event states;306/306 external FT and HT score matches;55 red cards identity crosschecked",
+        "2 lineup-uncertain intervals retained;0 anchor/corroborated carry overlaps",
+        "8069 unique shot facts and KPI82;1399106 independent analysis-join checks;0 errors",
+        "1073 shots have arrival context sensitivity;future FT/BOX anchors isolated from prior shots"
+      ]
+    },
+    {
+      "id": "G5C_ANALYTIC_SAMPLE_POLICY",
+      "status": "passed",
+      "checks": [
+        "Non-left-truncated strict FT with anchor phase IN_POSSESSION/ATTACKING_TRANSITION/SECOND_BALL is main observation",
+        "SET_PIECE, unknown phase, left truncation and restart source explicitly retained/stratified",
+        "Primary main observation development16266/validation6836; no-PASS/DRIBBLE475/195 retained",
+        "Inclusive anchor behavior; pre-anchor supply/carry context only; exclusive SP/restart cutoff",
+        "Window SHOT/KPI82 totals independently recomputed; observed facts retained and incomplete totals null",
+        "All descendants inherit fixed whole-match split; no outcome-driven population selection"
+      ]
+    },
+    {
+      "id": "G6_MINING",
+      "status": "ready_for_development_modelling",
+      "checks": [
+        "Whole-match split216 development/90 temporal validation; each team24/10 matches",
+        "Feature/token dictionaries, sample IDs and finite protocol development_experiments_v1.json frozen",
+        "K2..8; identical-chain support0.005/0.01/0.02; finite length/gap/span and resource limits",
+        "Scale-only/no-scale/comparable-length, unordered/ordered/shuffle, match replication and naming/stop rules explicit",
+        "No clustering, association, sequential patterns or tactical rankings generated; selected parameters remain unfitted",
+        "Confirm complete-course beyond-lecture qualification for PrefixSpan before submission"
+      ]
+    }
+  ],
+  "review_artifacts": [
+    "audits/foundation_summary.json",
+    "audits/foundation_cases.json",
+    "audits/pass_reception_samples.json",
+    "audits/match_foundation_rows.json",
+    "audits/pass_link_report.md",
+    "字段覆盖与语义复审_2026-11-24.md",
+    "cases/boundary_review_real_sequences.md",
+    "cases/boundary_review_real_sequences.json",
+    "分段协议_v0.1.md",
+    "configs/segmentation_v0_1.json",
+    "战术表示试运行报告_2026-11-24.md",
+    "outputs/representation_v0_1/representation_summary.json",
+    "audits/representation_post_audit.md",
+    "audits/representation_shot_sensitivity.csv",
+    "src/test_representation_cases.py",
+    "configs/arrival_v0_1.json",
+    "configs/match_split_v1.json",
+    "cases/arrival_review_cases.md",
+    "cases/arrival_review_cases.json",
+    "进入与状态协议_v0.1.md",
+    "../当前进度.md",
+    "建模前防伪结构检查备忘录.md",
+    "audits/arrival_case_regression.json",
+    "audits/arrival_coverage.json",
+    "audits/arrival_shot_context_sensitivity.csv",
+    "outputs/state_v0_1/match_state_audit.json",
+    "outputs/state_v0_1/saved_output_validation.json",
+    "outputs/analysis_join_v0_1/analysis_join_summary.json",
+    "audits/analysis_join_post_audit.json",
+    "configs/sample_policy_v1.json",
+    "configs/feature_dictionary_v1.json",
+    "configs/token_dictionary_v1.json",
+    "configs/development_experiments_v1.json",
+    "样本政策与分析片段冻结_v1.md",
+    "行为特征字典_v1.md",
+    "行为Token与共同交易协议_v1.md",
+    "开发实验协议_v1.md",
+    "audits/preprocessing_post_audit.json",
+    "audits/preprocessing_post_audit.md",
+    "outputs/preprocessing_v1/representation_coverage.csv",
+    "outputs/preprocessing_v1/preprocessing_trace_cases.md",
+    "outputs/preprocessing_v1/preprocessing_freeze_v1.json",
+    "audits/pass_coverage_by_action.json",
+    "outputs/preprocessing_v1/cluster_assignment_summary.json",
+    "outputs/preprocessing_v1/depth_representation_summary.json",
+    "预处理优化说明_v1.1.md"
+  ],
+  "preprocessing_handoff_date": "2026-11-25",
+  "folder_organization_date": "2026-11-25",
+  "representation_version": "1.1.0"
+}

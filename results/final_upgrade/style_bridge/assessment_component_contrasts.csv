@@ -1,0 +1,10 @@
+cohort,window_population,component_a,component_b,metric,a_minus_b,match_bootstrap_low95,match_bootstrap_high95,resamples
+assessment,eligible_regulation_windows,0,1,first_np_shots_per100_eligible,-1.4467880218687874,-7.767324421982949,4.771748611846242,1999
+assessment,eligible_regulation_windows,0,1,first_npxg_per100_eligible,0.2630099791873759,-0.6081044991328961,1.0957046520147948,1999
+assessment,eligible_regulation_windows,0,1,mean_first_npxg_per_np_shot,0.02202477872047695,-0.010218107468944124,0.05333559402252855,1999
+assessment,eligible_regulation_windows,0,2,first_np_shots_per100_eligible,0.10124438553862092,-4.727075942619677,4.8945866670021285,1999
+assessment,eligible_regulation_windows,0,2,first_npxg_per100_eligible,0.5028115320423143,-0.1702173232583951,1.175291890539825,1999
+assessment,eligible_regulation_windows,0,2,mean_first_npxg_per_np_shot,0.02795016361127539,0.004660075927741018,0.05258843565882847,1999
+assessment,eligible_regulation_windows,1,2,first_np_shots_per100_eligible,1.5480324074074083,-5.557062549145459,8.956184693961507,1999
+assessment,eligible_regulation_windows,1,2,first_npxg_per100_eligible,0.23980155285493843,-0.6167863102798495,1.1094020459034302,1999
+assessment,eligible_regulation_windows,1,2,mean_first_npxg_per_np_shot,0.005925384890798441,-0.025277514088038886,0.03838671014716745,1999
