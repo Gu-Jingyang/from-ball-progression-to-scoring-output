@@ -222,6 +222,17 @@ def main():
     run.add_argument("--out", required=True, type=Path)
     run.add_argument("--with-dependencies", action="store_true")
     args = parser.parse_args()
+    if args.command != "plan" and not (PACKAGE / "package_manifest.json").is_file():
+        if args.command == "reproduce" and args.scope == "current33":
+            destination = validate_destination(args.out)
+            print(call(PACKAGE / "code/teacher_replay_kmeans.py", ["--out", destination]), end="")
+            return
+        parser.exit(
+            2,
+            "This is the public source release. Run `python code/teacher_replay.py all` "
+            "from the repository root, or see README.md for the one-match check. "
+            "The original saved-input audit requires the private working archive.\n",
+        )
     if args.command == "plan":
         records = registry()
         for index, name in enumerate(ordered_stages(records, records), 1):

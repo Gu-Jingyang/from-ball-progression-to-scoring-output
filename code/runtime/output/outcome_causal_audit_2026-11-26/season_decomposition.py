@@ -12,6 +12,7 @@ def _portable_runtime_root():
 
 
 _PORTABLE_RUNTIME_ROOT_TEXT = str(_portable_runtime_root())
+import argparse
 from pathlib import Path
 import json
 import gzip
@@ -22,6 +23,11 @@ import math
 BASE = Path(_PORTABLE_RUNTIME_ROOT_TEXT)
 OUTPUT_DIR = BASE / "output/outcome_causal_audit_2026-11-26"
 P = BASE / "Group/IMPECT_Project_实施/outputs"
+parser = argparse.ArgumentParser(description="Rebuild the season opportunity and outcome accounting.")
+parser.add_argument("--arrivals", type=Path, default=P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz")
+parser.add_argument("--out", type=Path, default=OUTPUT_DIR)
+args = parser.parse_args()
+OUTPUT_DIR = args.out
 
 
 def jl(p):
@@ -36,7 +42,7 @@ def save(n, x):
 
 sh = {r["shot_id"]: r for r in jl(P / "analysis_join_v0_1/shot_outcome.jsonl.gz")}
 gm = {r["shot_id"] for r in json.loads((OUTPUT_DIR / "shot_goal_exact_mapping.json").read_text())}
-arr = list(jl(P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz"))
+arr = list(jl(args.arrivals))
 tm = {
     (r["match_id"], r["squad_id"]): r
     for r in json.loads((OUTPUT_DIR / "match_team_outcomes.json").read_text())

@@ -55,9 +55,9 @@ def zone(xy):
     )
 
 
-def table_data():
-    all_entries, kept = process.load_data()
-    source = {r["episode_id"]: r for r in read_csv(process.OUT / "episode_assignments.csv.gz")}
+def table_data(process_dir=process.OUT, *, cohort=None):
+    all_entries, kept = process.load_data() if cohort is None else cohort
+    source = {r["episode_id"]: r for r in read_csv(process_dir / "episode_assignments.csv.gz")}
     assert {r["episode_id"] for r in all_entries} == set(source)
     assert all(source[r["episode_id"]]["status"] == r["status"] for r in all_entries)
     assert {r[0]["episode_id"] for r in kept} == {
@@ -226,8 +226,8 @@ def numpy_predict(x, params, mean_time):
     )
 
 
-def train_models(out):
-    _, _, tr, m, t, xy, z, _ = table_data()
+def train_models(out, *, process_dir=process.OUT, cohort=None):
+    _, _, tr, m, t, xy, z, _ = table_data(process_dir, cohort=cohort)
     inp = features(m[tr, :3], t[tr, :3], xy[tr, :3])
     wait = t[tr, 3] - t[tr, 2]
     y = (m[tr, 3], wait.astype(np.float32), z[tr, 3])
@@ -310,8 +310,8 @@ def row_losses(pred, m, t, z):
     )
 
 
-def compute(out):
-    ids, mids, tr, m, t, xy, z, coverage = table_data()
+def compute(out, *, process_dir=process.OUT, cohort=None, weights_dir=None):
+    ids, mids, tr, m, t, xy, z, coverage = table_data(process_dir, cohort=cohort)
     chk = ~tr
     target_m = m[chk, 3]
     target_t = t[chk, 3] - t[chk, 2]
@@ -328,9 +328,9 @@ def compute(out):
     forecasts = {
         "empirical": (fixed_category(m[tr, 3], 4), np.full(n, mean_t), fixed_category(z[tr, 3], 20))
     }
-    frozen = json.loads((process.OUT / "parameters.json").read_text())
+    frozen = json.loads((process_dir / "parameters.json").read_text())
     quadrature = {}
-    historical = {r["episode_id"]: r for r in read_csv(process.OUT / "assessment_scores.csv.gz")}
+    historical = {r["episode_id"]: r for r in read_csv(process_dir / "assessment_scores.csv.gz")}
     assert set(ids[chk]) == set(historical)
     for name in ("single_process", "ordered_mixture"):
         args = (frozen[name], m[chk, :3], t[chk, :3], xy[chk, :3])
@@ -351,7 +351,7 @@ def compute(out):
         )
         target_log = np.array([float(historical[e][name + "_mark4"]) for e in ids[chk]])
         np.testing.assert_allclose(np.log(high[0][np.arange(n), target_m]), target_log, atol=1e-10)
-    with np.load(out / "fitted_parameters.npz", allow_pickle=False) as archive:
+    with np.load((weights_dir or out) / "fitted_parameters.npz", allow_pickle=False) as archive:
         for seed in SEEDS:
             tag = f"{seed}__"
             params = {k[len(tag) :]: archive[k] for k in archive.files if k.startswith(tag)}
@@ -411,20 +411,20 @@ def compute(out):
         "source_sha256": {
             f.name: sha(f)
             for f in (
-                process.OUT / "parameters.json",
-                process.OUT / "episode_assignments.csv.gz",
-                process.OUT / "assessment_scores.csv.gz",
+                process_dir / "parameters.json",
+                process_dir / "episode_assignments.csv.gz",
+                process_dir / "assessment_scores.csv.gz",
             )
         },
     }
     return saved, metrics, contrasts, summary
 
 
-def raw_witnesses(saved):
+def raw_witnesses(saved, process_dir=process.OUT):
     """Check the full observed prefixes and future targets against provider event IDs."""
     assignments = [
         r
-        for r in read_csv(process.OUT / "episode_assignments.csv.gz")
+        for r in read_csv(process_dir / "episode_assignments.csv.gz")
         if r["split"] == "assessment" and r["status"] == "included"
     ]
     groups = defaultdict(list)
@@ -432,7 +432,7 @@ def raw_witnesses(saved):
         groups[int(r["match_id"])].append(r)
     selected = {
         r["episode_id"]: r["component"]
-        for r in json.loads((process.OUT / "examples.json").read_text())
+        for r in json.loads((process_dir / "examples.json").read_text())
     }
     forecasts = {(r["episode_id"], r["model"]): r for r in saved}
     data = process.RUN / "Group/IMPECT/IMPECT_DM_Candidate_2026-11-24/raw/data/events"
@@ -601,14 +601,16 @@ def check_table(path, expected):
     }
 
 
-def run(out, train=False, audit=False):
+def run(out, train=False, audit=False, *, process_dir=process.OUT, cohort=None, weights_dir=None):
     if out.resolve() != OUT.resolve() and not audit:
         out.mkdir(parents=True, exist_ok=True)
         (out / "protocol.json").write_bytes((OUT / "protocol.json").read_bytes())
     if train:
-        train_models(out)
-    saved, metrics, contrasts, summary = compute(out)
-    cases, checked = raw_witnesses(saved)
+        train_models(out, process_dir=process_dir, cohort=cohort)
+    saved, metrics, contrasts, summary = compute(
+        out, process_dir=process_dir, cohort=cohort, weights_dir=weights_dir
+    )
+    cases, checked = raw_witnesses(saved, process_dir)
     summary["raw_assessment_actions_checked"] = checked
     tables = {
         "assessment_predictions.csv.gz": saved,

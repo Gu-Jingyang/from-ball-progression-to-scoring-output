@@ -99,18 +99,19 @@ def mark(row):
     raise ValueError("unclassified marking: " + row["raw_action"])
 
 
-def load_data():
-    development = json.loads(SPLIT.read_bytes())["development"]["match_ids"]
+def load_data(sources=SOURCE):
+    split_file, cutoff_file, action_file, entry_file = sources
+    development = json.loads(split_file.read_bytes())["development"]["match_ids"]
     assert len(set(development)) == 216
     period = {m: "fit" if j < 162 else "assessment" for j, m in enumerate(development)}
     # Only receive the frozen cut-off: geometry labels, goals and shot values do not enter fitting or assessment.
     cutoffs = {
         r["episode_id"]: r["first_shot_index"]
-        for r in read_rows(SOURCE[1])
+        for r in read_rows(cutoff_file)
         if r["match_id"] in period
     }
     observed = defaultdict(list)
-    for row in read_rows(SOURCE[2]):
+    for row in read_rows(action_file):
         key = row["episode_id"]
         if row["header_variant"] != "primary" or key not in cutoffs:
             continue
@@ -133,7 +134,7 @@ def load_data():
             )
         )
     ledger, inputs = [], []
-    for ep in read_rows(SOURCE[3]):
+    for ep in read_rows(entry_file):
         eid = ep["episode_id"]
         if eid not in cutoffs:
             continue
@@ -462,12 +463,12 @@ def json_params(fits):
     return {m: {k: v.tolist() for k, v in d.items()} for m, d in fits.items()}
 
 
-def run(out):
+def run(out, *, sources=SOURCE, cohort=None):
     out.mkdir(exist_ok=True, parents=True)
     # The frozen scope accompanies a fresh-directory replication too.
     if (out / "protocol.json").resolve() != (OUT / "protocol.json").resolve():
         (out / "protocol.json").write_bytes((OUT / "protocol.json").read_bytes())
-    ledger, entries = load_data()
+    ledger, entries = load_data(sources) if cohort is None else cohort
     split = {
         s: Transitions([e for e in entries if e[0]["split"] == s]) for s in ["fit", "assessment"]
     }
@@ -600,7 +601,10 @@ def run(out):
         "paired": differences,
         "assessment_profiles": [r for r in profiles if r["split"] == "assessment"],
         "source_sha256": {
-            str(f.relative_to(GROUP)): hashlib.sha256(f.read_bytes()).hexdigest() for f in SOURCE
+            str(f.relative_to(GROUP) if f.is_relative_to(GROUP) else f.name): hashlib.sha256(
+                f.read_bytes()
+            ).hexdigest()
+            for f in sources
         },
     }
     dump_json(out / "fit_summary.json", summ)

@@ -199,20 +199,20 @@ def tests():
     return {"checks": checks + 4, "errors": 0, "status": "passed"}
 
 
-def main():
+def main(input_dir: Path = INPUT, output_dir: Path = OUT):
     started = time.time()
     config = load(BASE / "configs/paired_mining_comparison_v1.json")
-    ids = load(INPUT / "input_unit_manifest.json")["ordered_transaction_ids"]
-    contexts = read_rows(INPUT / "common_context.jsonl.gz")
-    slots = read_rows(INPUT / "common_action_slots.jsonl.gz")
-    vocabulary = load(INPUT / "vocabulary_snapshot.json")
+    ids = load(input_dir / "input_unit_manifest.json")["ordered_transaction_ids"]
+    contexts = read_rows(input_dir / "common_context.jsonl.gz")
+    slots = read_rows(input_dir / "common_action_slots.jsonl.gz")
+    vocabulary = load(input_dir / "vocabulary_snapshot.json")
     assert ids == [r["transaction_id"] for r in contexts] == [r["transaction_id"] for r in slots]
     denominators = dict(Counter(str(c["time_block"]) for c in contexts))
     parent_denominator = len({c["parent_id"] for c in contexts})
     test_result = tests()
     cells = []
     for representation, vocab_key in [("fine6", "fine"), ("coarse4", "coarse")]:
-        data = read_rows(INPUT / representation / "prefixspan_sequences.jsonl.gz")
+        data = read_rows(input_dir / representation / "prefixspan_sequences.jsonl.gz")
         assert [r["transaction_id"] for r in data] == ids
         sequences = [r["sequence"] for r in data]
         words = {r["token_id"]: r["token"] for r in vocabulary[vocab_key]}
@@ -224,7 +224,7 @@ def main():
                 (Decimal(str(support)) * len(ids)).to_integral_value(rounding=ROUND_CEILING)
             )
             tag = {0.005: "s005", 0.01: "s010", 0.02: "s020"}[support]
-            target = OUT / representation / tag
+            target = output_dir / representation / tag
             patterns, singles, state = enumerate_prefixes(
                 sequences,
                 minimum,
@@ -373,7 +373,7 @@ def main():
                 flush=True,
             )
     save(
-        OUT / "prefixspan_run_summary.json",
+        output_dir / "prefixspan_run_summary.json",
         {
             "status": "complete"
             if all(c["result_complete"] for c in cells)
@@ -385,7 +385,7 @@ def main():
             "validation_read": False,
             "segmentation_changed": False,
             "input_freeze_sha256": hashlib.sha256(
-                (INPUT / "paired_input_freeze_v1.json").read_bytes()
+                (input_dir / "paired_input_freeze_v1.json").read_bytes()
             ).hexdigest(),
         },
     )

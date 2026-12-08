@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from collections import Counter, defaultdict
+import argparse
 import csv
 import gzip
 import hashlib
@@ -13,6 +14,15 @@ ROOT = OUT.parents[2]
 P = ROOT / "Group/IMPECT_Project_实施/outputs"
 UPGRADE = OUT.parent
 OUTCOME = ROOT / "output/outcome_causal_audit_2026-11-26"
+parser = argparse.ArgumentParser(description="Recalculate the same-context club benchmarks.")
+parser.add_argument("--out", type=Path, default=OUT)
+parser.add_argument("--assignments", type=Path, default=UPGRADE / "style_preshot_v2/episode_assignments.jsonl.gz")
+parser.add_argument("--style-outcomes", type=Path, default=OUTCOME / "style_preshot_v2_outcomes/style_outcome_episode_ledger.jsonl.gz")
+parser.add_argument("--season-outcomes", type=Path, default=OUTCOME)
+args = parser.parse_args()
+OUT = args.out
+OUT.mkdir(parents=True, exist_ok=True)
+OUTCOME = args.season_outcomes
 
 
 def read(path):
@@ -44,7 +54,7 @@ def band(pressure):
 
 
 assigned = {
-    r["episode_id"]: r for r in read(UPGRADE / "style_preshot_v2/episode_assignments.jsonl.gz")
+    r["episode_id"]: r for r in read(args.assignments)
 }
 episodes = {
     r["episode_id"]: r
@@ -154,7 +164,7 @@ save("protocol_before_outcome_join.json", protocol)
 
 outcome = {
     r["episode_id"]: r
-    for r in read(OUTCOME / "style_preshot_v2_outcomes/style_outcome_episode_ledger.jsonl.gz")
+    for r in read(args.style_outcomes)
 }
 team_rows = json.loads((OUTCOME / "team_season_decomposition_nonpenalty_arrival.json").read_text())
 team_ids = sorted(r["squad_id"] for r in team_rows)
@@ -448,11 +458,12 @@ audit = {
         Counter(r["support_status"] for r in summary if r["branch"] == "primary")
     ),
     "sources": {
-        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+        (p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.name):
+        hashlib.sha256(p.read_bytes()).hexdigest()
         for p in [
-            UPGRADE / "style_preshot_v2/episode_assignments.jsonl.gz",
+            args.assignments,
             P / "preprocessing_v1/episode_first_ft.jsonl.gz",
-            OUTCOME / "style_preshot_v2_outcomes/style_outcome_episode_ledger.jsonl.gz",
+            args.style_outcomes,
         ]
     },
 }

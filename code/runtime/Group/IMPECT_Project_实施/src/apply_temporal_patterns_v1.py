@@ -69,7 +69,7 @@ def write_rows(path, rows):
 
 def binding(path):
     return {
-        "path_from_group": str(path.relative_to(GROUP)),
+        "path_from_group": str(path.relative_to(GROUP) if path.is_relative_to(GROUP) else path),
         "sha256": digest(path),
         "bytes": path.stat().st_size,
     }
@@ -383,6 +383,9 @@ def apply_cohort(name, mids, episodes, transactions, patterns, development_sets=
         main_eps = {key: ep for key, ep in eps.items() if ep["main_observation_eligible"]}
         assert len({ep["parent_id"] for ep in main_eps.values()}) == len(main_eps)
         common = {i for i, t in enumerate(txs) if t["common_eligible"]}
+        # Denominators depend on the match and boundary definition, never on the pattern.
+        common_by_match = Counter(txs[i]["match_id"] for i in common)
+        arrivals_by_match = Counter(ep["match_id"] for ep in main_eps.values())
         matches = {}
         by_pattern_occ = {}
         for p in patterns:
@@ -493,32 +496,35 @@ def apply_cohort(name, mids, episodes, transactions, patterns, development_sets=
                         ],
                     }
                 )
-            for mid in mids:
-                denominator = sum(t["match_id"] == mid and t["common_eligible"] for t in txs)
-                arrivals = sum(
-                    ep["match_id"] == mid and ep["main_observation_eligible"] for ep in eps.values()
-                )
-                row = {
-                    "cohort": name,
-                    "header_variant": header,
-                    "pattern_id": pid,
-                    "match_id": mid,
-                    "common_chain_denominator": denominator,
-                    "main_arrival_denominator": arrivals,
-                    "constraints": {
-                        key: {
-                            "chain_count": sum(txs[i]["match_id"] == mid for i in value),
-                            "parent_count": len(
-                                {txs[i]["parent_id"] for i in value if txs[i]["match_id"] == mid}
-                            ),
-                            "episode_count": len(
-                                {txs[i]["episode_id"] for i in value if txs[i]["match_id"] == mid}
-                            ),
-                        }
-                        for key, value in matched.items()
-                    },
+            support_by_constraint = {}
+            for key, value in matched.items():
+                matched_by_match = defaultdict(list)
+                for i in value:
+                    matched_by_match[txs[i]["match_id"]].append(txs[i])
+                support_by_constraint[key] = {
+                    mid: {
+                        "chain_count": len(found),
+                        "parent_count": len({tx["parent_id"] for tx in found}),
+                        "episode_count": len({tx["episode_id"] for tx in found}),
+                    }
+                    for mid, found in matched_by_match.items()
                 }
-                per_match_rows.append(row)
+            zero = {"chain_count": 0, "parent_count": 0, "episode_count": 0}
+            for mid in mids:
+                per_match_rows.append(
+                    {
+                        "cohort": name,
+                        "header_variant": header,
+                        "pattern_id": pid,
+                        "match_id": mid,
+                        "common_chain_denominator": common_by_match[mid],
+                        "main_arrival_denominator": arrivals_by_match[mid],
+                        "constraints": {
+                            key: support.get(mid, zero)
+                            for key, support in support_by_constraint.items()
+                        },
+                    }
+                )
         if name == "validation":
             for p in patterns:
                 if p["method"] != "prefixspan" or p["representation"] != "coarse4":
@@ -812,13 +818,49 @@ def main():
         PRE / f"{name}.jsonl.gz"
         for name in ("episode_first_ft", "token_transactions", "token_ledger")
     ]
-    hashes_before = [binding(path) for path in sources]
-    save(OUT / "source_hashes_before.json", hashes_before)
-    matcher_audit = matcher_checks()
     development_sets = {
         r["pattern_id"]: set(r["matched_transaction_ids"])
         for r in lines(FROZEN / "evidence/display_matched_chain_sets.jsonl.gz")
     }
+    dev_refinements = defaultdict(dict)
+    for row in lines(FROZEN / "evidence/exhaustive_display_coarse_fine_refinements.jsonl.gz"):
+        dev_refinements[row["coarse_pattern_id"]][tuple(row["fine_items"])] = row
+    return apply_frozen(
+        OUT,
+        dev_ids=dev_ids,
+        val_ids=val_ids,
+        patterns=patterns,
+        views=views,
+        fine_words=fine_words,
+        mapping=mapping,
+        sources=sources,
+        context_path=BASE / "outputs/paired_mining_inputs_v1/common_context.jsonl.gz",
+        development_sets=development_sets,
+        dev_refinements=dev_refinements,
+        historic_exposure_limit=protocol["validation_population"]["prior_exposure_disclosure"],
+    )
+
+
+def apply_frozen(
+    output_dir,
+    *,
+    dev_ids,
+    val_ids,
+    patterns,
+    views,
+    fine_words,
+    mapping,
+    sources,
+    context_path,
+    development_sets,
+    dev_refinements,
+    historic_exposure_limit,
+):
+    """Run the same temporal calculations with audited or regenerated prerequisites."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    hashes_before = [binding(path) for path in sources]
+    save(output_dir / "source_hashes_before.json", hashes_before)
+    matcher_audit = matcher_checks()
     print(
         "Loading and reproducing development primary; applying fixed units to header sensitivity.",
         flush=True,
@@ -859,9 +901,6 @@ def main():
             },
         }
         comparisons.append(row)
-    dev_refinements = defaultdict(dict)
-    for r in lines(FROZEN / "evidence/exhaustive_display_coarse_fine_refinements.jsonl.gz"):
-        dev_refinements[r["coarse_pattern_id"]][tuple(r["fine_items"])] = r
     families, branches = [], []
     for f in validation["families"]:
         pid, header = f["coarse_pattern_id"], f["header_variant"]
@@ -967,26 +1006,26 @@ def main():
                     "coarse_recovery_of_fine_OOV_forbidden": True,
                 }
             )
-    write_rows(OUT / "all48_support_comparisons.jsonl.gz", comparisons)
-    write_rows(OUT / "all_constraint_occurrences.jsonl.gz", validation["occurrences"])
-    write_rows(OUT / "primary_parent_pattern_anchors.jsonl.gz", validation["anchors"])
-    write_rows(OUT / "development_primary_parent_pattern_anchors.jsonl.gz", development["anchors"])
-    write_rows(OUT / "all48_matched_chain_sets.jsonl.gz", validation["sets"])
-    write_rows(OUT / "excluded_known_run_positive_lower_bounds.jsonl.gz", validation["lower"])
+    write_rows(output_dir / "all48_support_comparisons.jsonl.gz", comparisons)
+    write_rows(output_dir / "all_constraint_occurrences.jsonl.gz", validation["occurrences"])
+    write_rows(output_dir / "primary_parent_pattern_anchors.jsonl.gz", validation["anchors"])
+    write_rows(output_dir / "development_primary_parent_pattern_anchors.jsonl.gz", development["anchors"])
+    write_rows(output_dir / "all48_matched_chain_sets.jsonl.gz", validation["sets"])
+    write_rows(output_dir / "excluded_known_run_positive_lower_bounds.jsonl.gz", validation["lower"])
     write_rows(
-        OUT / "all48_per_match_support.jsonl.gz", development["per_match"] + validation["per_match"]
+        output_dir / "all48_per_match_support.jsonl.gz", development["per_match"] + validation["per_match"]
     )
     write_rows(
-        OUT / "cohort_per_match_coverage.jsonl.gz", development["coverage"] + validation["coverage"]
+        output_dir / "cohort_per_match_coverage.jsonl.gz", development["coverage"] + validation["coverage"]
     )
-    write_rows(OUT / "main_episode_observability.jsonl.gz", obs)
-    write_rows(OUT / "development_main_episode_observability.jsonl.gz", development_observability)
-    write_rows(OUT / "all_local_observability_ledger.jsonl.gz", coverage_ledger)
-    write_rows(OUT / "OOV_and_unknown_barrier_slots.jsonl.gz", oov_rows)
-    write_rows(OUT / "exhaustive_coarse_fine_refinements.jsonl.gz", branches)
-    write_rows(OUT / "matched_chain_pattern_overlap.jsonl.gz", validation["overlap"])
+    write_rows(output_dir / "main_episode_observability.jsonl.gz", obs)
+    write_rows(output_dir / "development_main_episode_observability.jsonl.gz", development_observability)
+    write_rows(output_dir / "all_local_observability_ledger.jsonl.gz", coverage_ledger)
+    write_rows(output_dir / "OOV_and_unknown_barrier_slots.jsonl.gz", oov_rows)
+    write_rows(output_dir / "exhaustive_coarse_fine_refinements.jsonl.gz", branches)
+    write_rows(output_dir / "matched_chain_pattern_overlap.jsonl.gz", validation["overlap"])
     save(
-        OUT / "coarse_fine_consistency.json",
+        output_dir / "coarse_fine_consistency.json",
         {
             "families": families,
             "all_direct_equals_full_refinement_union": True,
@@ -994,15 +1033,15 @@ def main():
         },
     )
     save(
-        OUT / "coarse_repetition_sources.json",
+        output_dir / "coarse_repetition_sources.json",
         {"families": validation["repeats"], "no_token_compression": True},
     )
     save(
-        OUT / "OOV_summary.json",
+        output_dir / "OOV_summary.json",
         {"rows": oov_summary, "dictionary_size_unchanged": 841, "mapping_size_unchanged": 841},
     )
     save(
-        OUT / "all72_original_views.json",
+        output_dir / "all72_original_views.json",
         {
             "entries": [
                 {
@@ -1023,11 +1062,11 @@ def main():
             "unique_units": 48,
         },
     )
-    save(OUT / "bootstrap_audit.json", bootstrap_audit)
+    save(output_dir / "bootstrap_audit.json", bootstrap_audit)
     # Reuse the original four development time blocks and report denominators.
-    dev_context = list(lines(BASE / "outputs/paired_mining_inputs_v1/common_context.jsonl.gz"))
+    dev_context = list(lines(context_path))
     save(
-        OUT / "development_four_block_evidence.json",
+        output_dir / "development_four_block_evidence.json",
         {
             "block_denominators": dict(
                 sorted(Counter(r["time_block"] for r in dev_context).items())
@@ -1047,7 +1086,7 @@ def main():
     )
     hashes_after = [binding(path) for path in sources]
     assert hashes_before == hashes_after
-    save(OUT / "source_hashes_after.json", hashes_after)
+    save(output_dir / "source_hashes_after.json", hashes_after)
     primary = [r for r in comparisons if r["header_variant"] == "primary"]
     ordered = [r for r in primary if r["method"] == "prefixspan"]
     summary = {
@@ -1085,10 +1124,10 @@ def main():
         "excluded_lower_bound_occurrence_rows": len(validation["lower"]),
         "matcher_checks": matcher_audit,
         "source_hashes_unchanged": True,
-        "historic_exposure_limit": protocol["validation_population"]["prior_exposure_disclosure"],
+        "historic_exposure_limit": historic_exposure_limit,
         "interpretation": "Repeated coverage only; no tactical effectiveness, causal benefit, supply-type superiority or decision-quality claim.",
     }
-    save(OUT / "temporal_pattern_summary.json", summary)
+    save(output_dir / "temporal_pattern_summary.json", summary)
     report = [
         "# 90场冻结模式时间复核",
         "",
@@ -1150,19 +1189,20 @@ def main():
         "- `source_hashes_before.json`与`source_hashes_after.json`：全部输入字节未改。",
         "",
     ]
-    (OUT / "90场冻结模式复核简报_v1.md").write_text("\n".join(report), encoding="utf-8")
+    (output_dir / "90场冻结模式复核简报_v1.md").write_text("\n".join(report), encoding="utf-8")
     save(
-        OUT / "pattern_artifact_manifest.json",
+        output_dir / "pattern_artifact_manifest.json",
         {
             "schema_version": "temporal_pattern_artifacts_v1",
             "artifacts": [
                 binding(p)
-                for p in sorted(OUT.rglob("*"))
+                for p in sorted(output_dir.rglob("*"))
                 if p.is_file() and p.name != "pattern_artifact_manifest.json"
             ],
         },
     )
     print(json.dumps(summary, ensure_ascii=False), flush=True)
+    return summary
 
 
 if __name__ == "__main__":

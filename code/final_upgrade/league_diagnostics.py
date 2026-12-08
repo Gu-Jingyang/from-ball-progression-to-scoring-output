@@ -121,11 +121,12 @@ def metric_arrays(target, other):
     )
 
 
-def joint_bands(context, support, primary):
+def joint_bands(context, support, primary, *, bench=BENCH):
     """Recompute saved contrasts per draw, with one multiplicity correction over all 162."""
-    weights = np.load(BENCH / "bootstrap_match_counts.npz")
-    match_index = {int(k): i for i, k in enumerate(weights["match_ids"])}
-    boot = weights["counts"]
+    with np.load(bench / "bootstrap_match_counts.npz") as weights:
+        match_ids = weights["match_ids"]
+        boot = weights["counts"]
+    match_index = {int(k): i for i, k in enumerate(match_ids)}
     teams = sorted(NAMES)
     team_index = {k: i for i, k in enumerate(teams)}
     keys = []
@@ -1158,6 +1159,44 @@ def geometry_figure(own, other, summary):
     save_figure(fig, "upgrade_league_darmstadt")
 
 
+def context_contrasts(primary, sensitivity, bands, *, focus=None):
+    """Assemble the numeric contrasts; a route-dependent card focus is optional."""
+    compare = []
+    for (team, s), r in sorted(primary.items(), key=lambda kv: (NAMES[kv[0][0]][0], kv[0][1])):
+        display = {"card_focus_outcome_blind": s == focus[team]["style"]} if focus is not None else {}
+        item = {
+            "squad_id": team,
+            "club": NAMES[team][0],
+            "style": s,
+            **display,
+            "all_assigned_style": r["all_style_arrivals"],
+            "supported_style": int(r["matched_arrivals"]),
+            "support_fraction": r["supported_fraction"],
+            "observed_first_shots": int(r["observed_first_shots"]),
+            "observed_first_shots_per100": 100 * r["observed_first_shot_rate"],
+            "reference_first_shots_per100": 100 * r["benchmark_first_shot_rate"],
+            "observed_npxg_per_shot": r["observed_mean_npxg_per_shot"],
+            "reference_npxg_per_shot": r["benchmark_mean_npxg_per_shot"],
+            "observed_npxg_per100": r["observed_first_npxg_per100"],
+            "reference_npxg_per100": r["benchmark_first_npxg_per100"],
+            "frequency_component_per100": r["shot_frequency_component_per100"],
+            "quality_component_per100": r["shot_quality_component_per100"],
+        }
+        for met in METRICS:
+            item[met] = r[met]
+            item[met + "_pointwise_lo"] = r[met + "_ci_low"]
+            item[met + "_pointwise_hi"] = r[met + "_ci_high"]
+            item[met + "_simultaneous_lo"], item[met + "_simultaneous_hi"] = bands[team, s][met]
+            vals = [r[met]]
+            for b in ["without_pressure", "strict_reference50"]:
+                val = sensitivity[team, s, b][met]
+                item[met + "_" + b] = val
+                vals.append(val)
+            item[met + "_same_sign_all_branches"] = bool(np.sign(min(vals)) == np.sign(max(vals)))
+        compare.append(item)
+    return compare
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
@@ -1214,38 +1253,7 @@ def main():
         assert abs(orig["first_shot_npxg"] - r["npxg"]) < 1e-10
     pairs = {t: choose_pair(t, focus[t], context, support, metadata, present) for t in NAMES}
     case = get_cases(pairs, context, metadata, focus, present, fully_known)
-    compare = []
-    for (team, s), r in sorted(primary.items(), key=lambda kv: (NAMES[kv[0][0]][0], kv[0][1])):
-        item = {
-            "squad_id": team,
-            "club": NAMES[team][0],
-            "style": s,
-            "card_focus_outcome_blind": s == focus[team]["style"],
-            "all_assigned_style": r["all_style_arrivals"],
-            "supported_style": int(r["matched_arrivals"]),
-            "support_fraction": r["supported_fraction"],
-            "observed_first_shots": int(r["observed_first_shots"]),
-            "observed_first_shots_per100": 100 * r["observed_first_shot_rate"],
-            "reference_first_shots_per100": 100 * r["benchmark_first_shot_rate"],
-            "observed_npxg_per_shot": r["observed_mean_npxg_per_shot"],
-            "reference_npxg_per_shot": r["benchmark_mean_npxg_per_shot"],
-            "observed_npxg_per100": r["observed_first_npxg_per100"],
-            "reference_npxg_per100": r["benchmark_first_npxg_per100"],
-            "frequency_component_per100": r["shot_frequency_component_per100"],
-            "quality_component_per100": r["shot_quality_component_per100"],
-        }
-        for met in METRICS:
-            item[met] = r[met]
-            item[met + "_pointwise_lo"] = r[met + "_ci_low"]
-            item[met + "_pointwise_hi"] = r[met + "_ci_high"]
-            item[met + "_simultaneous_lo"], item[met + "_simultaneous_hi"] = bands[team, s][met]
-            vals = [r[met]]
-            for b in ["without_pressure", "strict_reference50"]:
-                val = sensitivity[team, s, b][met]
-                item[met + "_" + b] = val
-                vals.append(val)
-            item[met + "_same_sign_all_branches"] = bool(np.sign(min(vals)) == np.sign(max(vals)))
-        compare.append(item)
+    compare = context_contrasts(primary, sensitivity, bands, focus=focus)
     save_csv("all54_context_contrasts.csv", compare)
     coverage_total = sum(int(r["all_arrivals"]) for r in coverage.values())
     assert coverage_total == 23102

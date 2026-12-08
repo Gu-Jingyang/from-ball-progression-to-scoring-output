@@ -1,49 +1,78 @@
 # From Ball Progression to Scoring Output
 
-This is the public source companion to the Data Mining course report. It identifies how teams continue attacks after entering the final third, then connects those processes to observed first shots, shot quality and team-season results. The report is submitted separately through the course portal.
+The public source for the Data Mining course project on Bundesliga chance creation. You can reproduce the main experiments in a new checkout from official IMPECT files. The report is in the course submission ZIP; the repository contains the source, experiment settings, model weights, and aggregate reference tables.
 
-This snapshot contains all 149 original Python source files, their method configurations and dependency locks, the frozen pattern registry and selected fitted parameters. The included `results/final_upgrade/` CSV files are aggregate results from the original study, not outputs freshly reproduced by this public package. `code/raw_data_smoke.py` was added to test the production preprocessing against an official source file.
+## Run it
 
-## Data access and attribution
+1. Open or download this public repository and extract it. No GitHub account or IMPECT API key is required. If using Git:
 
-**Data source: IMPECT.** The study uses Bundesliga 2023/24, iteration 743, 306 matches, including the provider's shot xG. Use the [official repository at commit `d412b35943340d50867a48deddf64fb7b65c6191`](https://github.com/ImpectAPI/open-data/tree/d412b35943340d50867a48deddf64fb7b65c6191) and read its [terms of use](https://github.com/ImpectAPI/open-data/blob/d412b35943340d50867a48deddf64fb7b65c6191/LICENSE.pdf). This source companion does not redistribute the provider's files or row-level derivatives. The optional score cross-check source and its recorded hash are identified in [`football_data_source.json`](code/runtime/Group/IMPECT_Project_实施/outputs/state_v0_1/external/football_data_source.json); it is not a model feature source.
+   ```sh
+   git clone https://github.com/Gu-Jingyang/from-ball-progression-to-scoring-output.git
+   cd from-ball-progression-to-scoring-output
+   ```
 
-## Quick check
+2. Use **Python 3.12**. The one-match check needs no extra Python packages and fetches about 5.4 MB from IMPECT:
 
-From the repository root, use Python 3.12. The quick check uses only the Python standard library, and downloads one official match file (5.4 MB) unless a local copy is provided.
+   ```sh
+   python3.12 code/teacher_replay.py smoke
+   ```
 
-```sh
-python3.12 -B code/raw_data_smoke.py
-python3.12 -B code/run_project.py plan
-```
+   It should print `PASS`: 2,978 events, 290 local chains, 134 final-third anchors, and all 30 shots conserved. On Windows, use `py -3.12` in place of `python3.12`.
 
-The first command verifies the pinned file and runs the original segmentation and arrival code. It checks 2,978 events, 275 parent attacks, 290 local chains, 134 final-third anchors, 35 box anchors and conservation of all 30 shots. These anchor counts precede the later analytic eligibility rules. The second command lists all 24 registered analysis stages and their dependencies; it does not execute them.
+3. For the full main replay, allow **at least 5 GB of free disk space** and an internet connection for the initial dependency and data downloads. From the repository root, run on macOS/Linux:
 
-## Download the full dataset and build the first preprocessing stages
+   ```sh
+   python3.12 -m venv .venv
+   .venv/bin/python -m pip install -r code/requirements.txt
+   .venv/bin/python code/teacher_replay.py all
+   ```
 
-Run these commands in a local copy. The downloader obtains and validates the original provider bytes and writes them to the relative `raw/` directory expected by the analysis. It can resume after interruptions. Allow at least 4 GB for the data and initial outputs, and more for downstream experiments.
+   On Windows (PowerShell):
 
-```sh
-cd code/runtime/Group/IMPECT/IMPECT_DM_Candidate_2026-11-24
-python3.12 -B scripts/download_data.py
-python3.12 -B scripts/verify_files.py
-cd ../..
-python3.12 -B "IMPECT_Project_实施/src/build_representation.py"
-python3.12 -B "IMPECT_Project_实施/src/build_arrival_anchors.py"
-```
+   ```powershell
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r code/requirements.txt
+   .\.venv\Scripts\python.exe code/teacher_replay.py all
+   ```
 
-The input set comprises 1,235 provider files, including 1,230 JSON files and five documentation or image files. The first preprocessing stage should report 939,200 events, 96,460 primary parent attacks, 104,805 primary local chains and 8,069 shots; the arrival stage should report 51,187 primary region anchors before analytic selection. These are pipeline counts, distinct from the final report's front-entry and first-shot denominators.
+   The data download includes 1,235 files totaling 3.22 GB. If interrupted, rerun the same command; downloaded files are reused once their checksums pass. Allow several minutes for computation after the data are ready. The duration of the download depends on the connection.
 
-## Implementation and results guide
+### Run in stages
 
-| Part of the study | Implementation |
+In an active Python 3.12 virtual environment, use any of these commands from the repository root. You can also replace `python` with the virtual environment's executable shown above.
+
+| Command | What it does |
 |---|---|
-| Event order, pass links, segmentation, arrival and analytic sample construction | `code/runtime/Group/IMPECT_Project_实施/src/` (`foundation_audit.py`, `pass_link_audit.py`, `build_representation.py`, `build_arrival_anchors.py`, `build_analysis_joins.py`, `build_analytic_samples.py`) |
-| Six-group, 33-feature pre-shot K-means | `code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py` |
-| Apriori, PrefixSpan and the order-shuffle check | `run_apriori_development.py`, `run_prefixspan_development.py`, `evaluate_sequence_order.py` in the preprocessing source directory above |
-| Next-action baselines, process mixture, Transformer and LEM₃ | `code/final_upgrade/sequence_process.py`, `neural_event_comparator.py`, `lem3_comparator.py` |
-| Football outcome analysis | `code/final_upgrade/league_diagnostics.py`, `window_sequence_bridge.py` and `code/runtime/output/outcome_causal_audit_2026-11-26/season_decomposition.py` |
+| `python code/teacher_replay.py fetch` | Downloads and verifies all 306 matches at the pinned provider revision. |
+| `python code/teacher_replay.py preprocess` | Verifies local raw files and rebuilds segmentation, arrival, state, outcome joins, eligible episodes, features, and tokens. It checks 939,200 events and 23,102 primary analytic entries. |
+| `python code/teacher_replay.py kmeans` | Refits the 33-feature K=3 model on the first 216 matches and applies it to the later 90. It checks the transform and assignments against the published centroids. |
+| `python code/teacher_replay.py mining` | Runs Apriori and PrefixSpan on the same 16,759 development chains, checks the 24 ordered patterns against 199 within-chain shuffles, and applies all 48 frozen patterns to 90 later matches. |
+| `python code/teacher_replay.py advanced` | Refits the process models and baselines; scores the released Transformer and LEM₃ weights on the reconstructed fourth-action assessment. No PyTorch is required for this replay. |
+| `python code/teacher_replay.py outcomes` | Uses the replayed K=3 labels to rebuild the first-shot coverage audit, club-style performance comparisons, and 18-club season accounting. |
+| `python code/teacher_replay.py models` | Runs the four experiment stages above in order after preprocessing. |
 
-For the main evaluation tables, see the files `lem3_comparator/model_metrics.csv`, `sequence_process/paired_differences.csv`, `league/all54_context_contrasts.csv` and `media/all18_season_waterfall.csv` under `results/final_upgrade/`. The bibliography and implementation mapping are under `references/`.
+`fetch` and `all` support `--workers 4` if you need to lower download concurrency. If dependencies and the data are already present, `preprocess` and `models` can run offline. To use a separate cache of the exact provider bytes, pass `--cache /path/to/raw` to `fetch` or `all`; the directory must contain `data/`, and the files are still verified.
 
-For model work, install `code/requirements.txt` in an isolated Python 3.12 environment; optional neural training uses `code/final_upgrade/modern_requirements.txt`. The original `run_project.py verify`, `reproduce` and several `run` stages require locally generated event-level ledgers and other saved inputs omitted from this public snapshot. Downloading the raw source alone does not populate those files. The quick check and first preprocessing stages cover the validated raw-only path; this snapshot is not a one-command reproduction of every report table. The stage registry and frozen protocols are preserved for inspection. Keep regenerated provider data and granular ledgers in a separate local work copy.
+## Find the outputs
+
+Generated experiment outputs go to `local_work/teacher-replay/`. The raw files are stored under `code/runtime/Group/IMPECT/IMPECT_DM_Candidate_2026-11-24/raw/`; reconstructed preprocessing tables go under `code/runtime/Group/IMPECT_Project_实施/outputs/`. These local data and outputs are excluded from Git. The checked-in aggregate tables under `results/final_upgrade/` remain available for comparison.
+
+| Output under `local_work/teacher-replay/` | What to look for |
+|---|---|
+| `preprocessing.json` | Counts and status from the seven preprocessing stages. |
+| `kmeans/acceptance.json` | 9,833 development and 4,279 later entries assigned; season totals C0: 4,412, C1: 6,011, C2: 3,689. Entries without a cluster label remain in the assignment ledger. |
+| `mining/mining_replay_receipt.json` | Rebuilt paired inputs, order-shuffle test, and frozen-pattern support and coverage on the later matches. |
+| `advanced/acceptance.json` | 4,008 fit and 1,312 evaluation episodes (162/54 matches); LEM₃ macro F1 about 0.45791; process mixture vs. K-means density baseline joint log-density difference about +0.15915. |
+| `outcomes/acceptance.json` | First-shot coverage, 162 club/style/metric contrasts, and season goal accounting for all 18 clubs. |
+
+The replay fixes K at the reported value, uses the already frozen 48-pattern registry, and uses the released neural parameters for scoring. It does not repeat model selection, train the neural networks from scratch, or regenerate every supplementary analysis and figure. The original exploratory source and settings are retained for inspection. `code/run_project.py plan` lists those historical stages; for the public raw-to-results replay, use `code/teacher_replay.py` as shown above.
+
+## Data and source map
+
+**Data source: IMPECT**, Bundesliga 2023/24, iteration 743, with the provider's shot xG. The [official data revision](https://github.com/ImpectAPI/open-data/tree/d412b35943340d50867a48deddf64fb7b65c6191) and [provider terms](https://github.com/ImpectAPI/open-data/blob/d412b35943340d50867a48deddf64fb7b65c6191/LICENSE.pdf) are public. The replay fetches original provider files directly and verifies their Git blob and SHA-256 hashes. This repository does not redistribute those files or event-level derived data. The separate Football-Data score cross-check is outside the main replay.
+
+- **Preprocessing and association mining:** `code/runtime/Group/IMPECT_Project_实施/src/`, including `build_representation.py`, `build_analytic_samples.py`, `run_apriori_development.py`, `run_prefixspan_development.py`, and `evaluate_sequence_order.py`.
+- **K-means:** `code/runtime/output/football_value_redesign_2026-11-26/prototype_tactical_style_preshot_v2.py` contains the production feature and model definitions.
+- **Advanced models:** `code/final_upgrade/sequence_process.py`, `neural_event_comparator.py`, and `lem3_comparator.py`.
+- **Football outcomes:** `code/final_upgrade/league_diagnostics.py`, `coverage_context.py`, and `code/runtime/output/outcome_causal_audit_2026-11-26/season_decomposition.py`.
+- **Research references and mapping to the implementation:** `references/`.

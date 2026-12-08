@@ -37,31 +37,73 @@ def main():
     paths = json.loads((root / "metadata/selected_paths.json").read_text())
     base = f"https://raw.githubusercontent.com/{source['repository']}/{source['commit']}/"
 
+    manifest = root / "metadata/download_manifest.csv"
+    published = {}
+    if manifest.is_file():
+        with manifest.open(encoding="utf-8-sig", newline="") as stream:
+            records = list(csv.DictReader(stream))
+        published = {r["path"]: r for r in records}
+        if set(published) != set(paths) or len(published) != len(records):
+            raise ValueError("Published SHA-256 manifest does not match the pinned file list")
+
     def get(path):
         expected = blobs[path]
         target = root / "raw" / path
         target.parent.mkdir(parents=True, exist_ok=True)
         cached = args.cache / path if args.cache else None
-        if not target.exists() and cached and cached.exists():
-            try:
-                os.link(cached, target)
-            except OSError:
-                target.write_bytes(cached.read_bytes())
         url = base + urllib.parse.quote(path)
+
+        def verified(raw):
+            gitsha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            sha256 = hashlib.sha256(raw).hexdigest()
+            if (
+                len(raw) != expected["size"]
+                or gitsha != expected["sha"]
+                or (published and sha256 != published[path]["sha256"])
+            ):
+                raise ValueError(f"Byte size or checksum mismatch: {path}")
+            return dict(path=path, bytes=len(raw), git_blob_sha=gitsha, sha256=sha256, source=url)
+
+        def save(raw):
+            part = target.with_suffix(target.suffix + ".part")
+            part.write_bytes(raw)
+            part.replace(target)
+
+        if target.is_file():
+            try:
+                return verified(target.read_bytes())
+            except ValueError:
+                print(f"Replacing invalid local file: {path}", flush=True)
+        if cached is not None and cached.is_file():
+            raw = cached.read_bytes()
+            try:
+                record = verified(raw)
+            except ValueError:
+                print(f"Ignoring invalid cache file: {path}", flush=True)
+            else:
+                try:
+                    if target.exists():
+                        save(raw)
+                    else:
+                        os.link(cached, target)
+                except OSError:
+                    save(raw)
+                return record
+
         for attempt in range(5):
             try:
-                if target.exists():
-                    raw = target.read_bytes()
-                elif attempt < 2:
+                if attempt != 2:
                     req = urllib.request.Request(
                         url, headers={"User-Agent": "DM-candidate-research-package"}
                     )
                     with urllib.request.urlopen(req, timeout=45) as response:
                         raw = response.read()
                 else:
-                    # A Git blob API fallback avoids repeatedly waiting for a
-                    # stalled raw CDN path. The same tree hash is checked below.
-                    fallback = f"https://api.github.com/repos/{source['repository']}/git/blobs/{expected['sha']}"
+                    # The Git blob API supplies the same pinned bytes if the raw CDN stalls.
+                    fallback = (
+                        f"https://api.github.com/repos/{source['repository']}"
+                        f"/git/blobs/{expected['sha']}"
+                    )
                     req = urllib.request.Request(
                         fallback,
                         headers={
@@ -74,21 +116,10 @@ def main():
                     if obj.get("encoding") != "base64":
                         raise ValueError("Unsupported Git blob encoding")
                     raw = base64.b64decode(obj["content"])
-                gitsha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-                if len(raw) != expected["size"] or gitsha != expected["sha"]:
-                    raise ValueError("Byte length or Git blob hash mismatch: " + path)
-                if not target.exists():
-                    part = target.with_suffix(target.suffix + ".part")
-                    part.write_bytes(raw)
-                    part.replace(target)
-                return dict(
-                    path=path,
-                    bytes=len(raw),
-                    git_blob_sha=gitsha,
-                    sha256=hashlib.sha256(raw).hexdigest(),
-                    source=url,
-                )
-            except Exception:
+                record = verified(raw)
+                save(raw)
+                return record
+            except (OSError, ValueError):
                 if attempt == 4:
                     raise
                 time.sleep(1 + attempt)
@@ -107,14 +138,15 @@ def main():
             if (len(rows) + len(errors)) % 25 == 0:
                 print(f"Verified {len(rows)}/{len(paths)}; errors={len(errors)}", flush=True)
     rows.sort(key=lambda row: row["path"])
-    with (root / "metadata/download_manifest.csv").open(
-        "w", newline="", encoding="utf-8-sig"
-    ) as stream:
-        writer = csv.DictWriter(
-            stream, fieldnames=["path", "bytes", "git_blob_sha", "sha256", "source"]
-        )
-        writer.writeheader()
-        writer.writerows(rows)
+    if not published and not errors and len(rows) == len(paths):
+        part = manifest.with_suffix(".csv.part")
+        with part.open("w", newline="", encoding="utf-8-sig") as stream:
+            writer = csv.DictWriter(
+                stream, fieldnames=["path", "bytes", "git_blob_sha", "sha256", "source"]
+            )
+            writer.writeheader()
+            writer.writerows(rows)
+        part.replace(manifest)
     summary = dict(
         commit=source["commit"],
         selected_files=len(paths),

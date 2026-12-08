@@ -18,6 +18,8 @@ from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 
+from build_paired_mining_inputs import provenance_name
+
 BASE = Path(__file__).resolve().parents[1]
 IN = BASE / "outputs/paired_mining_inputs_v1"
 RUN = BASE / "outputs/sequence_development_v1"
@@ -133,7 +135,8 @@ def matcher_tests():
     return {"status": "PASS", "exhaustive_bounded_match_checks": checks}
 
 
-def main():
+def main(input_dir: Path = IN, run_dir: Path = RUN):
+    output_dir = run_dir / "comparison"
     started = time.perf_counter()
     protocol_path = BASE / "configs/paired_mining_comparison_v1.json"
     protocol = load(protocol_path)
@@ -143,18 +146,18 @@ def main():
     sources = [
         Path(__file__),
         protocol_path,
-        IN / "paired_input_freeze_v1.json",
-        IN / "common_context.jsonl.gz",
-        IN / "common_action_slots.jsonl.gz",
-        IN / "fine_to_coarse_map.json",
-        IN / "vocabulary_snapshot.json",
+        input_dir / "paired_input_freeze_v1.json",
+        input_dir / "common_context.jsonl.gz",
+        input_dir / "common_action_slots.jsonl.gz",
+        input_dir / "fine_to_coarse_map.json",
+        input_dir / "vocabulary_snapshot.json",
     ]
     statuses = []
     summaries = {}
     for support in supports:
         for representation in ("fine6", "coarse4"):
             for method in ("apriori", "prefixspan"):
-                p = RUN / method / representation / support_key(support) / "summary.json"
+                p = run_dir / method / representation / support_key(support) / "summary.json"
                 if not p.exists():
                     raise RuntimeError(f"Waiting for complete four-cell grid: missing {p}")
                 sources.append(p)
@@ -189,23 +192,23 @@ def main():
         "No complete predefined threshold; report grid failure without partial comparisons."
     )
 
-    context = rows(IN / "common_context.jsonl.gz")
+    context = rows(input_dir / "common_context.jsonl.gz")
     assert len(context) == n
     txids = [r["transaction_id"] for r in context]
     block_denoms = [sum(r["time_block"] == b for r in context) for b in range(1, 5)]
     parent_denom = len({r["parent_id"] for r in context})
     match_denom = len({r["match_id"] for r in context})
-    vocab = load(IN / "vocabulary_snapshot.json")
+    vocab = load(input_dir / "vocabulary_snapshot.json")
     words = {r["token_id"]: r["token"] for key in ("fine", "coarse") for r in vocab[key]}
     projection = {
         r["fine_token_id"]: r["coarse_token_id"]
-        for r in load(IN / "fine_to_coarse_map.json")["rows"]
+        for r in load(input_dir / "fine_to_coarse_map.json")["rows"]
     }
-    slots = rows(IN / "common_action_slots.jsonl.gz")
+    slots = rows(input_dir / "common_action_slots.jsonl.gz")
     assert [r["transaction_id"] for r in slots] == txids
     sequences, inverted, position_indexes = {}, {}, {}
     for representation in ("fine6", "coarse4"):
-        path = IN / representation / "prefixspan_sequences.jsonl.gz"
+        path = input_dir / representation / "prefixspan_sequences.jsonl.gz"
         sources.append(path)
         source_rows = rows(path)
         assert [r["transaction_id"] for r in source_rows] == txids
@@ -274,7 +277,7 @@ def main():
                 if not eligible(support, (representation,)):
                     continue
                 path = (
-                    RUN
+                    run_dir
                     / method
                     / representation
                     / support_key(support)
@@ -282,7 +285,7 @@ def main():
                 )
                 sources.append(path)
                 data[(support, representation, method)] = rows(path)
-    source_hashes = {str(p.relative_to(BASE)): sha(p) for p in sources}
+    source_hashes = {provenance_name(p): sha(p) for p in sources}
     tests = matcher_tests()
 
     def measure(row, method):
@@ -401,7 +404,7 @@ def main():
     order_summaries, family_summaries = [], []
     for support in selected_supports:
         minimum = int((Decimal(str(support)) * n).to_integral_value(rounding=ROUND_CEILING))
-        destination = OUT / support_key(support)
+        destination = output_dir / support_key(support)
         for representation in ("fine6", "coarse4"):
             if (support, representation, "prefixspan") not in data:
                 continue
@@ -579,9 +582,9 @@ def main():
             )
             print(json.dumps(family_summaries[-1]), flush=True)
 
-    assert source_hashes == {str(p.relative_to(BASE)): sha(p) for p in sources}
+    assert source_hashes == {provenance_name(p): sha(p) for p in sources}
     save(
-        OUT / "selected_patterns.json",
+        output_dir / "selected_patterns.json",
         {
             "version": "1.0.0",
             "views": ["fine_primary", "paired_granularity"],
@@ -590,9 +593,9 @@ def main():
             "patterns": displays,
         },
     )
-    save_rows(OUT / "redundant_pattern_groups.jsonl.gz", redundancy_rows)
+    save_rows(output_dir / "redundant_pattern_groups.jsonl.gz", redundancy_rows)
     save(
-        OUT / "comparison_summary.json",
+        output_dir / "comparison_summary.json",
         {
             "version": "1.0.0",
             "date": "2026-11-25",

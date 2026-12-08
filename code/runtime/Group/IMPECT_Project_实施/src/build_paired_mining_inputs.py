@@ -20,6 +20,11 @@ OUT = BASE / "outputs/paired_mining_inputs_v1"
 DOCS = ["IMPECT_Project_研究总纲.md", "当前进度.md", "项目文档/研究日志.md"]
 
 
+def provenance_name(path: Path) -> str:
+    """Keep old relative audit names; allow local replay outputs on any drive."""
+    return str(path.relative_to(BASE) if path.is_relative_to(BASE) else path)
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -106,9 +111,21 @@ def preserve_previous():
     return receipt
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    receipt = preserve_previous()
+def main() -> None:
+    build(OUT)
+
+
+def build(output: Path, *, public_freeze: dict | None = None) -> dict:
+    """Build the original inputs; public replay binds to the published input freeze."""
+    output.mkdir(parents=True, exist_ok=True)
+    if public_freeze is None:
+        receipt = preserve_previous()
+        decision = read(BASE / "outputs/boundary_cause_audit_v1/boundary_revision_assessment.json")
+        assert decision["revision_triggered"] is False
+        expected_ids = decision["common_ids"]["sha256_sorted_compact_json"]
+    else:
+        assert public_freeze["segmentation_revision_triggered"] is False
+        expected_ids = public_freeze["common_ids_sha256_sorted_compact_json"]
     config_path = BASE / "configs/paired_mining_comparison_v1.json"
     protocol = read(config_path)
     pre = BASE / "outputs/preprocessing_v1"
@@ -123,8 +140,6 @@ def main():
         == parent["association_and_sequence"]["pattern_lengths"]
     )
     assert not any(protocol["execution_status"].values())
-    decision = read(BASE / "outputs/boundary_cause_audit_v1/boundary_revision_assessment.json")
-    assert decision["revision_triggered"] is False
     split = read(BASE / "configs/match_split_v1.json")
     development = split["development"]["match_ids"]
     assert len(development) == len(set(development)) == 216
@@ -393,20 +408,20 @@ def main():
     ids_hash = hashlib.sha256(
         json.dumps(sorted(ordered_ids), separators=(",", ":")).encode()
     ).hexdigest()
-    assert ids_hash == decision["common_ids"]["sha256_sorted_compact_json"]
-    write_rows(OUT / "fine6/apriori_transactions.jsonl.gz", fine_sets)
-    write_rows(OUT / "fine6/prefixspan_sequences.jsonl.gz", fine_sequences)
-    write_rows(OUT / "coarse4/apriori_transactions.jsonl.gz", coarse_sets)
-    write_rows(OUT / "coarse4/prefixspan_sequences.jsonl.gz", coarse_sequences)
-    write_rows(OUT / "common_action_slots.jsonl.gz", slots)
-    write_rows(OUT / "common_context.jsonl.gz", contexts)
-    write_rows(OUT / "main_local_coverage_ledger.jsonl.gz", coverage)
+    assert ids_hash == expected_ids
+    write_rows(output / "fine6/apriori_transactions.jsonl.gz", fine_sets)
+    write_rows(output / "fine6/prefixspan_sequences.jsonl.gz", fine_sequences)
+    write_rows(output / "coarse4/apriori_transactions.jsonl.gz", coarse_sets)
+    write_rows(output / "coarse4/prefixspan_sequences.jsonl.gz", coarse_sequences)
+    write_rows(output / "common_action_slots.jsonl.gz", slots)
+    write_rows(output / "common_context.jsonl.gz", contexts)
+    write_rows(output / "main_local_coverage_ledger.jsonl.gz", coverage)
     save(
-        OUT / "fine_to_coarse_map.json",
+        output / "fine_to_coarse_map.json",
         {"version": "1.0.0", "projection_zero_based": [0, 1, 3, 5], "rows": mapping},
     )
     save(
-        OUT / "vocabulary_snapshot.json",
+        output / "vocabulary_snapshot.json",
         {
             "fine_dictionary_version": "1.1.0",
             "fine": fine,
@@ -447,7 +462,7 @@ def main():
             }
         )
     save(
-        OUT / "development_blocks.json",
+        output / "development_blocks.json",
         {
             "source": "configs/match_split_v1.json development.match_ids",
             "development_match_ids": development,
@@ -455,7 +470,7 @@ def main():
         },
     )
     save(
-        OUT / "input_unit_manifest.json",
+        output / "input_unit_manifest.json",
         {
             "ordered_transaction_ids": ordered_ids,
             "same_ids_for_all_four_cells": True,
@@ -475,7 +490,7 @@ def main():
         },
     )
     save(
-        OUT / "projection_trace_examples.json",
+        output / "projection_trace_examples.json",
         {
             "meaning": "Pre-mining identity/projection examples, not frequent patterns or tactical discoveries.",
             "examples": traces,
@@ -493,10 +508,13 @@ def main():
         pre / "token_ledger.jsonl.gz",
         pre / "token_common_sample.json",
         pre / "episode_first_ft.jsonl.gz",
-        pre / "preprocessing_freeze_v1.json",
-        BASE / "粒度敏感性补充协议_v1.md",
-        BASE / "outputs/boundary_cause_audit_v1/boundary_revision_assessment.json",
     ]
+    if public_freeze is None:
+        sources += [
+            pre / "preprocessing_freeze_v1.json",
+            BASE / "粒度敏感性补充协议_v1.md",
+            BASE / "outputs/boundary_cause_audit_v1/boundary_revision_assessment.json",
+        ]
     summary = {
         "version": "paired_mining_inputs_v1",
         "date": "2026-11-25",
@@ -524,7 +542,8 @@ def main():
         "common_ids_sha256_sorted_compact_json": ids_hash,
         "source_sha256": {str(p.relative_to(BASE)): sha(p) for p in sources},
         "script_sha256": sha(Path(__file__).resolve()),
-        "previous_manifest_sha256": receipt["previous_manifest_sha256"],
+        **({"previous_manifest_sha256": receipt["previous_manifest_sha256"]}
+           if public_freeze is None else {}),
         "rules": "configs/paired_mining_comparison_v1.json",
         "selected_fine_support": None,
         "selected_four_cell_support": None,
@@ -535,7 +554,10 @@ def main():
             "No input snapshot establishes a tactical routine or opportunity benefit.",
         ],
     }
-    save(OUT / "input_snapshot_summary.json", summary)
+    if public_freeze is not None:
+        summary["status"] = "PUBLIC_REPLAY_INPUTS_BUILT_PENDING_HASH_COMPARISON"
+        summary["protocol_input_reference"] = "paired_input_freeze_v1.json"
+    save(output / "input_snapshot_summary.json", summary)
     print(
         json.dumps(
             {
@@ -553,6 +575,8 @@ def main():
             ensure_ascii=False,
         )
     )
+
+    return summary
 
 
 if __name__ == "__main__":

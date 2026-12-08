@@ -19,6 +19,8 @@ from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_CEILING
 from pathlib import Path
 
+from build_paired_mining_inputs import provenance_name
+
 BASE = Path(__file__).resolve().parents[1]
 IN = BASE / "outputs/paired_mining_inputs_v1"
 OUT = BASE / "outputs/sequence_development_v1/apriori"
@@ -173,7 +175,7 @@ def self_test():
     }
 
 
-def main():
+def main(input_dir: Path = IN, output_dir: Path = OUT):
     started = time.perf_counter()
     protocol_path = BASE / "configs/paired_mining_comparison_v1.json"
     protocol = load(protocol_path)
@@ -181,8 +183,8 @@ def main():
     assert protocol["candidate_grid"]["emitted_pattern_lengths"] == [2, 3, 4]
     assert protocol["candidate_grid"]["apriori"]["minimum_rule_confidence"] == 0.5
     tests = self_test()
-    contexts = read_rows(IN / "common_context.jsonl.gz")
-    vocab = load(IN / "vocabulary_snapshot.json")
+    contexts = read_rows(input_dir / "common_context.jsonl.gz")
+    vocab = load(input_dir / "vocabulary_snapshot.json")
     total = len(contexts)
     assert total == 16759
     assert len({r["transaction_id"] for r in contexts}) == total
@@ -191,21 +193,21 @@ def main():
     source_paths = [
         Path(__file__),
         protocol_path,
-        IN / "paired_input_freeze_v1.json",
-        IN / "vocabulary_snapshot.json",
-        IN / "common_context.jsonl.gz",
-        IN / "fine6/apriori_transactions.jsonl.gz",
-        IN / "coarse4/apriori_transactions.jsonl.gz",
+        input_dir / "paired_input_freeze_v1.json",
+        input_dir / "vocabulary_snapshot.json",
+        input_dir / "common_context.jsonl.gz",
+        input_dir / "fine6/apriori_transactions.jsonl.gz",
+        input_dir / "coarse4/apriori_transactions.jsonl.gz",
     ]
-    source_hashes = {str(p.relative_to(BASE)): sha(p) for p in source_paths}
-    OUT.mkdir(parents=True, exist_ok=True)
-    save(OUT / "self_test.json", tests)
+    source_hashes = {provenance_name(p): sha(p) for p in source_paths}
+    output_dir.mkdir(parents=True, exist_ok=True)
+    save(output_dir / "self_test.json", tests)
     unit_summary = []
 
     for representation, vocab_key in [("fine6", "fine"), ("coarse4", "coarse")]:
         raw_vocab = sorted(vocab[vocab_key], key=lambda r: r["token"])
         id_to_rank = {r["token_id"]: i for i, r in enumerate(raw_vocab)}
-        transactions = read_rows(IN / representation / "apriori_transactions.jsonl.gz")
+        transactions = read_rows(input_dir / representation / "apriori_transactions.jsonl.gz")
         assert [r["transaction_id"] for r in transactions] == [
             r["transaction_id"] for r in contexts
         ]
@@ -251,7 +253,7 @@ def main():
         for support in protocol["candidate_grid"]["support"]:
             begin = time.perf_counter()
             minimum = int((Decimal(str(support)) * total).to_integral_value(rounding=ROUND_CEILING))
-            target = OUT / representation / f"s{int(Decimal(str(support)) * 1000):03d}"
+            target = output_dir / representation / f"s{int(Decimal(str(support)) * 1000):03d}"
             result = apriori(
                 inverted,
                 minimum,
@@ -366,9 +368,9 @@ def main():
             )
 
     # Verify every source remains unchanged after execution.
-    assert source_hashes == {str(p.relative_to(BASE)): sha(p) for p in source_paths}
+    assert source_hashes == {provenance_name(p): sha(p) for p in source_paths}
     save(
-        OUT / "apriori_run_summary.json",
+        output_dir / "apriori_run_summary.json",
         {
             "version": "1.0.0",
             "date": "2026-11-25",

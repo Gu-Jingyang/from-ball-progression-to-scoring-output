@@ -14,3 +14,12 @@
 /school_submission/
 /contributors.json
 /report.pdf
+
+# Regenerated tables may contain granular provider-derived observations.
+/code/runtime/Group/IMPECT_Project_实施/outputs/representation_v0_1/
+/code/runtime/Group/IMPECT_Project_实施/outputs/arrival_v0_1/
+/code/runtime/Group/IMPECT_Project_实施/outputs/state_v0_1/
+/code/runtime/Group/IMPECT_Project_实施/outputs/analysis_join_v0_1/
+/code/runtime/Group/IMPECT_Project_实施/outputs/preprocessing_v1/
+/code/runtime/Group/IMPECT_Project_实施/样本政策与分析片段冻结_v1.md
+*.part

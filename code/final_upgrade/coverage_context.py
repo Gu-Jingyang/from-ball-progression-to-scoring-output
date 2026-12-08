@@ -255,17 +255,17 @@ def darmstadt(contexts, protocol, source_benchmarks, support, outcomes):
     return comparisons, added
 
 
-def tables():
-    outcomes = keyed(read(SOURCES["outcomes"]), "episode_id")
-    support = keyed(read(SOURCES["support"]), "episode_id")
-    clubs = {r["id"]: r["name"] for r in read(SOURCES["clubs"])}
+def tables(sources=SOURCES):
+    outcomes = keyed(read(sources["outcomes"]), "episode_id")
+    support = keyed(read(sources["support"]), "episode_id")
+    clubs = {r["id"]: r["name"] for r in read(sources["clubs"])}
     scope, reasons, observed = coverage(
-        list(outcomes.values()), support, clubs, keyed(read(SOURCES["shots"]), "shot_id")
+        list(outcomes.values()), support, clubs, keyed(read(sources["shots"]), "shot_id")
     )
     effects, extra = darmstadt(
-        read(SOURCES["context"]),
-        read(SOURCES["protocol"]),
-        read(SOURCES["benchmarks"]),
+        read(sources["context"]),
+        read(sources["protocol"]),
+        read(sources["benchmarks"]),
         support,
         outcomes,
     )
@@ -296,31 +296,31 @@ def tables():
         "darmstadt_population": "C0, same-context conditional reference with the other 17 teams. Six-field and five-field published totals are reproduced; same-target and added-target comparisons are post hoc point estimates.",
         "darmstadt": effects,
         "sources_sha256": {
-            p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in SOURCES.values()
+            p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else p.name:
+            hashlib.sha256(p.read_bytes()).hexdigest() for p in sources.values()
         },
     }
     return tables, summary
 
 
-def run(audit=False):
-    outputs, summary = tables()
+def run(audit=False, *, out=OUT, sources=SOURCES):
+    outputs, summary = tables(sources)
     if not audit:
-        OUT.mkdir(parents=True, exist_ok=True)
+        out.mkdir(parents=True, exist_ok=True)
         for name, rows in outputs.items():
-            with (OUT / name).open("w", encoding="utf-8", newline="") as stream:
+            with (out / name).open("w", encoding="utf-8", newline="") as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
                 writer.writeheader()
                 writer.writerows(rows)
-        (OUT / "coverage_audit.json").write_text(
+        (out / "coverage_audit.json").write_text(
             json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
             encoding="utf-8",
         )
     for name, rows in outputs.items():
-        with (OUT / name).open(encoding="utf-8", newline="") as stream:
+        with (out / name).open(encoding="utf-8", newline="") as stream:
             saved = list(csv.DictReader(stream))
         assert saved == [{k: "" if v is None else str(v) for k, v in r.items()} for r in rows], name
-    assert read(OUT / "coverage_audit.json") == summary
+    assert read(out / "coverage_audit.json") == summary
     print(
         json.dumps(
             {

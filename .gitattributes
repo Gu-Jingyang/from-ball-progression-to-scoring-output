@@ -1,0 +1,3 @@
+# Research manifests and frozen inputs are sometimes compared byte for byte.
+*.json -text
+*.csv -text

@@ -31,8 +31,11 @@ ap.add_argument(
     / "output/football_value_redesign_2026-11-26/style_preshot_v2/episode_assignments.jsonl.gz",
 )
 ap.add_argument("--out", type=Path, default=A / "style_preshot_v2_outcomes")
+ap.add_argument("--arrivals", type=Path, default=P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz")
+ap.add_argument("--season-outcomes", type=Path, default=A)
 args = ap.parse_args()
 S = args.assignments
+A = args.season_outcomes
 OUTPUT_DIR = args.out
 OUTPUT_DIR.mkdir(exist_ok=True, parents=True)
 
@@ -57,7 +60,7 @@ def tab(n, rs):
 
 
 labels = {r["episode_id"]: r for r in jl(S)}
-arr = list(jl(P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz"))
+arr = list(jl(args.arrivals))
 shots = {r["shot_id"]: r for r in jl(P / "analysis_join_v0_1/shot_outcome.jsonl.gz")}
 goals = {r["shot_id"] for r in json.loads((A / "shot_goal_exact_mapping.json").read_text())}
 teams = {r["squad_id"]: r for r in json.loads((A / "team_season_decomposition.json").read_text())}

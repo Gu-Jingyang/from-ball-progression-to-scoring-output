@@ -12,6 +12,7 @@ def _portable_runtime_root():
 
 
 _PORTABLE_RUNTIME_ROOT_TEXT = str(_portable_runtime_root())
+import argparse
 from pathlib import Path
 import csv
 import json
@@ -21,6 +22,11 @@ import collections
 B = Path(_PORTABLE_RUNTIME_ROOT_TEXT)
 OUTPUT_DIR = B / "output/outcome_causal_audit_2026-11-26"
 P = B / "Group/IMPECT_Project_实施/outputs"
+parser = argparse.ArgumentParser(description="Rebuild the season opportunity and outcome accounting.")
+parser.add_argument("--arrivals", type=Path, default=P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz")
+parser.add_argument("--out", type=Path, default=OUTPUT_DIR)
+args = parser.parse_args()
+OUTPUT_DIR = args.out
 
 
 def jl(p):
@@ -38,7 +44,7 @@ gm = {r["shot_id"] for r in json.loads((OUTPUT_DIR / "shot_goal_exact_mapping.js
 old = json.loads((OUTPUT_DIR / "team_season_decomposition.json").read_text())
 a = collections.defaultdict(collections.Counter)
 penrows = []
-for r in jl(P / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz"):
+for r in jl(args.arrivals):
     sid = r["squad_id"]
     penanchor = any(shots[i]["is_penalty"] for i in r["shot_ids_at_arrival"])
     c = r["all_arrival_complete"]

@@ -13,6 +13,7 @@ def _portable_runtime_root():
 
 _PORTABLE_RUNTIME_ROOT_TEXT = str(_portable_runtime_root())
 from pathlib import Path
+import argparse
 import csv
 import gzip
 import json
@@ -24,6 +25,12 @@ b = Path(_PORTABLE_RUNTIME_ROOT_TEXT)
 o = b / "output/outcome_causal_audit_2026-11-26"
 p = b / "Group/IMPECT_Project_实施/outputs"
 raw = b / "Group/IMPECT/IMPECT_DM_Candidate_2026-11-24/raw/data"
+parser = argparse.ArgumentParser(description="Complete the season shot and outcome totals.")
+parser.add_argument("--arrivals", type=Path, default=p / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz")
+parser.add_argument("--out", type=Path, default=o)
+parser.add_argument("--skip-external-score-check", action="store_true", help="Use the provider scores without the optional separate Football-Data check.")
+args = parser.parse_args()
+o = args.out
 
 
 def jl(x):
@@ -36,50 +43,57 @@ def sv(n, x):
     (o / n).write_text(json.dumps(x, ensure_ascii=False, indent=2) + "\n")
 
 
-matches = {r["id"]: r for r in json.loads((raw / "matches/matches_743.json").read_text())}
-mt = {
-    (r["match_id"], r["squad_id"]): r
-    for r in json.loads((o / "match_team_outcomes.json").read_text())
-}
-audit = json.loads((p / "state_v0_1/match_state_audit.json").read_text())
-mapping = {
-    r["impect_squad_id"]: r["football_data_name"]
-    for r in audit["independent_external_check"]["explicit_team_mapping"]
-}
-external = {}
-with (p / "state_v0_1/external/football_data_2324_D1.csv").open(encoding="utf-8-sig") as f:
-    for r in csv.DictReader(f):
-        d = r["Date"].split("/")
-        key = (f"{d[2]}-{d[1]}-{d[0]}", r["HomeTeam"], r["AwayTeam"])
-        external[key] = r
-checks = []
-for mid, m in matches.items():
-    r = external[(m["scheduledDate"][:10], mapping[m["homeSquadId"]], mapping[m["awaySquadId"]])]
-    h = mt[mid, m["homeSquadId"]]
-    a = mt[mid, m["awaySquadId"]]
-    checks.append(
+def check_external_scores():
+    matches = {r["id"]: r for r in json.loads((raw / "matches/matches_743.json").read_text())}
+    mt = {
+        (r["match_id"], r["squad_id"]): r
+        for r in json.loads((o / "match_team_outcomes.json").read_text())
+    }
+    audit = json.loads((p / "state_v0_1/match_state_audit.json").read_text())
+    mapping = {
+        r["impect_squad_id"]: r["football_data_name"]
+        for r in audit["independent_external_check"]["explicit_team_mapping"]
+    }
+    external = {}
+    with (p / "state_v0_1/external/football_data_2324_D1.csv").open(encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            d = r["Date"].split("/")
+            key = (f"{d[2]}-{d[1]}-{d[0]}", r["HomeTeam"], r["AwayTeam"])
+            external[key] = r
+    checks = []
+    for mid, m in matches.items():
+        r = external[(m["scheduledDate"][:10], mapping[m["homeSquadId"]], mapping[m["awaySquadId"]])]
+        h = mt[mid, m["homeSquadId"]]
+        a = mt[mid, m["awaySquadId"]]
+        checks.append(
+            {
+                "match_id": mid,
+                "home_score_match": h["goals_for"] == int(r["FTHG"]),
+                "away_score_match": a["goals_for"] == int(r["FTAG"]),
+            }
+        )
+    sv(
+        "independent_external_final_score_check.json",
         {
-            "match_id": mid,
-            "home_score_match": h["goals_for"] == int(r["FTHG"]),
-            "away_score_match": a["goals_for"] == int(r["FTAG"]),
-        }
+            "matches": len(checks),
+            "all_home_match": all(r["home_score_match"] for r in checks),
+            "all_away_match": all(r["away_score_match"] for r in checks),
+            "csv_sha256": hashlib.sha256(
+                (p / "state_v0_1/external/football_data_2324_D1.csv").read_bytes()
+            ).hexdigest(),
+            "rows": checks,
+        },
     )
-sv(
-    "independent_external_final_score_check.json",
-    {
-        "matches": len(checks),
-        "all_home_match": all(r["home_score_match"] for r in checks),
-        "all_away_match": all(r["away_score_match"] for r in checks),
-        "csv_sha256": hashlib.sha256(
-            (p / "state_v0_1/external/football_data_2324_D1.csv").read_bytes()
-        ).hexdigest(),
-        "rows": checks,
-    },
-)
+    return all(r["home_score_match"] and r["away_score_match"] for r in checks)
+
+
+external_checked = check_external_scores() if not args.skip_external_score_check else None
+if external_checked is None:
+    print("Optional external score cross-check skipped; using IMPECT events.")
 shots = {r["shot_id"]: r for r in jl(p / "analysis_join_v0_1/shot_outcome.jsonl.gz")}
 goalmap = {r["shot_id"]: r for r in json.loads((o / "shot_goal_exact_mapping.json").read_text())}
 teams = {r["squad_id"]: r for r in json.loads((o / "team_season_outcomes.json").read_text())}
-arr = list(jl(p / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz"))
+arr = list(jl(args.arrivals))
 seen = collections.Counter()
 by = collections.defaultdict(collections.Counter)
 coverage = collections.Counter()
@@ -126,7 +140,8 @@ coverage.update(
 )
 sv("coverage.json", coverage)
 print(json.dumps(coverage, indent=2))
-print("FT", all(r["home_score_match"] and r["away_score_match"] for r in checks))
+if external_checked is not None:
+    print("FT", external_checked)
 for t in rows:
     print(
         t["team_name"],

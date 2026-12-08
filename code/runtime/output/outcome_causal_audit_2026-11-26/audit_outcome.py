@@ -12,6 +12,7 @@ def _portable_runtime_root():
 
 
 _PORTABLE_RUNTIME_ROOT_TEXT = str(_portable_runtime_root())
+import argparse
 import csv
 import gzip
 import json
@@ -23,6 +24,12 @@ ROOT = Path(_PORTABLE_RUNTIME_ROOT_TEXT)
 OUT = ROOT / "output/outcome_causal_audit_2026-11-26"
 RAW = ROOT / "Group/IMPECT/IMPECT_DM_Candidate_2026-11-24/raw/data"
 B = ROOT / "Group/IMPECT_Project_实施/outputs"
+parser = argparse.ArgumentParser(description="Audit the shot-to-goal links and season outcomes.")
+parser.add_argument("--arrivals", type=Path, default=B / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz")
+parser.add_argument("--out", type=Path, default=OUT)
+args = parser.parse_args()
+OUT = args.out
+OUT.mkdir(parents=True, exist_ok=True)
 
 
 def jl(p):
@@ -163,7 +170,7 @@ for shid, s in shots.items():
     mt["xg"] += s["xg_pre_shot"]
     mt.setdefault("nonpenalty_xg", 0)
     mt["nonpenalty_xg"] += 0 if s["is_penalty"] else s["xg_pre_shot"]
-arrivals = list(jl(B / "opportunity_state_v1/all_main_arrival_portraits.jsonl.gz"))
+arrivals = list(jl(args.arrivals))
 arr_counts = collections.Counter()
 arrival_goals = []
 cluster = collections.defaultdict(collections.Counter)

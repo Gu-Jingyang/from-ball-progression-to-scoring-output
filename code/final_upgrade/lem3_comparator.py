@@ -51,8 +51,8 @@ def history_inputs(marks, times, xy):
     return e.reshape(len(e), -1)
 
 
-def setup():
-    ids, mid, tr, m, t, xy, z, coverage = common.table_data()
+def setup(process_dir=common.process.OUT, *, cohort=None):
+    ids, mid, tr, m, t, xy, z, coverage = common.table_data(process_dir, cohort=cohort)
     u = history_inputs(m[:, :3], t[:, :3], xy[:, :3])
     dt = t[:, 3] - t[:, 2]
     bin_ = np.searchsorted(TIME_EDGES, dt, side="right")
@@ -62,14 +62,14 @@ def setup():
     return ids, mid, tr, u, targets, dt, z[:, 3], means, coverage
 
 
-def fit_all(out):
+def fit_all(out, *, process_dir=common.process.OUT, cohort=None):
     import torch
     from torch import nn
     from torch.nn import functional as F
 
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    _, _, train, x, targets, _, _, reps, _ = setup()
+    _, _, train, x, targets, _, _, reps, _ = setup(process_dir, cohort=cohort)
     data = torch.from_numpy(x[train])
     y = [torch.from_numpy(a[train]) for a in targets]
     arrays = {"time_representatives": reps}
@@ -147,7 +147,7 @@ def predict(history, params, representatives):
     return np.concatenate(mark), np.concatenate(times), np.concatenate(zones)
 
 
-def fit_benchmark(out):
+def fit_benchmark(out, *, process_dir=common.process.OUT, cohort=None):
     """Frozen sigmoid action block plus multivariate sigmoid/BCE event block, as in OpenSTARLab."""
     import torch
     from torch import nn
@@ -155,7 +155,7 @@ def fit_benchmark(out):
 
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    _, _, train, x, targets, _, _, _, _ = setup()
+    _, _, train, x, targets, _, _, _, _ = setup(process_dir, cohort=cohort)
     X = torch.from_numpy(x[train])
     Y = [F.one_hot(torch.from_numpy(a[train]), size).float() for a, size in zip(targets, SIZES)]
     states = {}
@@ -226,9 +226,9 @@ def predict_benchmark(x, weights, representatives):
     )
 
 
-def read_common_forecasts(ids, mids, mark, wait, zone):
+def read_common_forecasts(ids, mids, mark, wait, zone, common_dir=common.OUT):
     groups = {name: {} for name in common.NAMES}
-    records = common.read_csv(common.OUT / "assessment_predictions.csv.gz")
+    records = common.read_csv(common_dir / "assessment_predictions.csv.gz")
     for r in records:
         name, eid = r["model"], r["episode_id"]
         assert eid not in groups[name]
@@ -249,13 +249,13 @@ def read_common_forecasts(ids, mids, mark, wait, zone):
     return forecasts
 
 
-def raw_check(ids, mids, history, mark, wait, true_zone):
+def raw_check(ids, mids, history, mark, wait, true_zone, process_dir=common.process.OUT):
     from collections import defaultdict
 
     by_match = defaultdict(list)
     selected = {
         r["episode_id"]: r
-        for r in common.read_csv(common.process.OUT / "episode_assignments.csv.gz")
+        for r in common.read_csv(process_dir / "episode_assignments.csv.gz")
         if r["split"] == "assessment" and r["status"] == "included"
     }
     assert set(selected) == set(ids)
@@ -379,26 +379,35 @@ def all_scores(forecasts, mids, target_mark, wait, zone):
     return rows, perclass, contrasts
 
 
-def run(out, train=False, audit=False):
+def run(
+    out,
+    train=False,
+    audit=False,
+    *,
+    process_dir=common.process.OUT,
+    common_dir=common.OUT,
+    cohort=None,
+    weights_dir=None,
+):
     if out.resolve() != OUT.resolve() and not audit:
         out.mkdir(parents=True, exist_ok=True)
         (out / "protocol.json").write_bytes((OUT / "protocol.json").read_bytes())
     if train:
-        fit_all(out)
-        fit_benchmark(out)
-    ids, mid, tr, x, targets, dt, z, means, cov = setup()
+        fit_all(out, process_dir=process_dir, cohort=cohort)
+        fit_benchmark(out, process_dir=process_dir, cohort=cohort)
+    ids, mid, tr, x, targets, dt, z, means, cov = setup(process_dir, cohort=cohort)
     test = ~tr
     eid = ids[test]
     fixture = mid[test]
     m, wait, zone = targets[0][test], dt[test], z[test]
-    raw_actions = raw_check(eid, fixture, x[test], m, wait, zone)
-    forecasts = read_common_forecasts(eid, fixture, m, wait, zone)
+    raw_actions = raw_check(eid, fixture, x[test], m, wait, zone, process_dir)
+    forecasts = read_common_forecasts(eid, fixture, m, wait, zone, common_dir)
     new_names = []
     for variant, file, head_names, method in [
         ("lem3", "benchmark_parameters.npz", ("action", "event"), predict_benchmark),
         ("lem3_tokens", "fitted_parameters.npz", HEADS, predict),
     ]:
-        with np.load(out / file, allow_pickle=False) as archive:
+        with np.load((weights_dir or out) / file, allow_pickle=False) as archive:
             if "time_representatives" in archive:
                 np.testing.assert_allclose(archive["time_representatives"], means)
             for seed in SEEDS:
@@ -414,7 +423,7 @@ def run(out, train=False, audit=False):
     rows, perclass, contrasts = all_scores(forecasts, fixture, m, wait, zone)
     # The common models must retain previously published marginal scores exactly.
     by_name = {r["model"]: r for r in rows}
-    for r in common.read_csv(common.OUT / "model_metrics.csv"):
+    for r in common.read_csv(common_dir / "model_metrics.csv"):
         np.testing.assert_allclose(
             [by_name[r["model"]][k] for k in common.METRICS],
             [float(r[k]) for k in common.METRICS],
@@ -439,7 +448,7 @@ def run(out, train=False, audit=False):
                 )
             )
     # Preserve the outcome-blind witnesses used by the previous model comparisons.
-    prev = json.loads((common.OUT / "examples.json").read_text())
+    prev = json.loads((common_dir / "examples.json").read_text())
     lookup = {e: i for i, e in enumerate(eid)}
     examples = []
     for c in prev:
@@ -499,7 +508,7 @@ def run(out, train=False, audit=False):
                 "lem3_tokens_17",
             )
         ],
-        "prior_forecasts_sha256": common.sha(common.OUT / "assessment_predictions.csv.gz"),
+        "prior_forecasts_sha256": common.sha(common_dir / "assessment_predictions.csv.gz"),
     }
     tables = {
         "model_metrics.csv": rows,

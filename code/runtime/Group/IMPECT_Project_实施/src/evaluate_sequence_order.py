@@ -19,6 +19,8 @@ import time
 
 import numpy as np
 
+from build_paired_mining_inputs import provenance_name
+
 BASE = Path(__file__).resolve().parents[1]
 INPUT = BASE / "outputs/paired_mining_inputs_v1"
 RUN = BASE / "outputs/sequence_development_v1"
@@ -141,29 +143,30 @@ def self_test():
     }
 
 
-def main():
+def main(input_dir: Path = INPUT, run_dir: Path = RUN):
+    output_dir = run_dir / "order_evaluation"
     started = time.perf_counter()
     tests = self_test()
     protocol = read(BASE / "configs/paired_mining_comparison_v1.json")
-    runtime = read(INPUT / "runtime_snapshot.json")
+    runtime = read(input_dir / "runtime_snapshot.json")
     # Version is the one pinned by the input freeze; never silently change RNG.
-    assert np.__version__ == "2.5.5"
+    assert np.__version__ == runtime["shuffle_numpy_version_required"] == "2.5.5"
     assert protocol["shuffle_reference"]["replicates"] == 199
     source_paths = [
         Path(__file__),
         BASE / "configs/paired_mining_comparison_v1.json",
-        INPUT / "paired_input_freeze_v1.json",
-        INPUT / "runtime_snapshot.json",
-        INPUT / "common_action_slots.jsonl.gz",
-        INPUT / "common_context.jsonl.gz",
-        INPUT / "fine_to_coarse_map.json",
-        RUN / "comparison/selected_patterns.json",
+        input_dir / "paired_input_freeze_v1.json",
+        input_dir / "runtime_snapshot.json",
+        input_dir / "common_action_slots.jsonl.gz",
+        input_dir / "common_context.jsonl.gz",
+        input_dir / "fine_to_coarse_map.json",
+        run_dir / "comparison/selected_patterns.json",
     ]
-    source_paths += [INPUT / rep / "prefixspan_sequences.jsonl.gz" for rep in ("fine6", "coarse4")]
-    sources = {str(p.relative_to(BASE)): sha(p) for p in source_paths}
+    source_paths += [input_dir / rep / "prefixspan_sequences.jsonl.gz" for rep in ("fine6", "coarse4")]
+    sources = {provenance_name(p): sha(p) for p in source_paths}
     selected = [
         r
-        for r in read(RUN / "comparison/selected_patterns.json")["patterns"]
+        for r in read(run_dir / "comparison/selected_patterns.json")["patterns"]
         if r["method"] == "prefixspan"
     ]
     unique = {}
@@ -174,10 +177,10 @@ def main():
         unique[key]["report_views"].append(row["view"])
     patterns = list(unique.values())
     sequences = {
-        rep: rows(INPUT / rep / "prefixspan_sequences.jsonl.gz") for rep in ("fine6", "coarse4")
+        rep: rows(input_dir / rep / "prefixspan_sequences.jsonl.gz") for rep in ("fine6", "coarse4")
     }
-    slots = rows(INPUT / "common_action_slots.jsonl.gz")
-    contexts = rows(INPUT / "common_context.jsonl.gz")
+    slots = rows(input_dir / "common_action_slots.jsonl.gz")
+    contexts = rows(input_dir / "common_context.jsonl.gz")
     n = len(slots)
     assert n == 16759 and len(contexts) == n
     for rep in sequences:
@@ -344,7 +347,7 @@ def main():
                 "null_counts_199": samples.tolist(),
             }
         result_rows.append(result)
-    assert sources == {str(p.relative_to(BASE)): sha(p) for p in source_paths}
+    assert sources == {provenance_name(p): sha(p) for p in source_paths}
     summary = {
         "version": "1.0.0",
         "date": "2026-11-25",
@@ -394,10 +397,10 @@ def main():
             "The full multiset catalogue establishes observed alternatives, not exchangeability or causal order effects.",
         ],
     }
-    save(OUT / "order_evaluation_summary.json", summary)
-    save(OUT / "displayed_pattern_order_tests.json", {"patterns": result_rows})
+    save(output_dir / "order_evaluation_summary.json", summary)
+    save(output_dir / "displayed_pattern_order_tests.json", {"patterns": result_rows})
     save(
-        OUT / "permutation_reconstruction.json",
+        output_dir / "permutation_reconstruction.json",
         {
             "algorithm": protocol["shuffle_reference"]["determinism"],
             "size_0_1_note": "Identity permutation equals PCG64.permutation for n=0/1; no RNG draw is needed.",
@@ -406,7 +409,7 @@ def main():
             "numpy_version": np.__version__,
         },
     )
-    write_rows(OUT / "real_full_multiset_alternatives.jsonl.gz", multiset_rows)
+    write_rows(output_dir / "real_full_multiset_alternatives.jsonl.gz", multiset_rows)
     print(
         json.dumps(
             {
